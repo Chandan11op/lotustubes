@@ -1,0 +1,434 @@
+.ind-section {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #030d1c;
+  color: #f8fafd;
+  font-family: 'Inter', Arial, sans-serif;
+  isolation: isolate;
+}
+
+/* Layer 01 & 02: Fullscreen Background Canvas Stage */
+.ind-video-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  background-color: #030d1c;
+}
+
+.ind-bg-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Layer 03: Directional Contrast & Lighting Scrim */
+.ind-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 13, 28, 0.74) 0%,
+      rgba(3, 13, 28, 0.46) 30%,
+      rgba(3, 13, 28, 0.14) 60%,
+      rgba(3, 13, 28, 0.03) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(2, 12, 26, 0.44) 0%,
+      rgba(2, 12, 26, 0) 20%,
+      rgba(2, 12, 26, 0) 80%,
+      rgba(2, 12, 26, 0.34) 100%
+    );
+}
+
+.ind-accent-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  opacity: 0.11;
+  transition: background 0.55s ease;
+}
+
+/* Layer 04: Light-Speed Canvas Overlay (sits above typography during transitions so streaks can sweep past departing copy) */
+.ind-lightspeed-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* Layer 05: Editorial Typography */
+.ind-typography {
+  position: absolute;
+  left: clamp(32px, 6.8vw, 128px);
+  top: 52%;
+  transform: translateY(-50%);
+  width: min(45vw, 660px);
+  max-width: calc(100vw - 64px);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.ind-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  margin-bottom: clamp(12px, 1.5vh, 20px);
+  will-change: transform, opacity;
+}
+
+.ind-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(11px, 0.85vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: rgba(244, 248, 255, 0.9);
+}
+
+.ind-eyebrow-line {
+  display: inline-block;
+  width: 2.6em;
+  height: 2px;
+  margin-right: 0.95em;
+  background-color: var(--ind-accent, #bfdfff);
+  transition: background-color 0.35s ease;
+}
+
+.ind-chapter-num {
+  font-size: clamp(11px, 0.85vw, 14px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+  color: var(--ind-accent, #bfdfff);
+  transition: color 0.35s ease;
+}
+
+.ind-heading {
+  margin: 0;
+  font-family: 'LotusBebas', 'Barlow Condensed', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(2, 10, 24, 0.35);
+}
+
+.ind-heading--xl {
+  font-size: clamp(64px, 7.6vw, 144px);
+}
+
+.ind-heading--lg {
+  font-size: clamp(56px, 6.7vw, 126px);
+}
+
+.ind-heading--md {
+  font-size: clamp(46px, 5.7vw, 110px);
+}
+
+.ind-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.ind-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.ind-description {
+  margin: clamp(14px, 2vh, 24px) 0 0;
+  max-width: 450px;
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.54;
+  font-weight: 400;
+  color: rgba(241, 246, 253, 0.88);
+  will-change: transform, opacity;
+}
+
+.ind-products {
+  margin: clamp(14px, 1.8vh, 22px) 0 0;
+  padding-top: clamp(10px, 1.2vh, 14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  max-width: 450px;
+  font-size: clamp(12px, 0.88vw, 14px);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  color: var(--ind-accent, #bfdfff);
+  will-change: transform, opacity;
+}
+
+/* Layer 06: Minimal Chapter Progress Navigation */
+.ind-nav-wrap {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: clamp(20px, 4.4vh, 44px);
+  z-index: 35;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.ind-nav-right {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 24px);
+}
+
+.ind-nav-counter {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.18em;
+  color: rgba(244, 248, 255, 0.82);
+  user-select: none;
+}
+
+.ind-nav-rail {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.55vw, 10px);
+}
+
+.ind-nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: none;
+  border: 0;
+  padding: 14px 0 8px;
+  width: clamp(26px, 3vw, 46px);
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.36);
+  transition: color 0.25s ease;
+}
+
+.ind-nav-item:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 4px;
+}
+
+.ind-nav-bar {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  background-color: rgba(255, 255, 255, 0.26);
+  overflow: hidden;
+  transition: background-color 0.25s ease, height 0.2s ease;
+}
+
+.ind-nav-bar-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background-color: var(--ind-accent, #bfdfff);
+  transition: transform 0.28s ease, background-color 0.3s ease;
+}
+
+.ind-nav-item[aria-current='true'] .ind-nav-bar {
+  height: 3.5px;
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+.ind-nav-item[aria-current='true'] .ind-nav-bar-fill {
+  transform: scaleX(1);
+}
+
+.ind-nav-item:hover .ind-nav-bar,
+.ind-nav-item:focus-visible .ind-nav-bar {
+  background-color: rgba(255, 255, 255, 0.58);
+}
+
+.ind-nav-tooltip {
+  position: absolute;
+  right: 0;
+  bottom: 24px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.ind-nav-item:hover .ind-nav-tooltip,
+.ind-nav-item:focus-visible .ind-nav-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Layer 07: Global Website Navigation Mirror (above light-speed canvas) */
+.ind-global-header {
+  position: absolute;
+  top: 4%;
+  left: 5%;
+  right: 5%;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2vw;
+  font-size: clamp(13px, 1.25vw, 23px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.ind-global-brand,
+.ind-global-top {
+  pointer-events: auto;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.ind-global-brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ind-global-brand img {
+  width: 2.55em;
+  margin-right: 0.55em;
+}
+
+.ind-global-top {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  border-bottom: 2px solid #f0076a;
+  padding: 10px 0 6px;
+  transition: color 0.2s ease;
+}
+
+.ind-global-top:hover,
+.ind-global-top:focus-visible,
+.ind-global-brand:focus-visible {
+  color: #ef1976;
+  outline: none;
+}
+
+/* Mobile Dedicated Composition (Portrait / Narrow) */
+@media (max-width: 767px), (max-aspect-ratio: 4/5) {
+  .ind-scrim {
+    background:
+      linear-gradient(
+        0deg,
+        rgba(3, 13, 28, 0.88) 0%,
+        rgba(3, 13, 28, 0.62) 38%,
+        rgba(3, 13, 28, 0.16) 66%,
+        rgba(3, 13, 28, 0.34) 100%
+      );
+  }
+
+  .ind-typography {
+    left: 6vw;
+    right: 6vw;
+    top: auto;
+    bottom: clamp(78px, 12.5dvh, 118px);
+    transform: none;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .ind-meta-row {
+    margin-bottom: 8px;
+    gap: 12px;
+  }
+
+  .ind-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+
+  .ind-eyebrow-line {
+    width: 2em;
+    margin-right: 0.7em;
+  }
+
+  .ind-chapter-num {
+    font-size: 11px;
+  }
+
+  .ind-heading--xl {
+    font-size: clamp(44px, 13vw, 70px);
+  }
+
+  .ind-heading--lg {
+    font-size: clamp(38px, 11.4vw, 62px);
+  }
+
+  .ind-heading--md {
+    font-size: clamp(34px, 9.6vw, 54px);
+  }
+
+  .ind-description {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.45;
+    max-width: 100%;
+  }
+
+  .ind-products {
+    margin-top: 10px;
+    padding-top: 8px;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    max-width: 100%;
+  }
+
+  .ind-nav-wrap {
+    left: 6vw;
+    right: 6vw;
+    bottom: clamp(14px, 3dvh, 26px);
+  }
+
+  .ind-nav-item {
+    width: clamp(18px, 6.4vw, 30px);
+    padding: 12px 0 6px;
+  }
+
+  .ind-nav-tooltip {
+    display: none;
+  }
+
+  .ind-global-top {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ind-lightspeed-canvas {
+    display: none;
+  }
+}

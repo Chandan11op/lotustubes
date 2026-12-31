@@ -65,6 +65,7 @@ function drawCover(
  */
 export function LotusV3Experience() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const mainRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
   const brandBadgeRef = useRef<HTMLSpanElement | null>(null);
@@ -94,6 +95,7 @@ export function LotusV3Experience() {
         ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
         : false,
     dirty: true,
+    offscreenPaused: false,
     w: 0,
     h: 0,
     t0: 0,
@@ -101,8 +103,14 @@ export function LotusV3Experience() {
 
   const poolRef = useRef<Map<number, PoolSlot>>(new Map());
 
+  const getHeroMaxY = () => {
+    const main = mainRef.current;
+    const h = main ? main.offsetHeight : document.documentElement.scrollHeight;
+    return Math.max(1, h - window.innerHeight);
+  };
+
   const jumpTo = (n: number) => {
-    const maxY = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const maxY = getHeroMaxY();
     window.scrollTo({
       top: (maxY * n) / 13,
       behavior: 'instant' as ScrollBehavior,
@@ -415,9 +423,23 @@ export function LotusV3Experience() {
     };
 
     const tick = (t: number) => {
-      let target =
-        (13 * window.scrollY) /
-        Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const heroHeight = mainRef.current?.offsetHeight ?? document.documentElement.scrollHeight;
+      const maxY = Math.max(1, heroHeight - window.innerHeight);
+
+      if (window.scrollY > heroHeight + 40) {
+        if (!st.offscreenPaused) {
+          st.offscreenPaused = true;
+          pool.forEach(({ v }) => v.pause());
+        }
+        rafId = requestAnimationFrame(tick);
+        return;
+      } else if (st.offscreenPaused) {
+        st.offscreenPaused = false;
+        syncVideos();
+        st.dirty = true;
+      }
+
+      let target = Math.min(13, Math.max(0, (13 * window.scrollY) / maxY));
 
       if (reduced) {
         target =
@@ -460,7 +482,7 @@ export function LotusV3Experience() {
 
   return (
     <div className="v3-root">
-      <main className="v3-main">
+      <main ref={mainRef} className="v3-main">
         <section ref={stageRef} className="v3-stage" data-testid="v3-stage">
           <canvas ref={canvasRef} className="v3-canvas" />
 
