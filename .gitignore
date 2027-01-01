@@ -1,6 +1,17 @@
+# Dependencies
 node_modules/
 .vite/
 dist/
 *.tsbuildinfo
+
+# Logs & Playwright artifacts
 .playwright-mcp/
 mcp-server*.log
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Runtime local backend store (generated automatically in dev if MONGODB_URI is unset)
+server/data/store.json

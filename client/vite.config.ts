@@ -71,5 +71,11 @@ export default defineConfig({
     watch: {
       ignored: ['**/Assets/**'],
     },
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5000',
+        changeOrigin: true,
+      },
+    },
   },
 });
