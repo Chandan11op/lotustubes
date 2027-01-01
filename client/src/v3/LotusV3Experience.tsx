@@ -25,7 +25,6 @@ interface PoolSlot {
   v: HTMLVideoElement;
   a: HTMLImageElement;
   b: HTMLImageElement;
-  layer?: HTMLCanvasElement;
 }
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -148,6 +147,12 @@ export function LotusV3Experience() {
     const pool = poolRef.current;
     let rafId = 0;
     let logoCanvas: HTMLCanvasElement | null = null;
+    let scratchLayer: HTMLCanvasElement | null = null;
+    let cachedHeroHeight = mainRef.current?.offsetHeight || window.innerHeight * 9.6;
+    let cachedMaxY = Math.max(1, cachedHeroHeight - window.innerHeight);
+    let lastPaintedP = -1;
+    let lastVideoTime = -1;
+    let inView = true;
 
     const flower = loadImg('flower.webp');
     const brand = loadImg('brand.webp');
@@ -158,17 +163,39 @@ export function LotusV3Experience() {
       st.dirty = true;
     };
 
-    // Preload lightweight start/end stills across all 11 chapters for instant fast-jump & reverse-scroll fallbacks
+    // Stage 1: load opening poster stills immediately; defer chapters 2..11 until browser is idle
     const stills = new Map<number, { a: HTMLImageElement; b: HTMLImageElement }>();
-    const preloadTimer = window.setTimeout(() => {
-      for (let idx = 0; idx < 11; idx++) {
-        const a = loadImg(`${idx + 1}start.jpg`);
-        const b = loadImg(`${idx + 1}end.jpg`);
-        a.onload = () => { st.dirty = true; };
-        b.onload = () => { st.dirty = true; };
-        stills.set(idx, { a, b });
+    const loadStillPair = (idx: number) => {
+      if (stills.has(idx)) return stills.get(idx)!;
+      const a = loadImg(`${idx + 1}start.jpg`);
+      const b = loadImg(`${idx + 1}end.jpg`);
+      a.onload = () => { st.dirty = true; };
+      b.onload = () => { st.dirty = true; };
+      const pair = { a, b };
+      stills.set(idx, pair);
+      return pair;
+    };
+    loadStillPair(0);
+
+    let idleHandle = 0;
+    const scheduleIdleStills = () => {
+      let nextIdx = 1;
+      const loadNext = () => {
+        if (nextIdx >= 11) return;
+        loadStillPair(nextIdx++);
+        if ('requestIdleCallback' in window) {
+          idleHandle = (window as Window & { requestIdleCallback: (cb: () => void) => number }).requestIdleCallback(loadNext);
+        } else {
+          idleHandle = globalThis.setTimeout(loadNext, 90);
+        }
+      };
+      if ('requestIdleCallback' in window) {
+        idleHandle = (window as Window & { requestIdleCallback: (cb: () => void) => number }).requestIdleCallback(loadNext);
+      } else {
+        idleHandle = globalThis.setTimeout(loadNext, 250);
       }
-    }, 120);
+    };
+    scheduleIdleStills();
 
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
@@ -190,9 +217,12 @@ export function LotusV3Experience() {
       pool.forEach(({ v }, k) => {
         if (Math.abs(k - i) > 1) {
           v.pause();
-          v.removeAttribute('src');
-          v.load();
           pool.delete(k);
+          // Defer hardware decoder teardown off the active scroll rAF frame
+          globalThis.setTimeout(() => {
+            v.removeAttribute('src');
+            v.load();
+          }, 80);
         }
       });
 
@@ -204,19 +234,12 @@ export function LotusV3Experience() {
           v.playsInline = true;
           v.preload = 'auto';
           v.src = `/assets/v3/${k + 1}.mp4`;
-          const cached = stills.get(k);
-          const a = cached ? cached.a : loadImg(`${k + 1}start.jpg`);
-          const b = cached ? cached.b : loadImg(`${k + 1}end.jpg`);
           v.onloadeddata = () => {
             st.dirty = true;
+            scheduleRaf();
           };
-          a.onload = () => {
-            st.dirty = true;
-          };
-          b.onload = () => {
-            st.dirty = true;
-          };
-          pool.set(k, { v, a, b });
+          const pair = loadStillPair(k);
+          pool.set(k, { v, a: pair.a, b: pair.b });
         }
       });
 
@@ -234,9 +257,13 @@ export function LotusV3Experience() {
     };
 
     const resize = () => {
-      const r = Math.min(window.devicePixelRatio || 1, 2, 1920 / Math.max(1, cn.clientWidth));
+      const mobile = cn.clientWidth / Math.max(1, cn.clientHeight) < 0.8;
+      const maxDpr = mobile ? 1.25 : 1.5;
+      const r = Math.min(window.devicePixelRatio || 1, maxDpr, 1920 / Math.max(1, cn.clientWidth));
       cn.width = st.w = Math.round(cn.clientWidth * r);
       cn.height = st.h = Math.round(cn.clientHeight * r);
+      cachedHeroHeight = mainRef.current?.offsetHeight || window.innerHeight * 9.6;
+      cachedMaxY = Math.max(1, cachedHeroHeight - window.innerHeight);
       st.dirty = true;
     };
 
@@ -275,8 +302,8 @@ export function LotusV3Experience() {
       c.clearRect(0, 0, w, h);
       drawCoverInRect(c, frame, vidCx - vidW * 0.5, vidCy - vidH * 0.5, vidW, vidH);
 
-      // Feathered flagship product shot overlay
-      const product = ease((u - 0.15) / 0.32) * (1 - ease((u - 0.8) / 0.2));
+      // Feathered flagship product shot overlay (prompt reveal, crisp exit, zero overlap)
+      const product = ease((u - 0.08) / 0.22) * (1 - ease((u - 0.8) / 0.14));
       if (product && slot.b.naturalWidth) {
         c.save();
         c.globalAlpha = product;
@@ -292,12 +319,12 @@ export function LotusV3Experience() {
         grad.addColorStop(0.42, '#fff');
         grad.addColorStop(1, '#fff');
 
-        if (!slot.layer || slot.layer.width !== w || slot.layer.height !== h) {
-          slot.layer = document.createElement('canvas');
-          slot.layer.width = w;
-          slot.layer.height = h;
+        if (!scratchLayer) scratchLayer = document.createElement('canvas');
+        if (scratchLayer.width !== w || scratchLayer.height !== h) {
+          scratchLayer.width = w;
+          scratchLayer.height = h;
         }
-        const d = slot.layer.getContext('2d');
+        const d = scratchLayer.getContext('2d');
         if (d) {
           d.globalCompositeOperation = 'source-over';
           d.clearRect(0, 0, w, h);
@@ -312,7 +339,7 @@ export function LotusV3Experience() {
           g.addColorStop(1, '#fff0');
           d.fillStyle = g;
           d.fillRect(0, 0, w, h);
-          c.drawImage(slot.layer, 0, 0);
+          c.drawImage(scratchLayer, 0, 0);
         }
         c.restore();
       }
@@ -361,10 +388,22 @@ export function LotusV3Experience() {
           m.drawImage(brand, logoX, logoY, logoW, logoH);
           c.globalCompositeOperation = 'destination-in';
           c.drawImage(logoCanvas, 0, 0);
-          // Controlled translucent brand overlay keeps Lotus pink/navy/metallic recognizable over live footage
+          // Controlled translucent brand overlay preserves live video inside petals/wordmark
+          // plus slightly firmer contrast across lower tagline & industry symbols
           c.globalCompositeOperation = 'source-atop';
           c.globalAlpha = ease(q) * 0.44;
           c.drawImage(brand, logoX, logoY, logoW, logoH);
+          if (q > 0.72) {
+            const subY = logoY + logoH * 0.64;
+            const subH = logoH * 0.36;
+            c.save();
+            c.beginPath();
+            c.rect(logoX, subY, logoW, subH);
+            c.clip();
+            c.globalAlpha = ease((q - 0.72) / 0.28) * 0.38;
+            c.drawImage(brand, logoX, logoY, logoW, logoH);
+            c.restore();
+          }
           c.globalAlpha = 1;
           c.globalCompositeOperation = 'source-over';
         }
@@ -410,14 +449,14 @@ export function LotusV3Experience() {
         footerRef.current.style.opacity = String(1 - ease((p - 11.2) / 0.6));
       }
       if (copyRef.current) {
-        const tailOut = 1 - ease((p - 10.7) / 0.6);
+        const tailOut = 1 - ease((p - 10.7) / 0.55);
         copyRef.current.style.color = small ? '#081d42' : 'white';
         copyRef.current.style.opacity = String(
-          ease((p - 0.93) / 0.23) * (1 - ease((u - 0.82) / 0.18)) * ease(u / 0.14) * tailOut
+          ease((p - 0.93) / 0.2) * (1 - ease((u - 0.84) / 0.16)) * ease(u / 0.1) * tailOut
         );
-        copyRef.current.style.transform = `translateY(${
-          (1 - ease(u / 0.23)) * 22 - ease((u - 0.8) / 0.2) * 22
-        }px)`;
+        copyRef.current.style.transform = `translate3d(0, ${(
+          (1 - ease(u / 0.16)) * 22 - ease((u - 0.82) / 0.18) * 20
+        ).toFixed(1)}px, 0)`;
         copyRef.current.style.top = small ? '81%' : mobile ? '24%' : '50%';
       }
       if (headingRef.current) {
@@ -446,55 +485,97 @@ export function LotusV3Experience() {
       }
     };
 
-    const tick = (t: number) => {
-      const heroHeight = mainRef.current?.offsetHeight ?? document.documentElement.scrollHeight;
-      const maxY = Math.max(1, heroHeight - window.innerHeight);
+    const scheduleRaf = () => {
+      if (!rafId && inView) rafId = requestAnimationFrame(tick);
+    };
 
-      if (window.scrollY > heroHeight + 40) {
+    const tick = (t: number) => {
+      rafId = 0;
+      if (!inView || window.scrollY > cachedHeroHeight + 60) {
         if (!st.offscreenPaused) {
           st.offscreenPaused = true;
           pool.forEach(({ v }) => v.pause());
         }
-        rafId = requestAnimationFrame(tick);
         return;
-      } else if (st.offscreenPaused) {
+      }
+      if (st.offscreenPaused) {
         st.offscreenPaused = false;
         syncVideos();
         st.dirty = true;
       }
 
-      // Map 960vh hero so p = 12.0..12.75 holds the complete animated logo for ~50vh on clean white
-      let target = Math.min(12.75, Math.max(0, (12.75 * window.scrollY) / maxY));
-
+      // Track Lenis scroll directly (no stacked second lerp lag)
+      let target = Math.min(12.75, Math.max(0, (12.75 * window.scrollY) / cachedMaxY));
       if (reduced) {
         target =
           target < 0.55
             ? 0
             : target >= 12
-              ? 13
+              ? 12.75
               : Math.min(11.6, Math.floor(Math.max(1, target)) + 0.6);
       }
 
-      if (Math.abs(target - st.p) > 0.0001 || st.dirty || (!st.paused && t - st.t0 > 32)) {
-        st.p =
-          Math.abs(target - st.p) < 0.001 || reduced || Math.abs(st.p - target) > 2
-            ? target
-            : st.p + (target - st.p) * 0.24;
+      const activeSlot = pool.get(st.last);
+      const vidTime = activeSlot && activeSlot.v.readyState >= 2 ? activeSlot.v.currentTime : -1;
+      const vidAdvanced = !st.paused && vidTime >= 0 && Math.abs(vidTime - lastVideoTime) > 0.015;
+      const pChanged = Math.abs(target - lastPaintedP) > 0.00015;
+
+      if (pChanged || st.dirty || (vidAdvanced && t - st.t0 > 24)) {
+        st.p = target;
         paint();
+        lastPaintedP = target;
+        lastVideoTime = vidTime;
         st.dirty = false;
         st.t0 = t;
       }
-      rafId = requestAnimationFrame(tick);
+
+      // Keep ticking while video plays or scroll is actively inside hero
+      if (!st.paused || st.dirty) {
+        scheduleRaf();
+      }
     };
 
+    const onScroll = () => scheduleRaf();
+
+    // Completely halt rAF & video decoding when scrolled past the hero section
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+        if (inView) {
+          if (st.offscreenPaused) {
+            st.offscreenPaused = false;
+            syncVideos();
+          }
+          st.dirty = true;
+          scheduleRaf();
+        } else {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          st.offscreenPaused = true;
+          pool.forEach(({ v }) => v.pause());
+        }
+      },
+      { rootMargin: '120px 0px' }
+    );
+    if (mainRef.current) io.observe(mainRef.current);
+
     window.addEventListener('resize', resize);
+    window.addEventListener('scroll', onScroll, { passive: true });
     resize();
-    rafId = requestAnimationFrame(tick);
+    scheduleRaf();
 
     return () => {
-      window.clearTimeout(preloadTimer);
-      cancelAnimationFrame(rafId);
+      io.disconnect();
+      if ('cancelIdleCallback' in window && idleHandle) {
+        (window as Window & { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(idleHandle);
+      } else {
+        window.clearTimeout(idleHandle);
+      }
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', onScroll);
       pool.forEach(({ v }) => {
         v.pause();
         v.removeAttribute('src');
