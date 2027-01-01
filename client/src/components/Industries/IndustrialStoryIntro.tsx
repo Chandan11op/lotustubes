@@ -4,7 +4,6 @@ import {
   INDUSTRIES_DATA,
   bandProgress,
   clamp01,
-  easeInCubic,
   easeInOutCubic,
   easeOutCubic,
   smoothstep,
@@ -32,26 +31,29 @@ export interface IntroLayerHandle {
   pauseAllVideos: () => void;
 }
 
-const WHITE_RGB: [number, number, number] = [255, 255, 255];
-const NAVY_RGB: [number, number, number] = [7, 19, 33];
-
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-
-function lerpRgb(
-  from: [number, number, number],
-  to: [number, number, number],
-  t: number
-): string {
-  const r = Math.round(lerp(from[0], to[0], t));
-  const g = Math.round(lerp(from[1], to[1], t));
-  const b = Math.round(lerp(from[2], to[2], t));
-  return `rgb(${r}, ${g}, ${b})`;
+interface CachedWordMask {
+  cw: number;
+  ch: number;
+  dpr: number;
+  boxX: number;
+  boxY: number;
+  boxW: number;
+  boxH: number;
+  maskCanvas: HTMLCanvasElement;
+  strokeCanvas: HTMLCanvasElement;
 }
 
-/**
- * Pixel-scans the live rendered "O" glyph at 2x font scale so the camera flies
- * straight through the exact hollow counter across fonts, DPIs, and resizes.
- */
+const WHITE_RGB: [number, number, number] = [255, 255, 255];
+const NAVY_RGB: [number, number, number] = [7, 19, 33];
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+function lerpRgb(from: [number, number, number], to: [number, number, number], t: number): string {
+  return `rgb(${Math.round(lerp(from[0], to[0], t))}, ${Math.round(
+    lerp(from[1], to[1], t)
+  )}, ${Math.round(lerp(from[2], to[2], t))})`;
+}
+
+/** Measures the live rendered "O" glyph counter at 2x font scale. */
 function measureOGlyphCounter(el: HTMLElement | null): OCounterMetrics | null {
   if (!el) return null;
   const rect = el.getBoundingClientRect();
@@ -78,10 +80,8 @@ function measureOGlyphCounter(el: HTMLElement | null): OCounterMetrics | null {
   ctx.fillText('O', cw * 0.5, ch * 0.5);
 
   const img = ctx.getImageData(0, 0, cw, ch).data;
-  const alphaAt = (x: number, y: number) => {
-    if (x < 0 || x >= cw || y < 0 || y >= ch) return 255;
-    return img[(y * cw + x) * 4 + 3];
-  };
+  const alphaAt = (x: number, y: number) =>
+    x < 0 || x >= cw || y < 0 || y >= ch ? 255 : img[(y * cw + x) * 4 + 3];
 
   let topGlyph = ch;
   let bottomGlyph = 0;
@@ -101,7 +101,6 @@ function measureOGlyphCounter(el: HTMLElement | null): OCounterMetrics | null {
 
   const midX = Math.round((leftGlyph + rightGlyph) * 0.5);
   const midY = Math.round((topGlyph + bottomGlyph) * 0.5);
-
   let inL = midX;
   while (inL > 0 && alphaAt(inL, midY) < 128) inL--;
   let inR = midX;
@@ -124,7 +123,6 @@ function measureOGlyphCounter(el: HTMLElement | null): OCounterMetrics | null {
 
   const halfW = Math.max(4, inR - inL) * pxFactor * 0.5;
   const halfH = Math.max(4, inB - inT) * pxFactor * 0.5;
-
   const safeHalfW = halfW + Math.min(6, halfW * 0.22);
   const safeHalfH = halfH + Math.min(10, halfH * 0.22);
 
@@ -137,83 +135,55 @@ function measureOGlyphCounter(el: HTMLElement | null): OCounterMetrics | null {
   };
 }
 
-/**
- * Draws a live continuously playing HTMLVideoElement strictly clipped inside the phrase
- * using Canvas2D `globalCompositeOperation = 'source-in'`. Independent of scroll position.
- */
-function paintMaskedVideoWord(
-  canvas: HTMLCanvasElement,
+/** Builds cached solid-alpha & crisp-rim-stroke canvases once per resize/font load. */
+function buildWordMaskCache(
   text: string,
-  video: HTMLVideoElement | null,
-  filterCss: string,
-  focal: [number, number],
-  accentColor: string,
+  cw: number,
+  ch: number,
   dpr: number
-) {
-  const cw = canvas.clientWidth;
-  const ch = canvas.clientHeight;
-  if (!cw || !ch) return;
-
+): CachedWordMask {
   const pw = Math.max(1, Math.round(cw * dpr));
   const ph = Math.max(1, Math.round(ch * dpr));
-  if (canvas.width !== pw || canvas.height !== ph) {
-    canvas.width = pw;
-    canvas.height = ph;
-  }
 
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, cw, ch);
+  const maskCanvas = document.createElement('canvas');
+  maskCanvas.width = pw;
+  maskCanvas.height = ph;
+  const mctx = maskCanvas.getContext('2d')!;
+  mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   const upper = text.toUpperCase();
   const baseFontPx = Math.min(ch * 0.9, cw * 0.25);
-  ctx.font = `400 ${baseFontPx}px 'LotusBebas', 'Barlow Condensed', sans-serif`;
-  const measured = ctx.measureText(upper);
+  mctx.font = `400 ${baseFontPx}px 'LotusBebas', 'Barlow Condensed', sans-serif`;
+  const measured = mctx.measureText(upper);
   const maxWidth = cw * 0.95;
   const fitScale = measured.width > maxWidth ? maxWidth / measured.width : 1;
   const finalFontPx = Math.max(36, baseFontPx * fitScale);
 
-  ctx.font = `400 ${finalFontPx}px 'LotusBebas', 'Barlow Condensed', sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  mctx.font = `400 ${finalFontPx}px 'LotusBebas', 'Barlow Condensed', sans-serif`;
+  mctx.textAlign = 'center';
+  mctx.textBaseline = 'middle';
+  mctx.fillStyle = '#FFFFFF';
+  mctx.fillText(upper, cw * 0.5, ch * 0.53);
 
-  ctx.globalCompositeOperation = 'source-over';
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fillText(upper, cw * 0.5, ch * 0.53);
+  const m2 = mctx.measureText(upper);
+  const boxW = Math.max(cw * 0.42, m2.width * 1.06);
+  const boxH = finalFontPx * 1.04;
+  const boxX = (cw - boxW) * 0.5;
+  const boxY = ch * 0.52 - boxH * 0.5;
 
-  ctx.globalCompositeOperation = 'source-in';
-  if (video && video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
-    const sw = video.videoWidth;
-    const sh = video.videoHeight;
-    const m = ctx.measureText(upper);
-    const boxW = Math.max(cw * 0.42, m.width * 1.06);
-    const boxH = finalFontPx * 1.04;
-    const scale = Math.max(boxW / sw, boxH / sh);
-    const dw = sw * scale;
-    const dh = sh * scale;
-    // Configurable focal point inside each word's letterform mask
-    const dx = (cw - boxW) * 0.5 + (boxW - dw) * focal[0];
-    const dy = (ch - boxH) * 0.52 + (boxH - dh) * focal[1];
+  const strokeCanvas = document.createElement('canvas');
+  strokeCanvas.width = pw;
+  strokeCanvas.height = ph;
+  const sctx = strokeCanvas.getContext('2d')!;
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  sctx.font = mctx.font;
+  sctx.textAlign = 'center';
+  sctx.textBaseline = 'middle';
+  sctx.strokeStyle = 'rgba(232, 240, 248, 0.36)';
+  sctx.lineWidth = Math.max(0.85, finalFontPx * 0.0085);
+  sctx.strokeText(upper, cw * 0.5, ch * 0.53);
 
-    ctx.save();
-    if ('filter' in ctx) ctx.filter = filterCss;
-    ctx.drawImage(video, dx, dy, dw, dh);
-    ctx.restore();
-  } else {
-    const grad = ctx.createLinearGradient(0, 0, cw, ch);
-    grad.addColorStop(0, '#3C4D63');
-    grad.addColorStop(0.5, accentColor);
-    grad.addColorStop(1, '#1E2D40');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, cw, ch);
-  }
-
-  ctx.globalCompositeOperation = 'source-over';
-  ctx.strokeStyle = 'rgba(232, 240, 248, 0.34)';
-  ctx.lineWidth = Math.max(0.8, finalFontPx * 0.0085);
-  ctx.strokeText(upper, cw * 0.5, ch * 0.53);
+  return { cw, ch, dpr, boxX, boxY, boxW, boxH, maskCanvas, strokeCanvas };
 }
 
 type VideoWithRVFC = HTMLVideoElement & {
@@ -221,6 +191,12 @@ type VideoWithRVFC = HTMLVideoElement & {
   cancelVideoFrameCallback?: (id: number) => void;
 };
 
+/**
+ * Editorial kinetic typography intro (Scenes 01..05) with:
+ * - Zero dead scroll: 18/64/18 statement timing & 20/60/20 word timing with prompt overlap
+ * - Crisp translateY (28–36px) + opacity + subtle scale (no excessive clip/rotateX/blur)
+ * - Cached text alpha masks + requestVideoFrameCallback + duplicate-frame skipping
+ */
 export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
   function IndustrialStoryIntro(_, ref) {
     const introLayerRef = useRef<HTMLDivElement | null>(null);
@@ -254,8 +230,11 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
     const s4OGlyphRef = useRef<HTMLSpanElement | null>(null);
 
     const oMetricsRef = useRef<OCounterMetrics | null>(null);
+    const maskCacheRef = useRef<Map<number, CachedWordMask>>(new Map());
+    const lastDrawnTimeRef = useRef<Map<number, number>>(new Map());
+    const slotSizeRef = useRef({ w: 0, h: 0, dpr: 1 });
 
-    // Active HTML5 MP4 video pool (keeps strictly active ± 1 loaded; never plays all 6 at once)
+    // Active HTML5 MP4 video pool (1 playing + 1 adjacent buffered; releases offscreen decoders)
     const videoPoolRef = useRef<Map<number, VideoWithRVFC>>(new Map());
     const videoStateRef = useRef<{
       activeIdx: number;
@@ -273,21 +252,82 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
       mounted: true,
     });
 
-    const drawActiveVideoWord = (idx: number) => {
+    const getOrBuildMask = (idx: number, canvas: HTMLCanvasElement): CachedWordMask | null => {
+      const spec = INDUSTRIES_DATA[idx];
+      if (!spec) return null;
+      const cw = slotSizeRef.current.w || canvas.clientWidth;
+      const ch = slotSizeRef.current.h || canvas.clientHeight;
+      if (!cw || !ch) return null;
+      const dpr = slotSizeRef.current.dpr || Math.min(window.devicePixelRatio || 1, 1.5);
+      const cached = maskCacheRef.current.get(idx);
+      if (cached && cached.cw === cw && cached.ch === ch && cached.dpr === dpr) {
+        return cached;
+      }
+      const built = buildWordMaskCache(spec.phrase, cw, ch, dpr);
+      maskCacheRef.current.set(idx, built);
+      return built;
+    };
+
+    const drawActiveVideoWord = (idx: number, force = false) => {
       const canvas = s3CanvasRefs.current[idx];
       const spec = INDUSTRIES_DATA[idx];
       if (!canvas || !spec) return;
       const video = videoPoolRef.current.get(idx) ?? null;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-      paintMaskedVideoWord(
-        canvas,
-        spec.phrase,
-        video,
-        spec.maskFilter,
-        spec.videoFocal,
-        spec.accentColor,
-        dpr
-      );
+      const hasVideo = video && video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0;
+      const curTime = hasVideo ? video.currentTime : -1;
+
+      if (!force && hasVideo && lastDrawnTimeRef.current.get(idx) === curTime) {
+        return;
+      }
+
+      const mask = getOrBuildMask(idx, canvas);
+      if (!mask) return;
+      const { cw, ch, dpr, boxX, boxY, boxW, boxH, maskCanvas, strokeCanvas } = mask;
+      const pw = maskCanvas.width;
+      const ph = maskCanvas.height;
+      if (canvas.width !== pw || canvas.height !== ph) {
+        canvas.width = pw;
+        canvas.height = ph;
+      }
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, pw, ph);
+
+      // Blit cached solid alpha mask (zero fillText / measureText per frame)
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(maskCanvas, 0, 0);
+
+      ctx.globalCompositeOperation = 'source-in';
+      if (hasVideo) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const sw = video.videoWidth;
+        const sh = video.videoHeight;
+        const scale = Math.max(boxW / sw, boxH / sh);
+        const dw = sw * scale;
+        const dh = sh * scale;
+        const dx = boxX + (boxW - dw) * spec.videoFocal[0];
+        const dy = boxY + (boxH - dh) * spec.videoFocal[1];
+
+        ctx.drawImage(video, dx, dy, dw, dh);
+        // Lightweight GPU-friendly exposure lift without expensive per-frame ctx.filter CPU stalls
+        ctx.globalCompositeOperation = 'source-atop';
+        ctx.fillStyle = 'rgba(225, 236, 248, 0.14)';
+        ctx.fillRect(0, 0, cw, ch);
+        lastDrawnTimeRef.current.set(idx, curTime);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, pw, ph);
+        grad.addColorStop(0, '#3C4D63');
+        grad.addColorStop(0.5, spec.accentColor);
+        grad.addColorStop(1, '#1E2D40');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, pw, ph);
+      }
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(strokeCanvas, 0, 0);
     };
 
     const stopVideoPump = () => {
@@ -311,22 +351,17 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
       }
 
       const activeVid = videoPoolRef.current.get(vs.activeIdx) ?? null;
-
-      // Prefer requestVideoFrameCallback for exact decoded frame pacing; fallback to rAF
       if (activeVid && typeof activeVid.requestVideoFrameCallback === 'function') {
         if (vs.rvfcVideo === activeVid && vs.rvfcId) return;
         stopVideoPump();
         vs.rvfcVideo = activeVid;
         const onFrame = () => {
-          if (!vs.mounted || !vs.s3Visible || videoStateRef.current.rvfcVideo !== activeVid) {
-            return;
-          }
+          if (!vs.mounted || !vs.s3Visible || videoStateRef.current.rvfcVideo !== activeVid) return;
           drawActiveVideoWord(vs.activeIdx);
           vs.rvfcId = activeVid.requestVideoFrameCallback!(onFrame);
         };
         vs.rvfcId = activeVid.requestVideoFrameCallback(onFrame);
-        // Paint immediately while waiting for next video frame
-        drawActiveVideoWord(vs.activeIdx);
+        drawActiveVideoWord(vs.activeIdx, true);
         return;
       }
 
@@ -346,15 +381,13 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
       const pool = videoPoolRef.current;
       const vs = videoStateRef.current;
 
-      // Only retain center ± 1 (max 2–3 videos; prewarm keeps only 0 & 1 ready)
+      // Lean pool: keep active + next (max 2 decoders active)
       const keep = new Set<number>();
       if (prewarmOnly) {
         keep.add(0);
-        keep.add(1);
       } else {
-        for (let k = centerIdx - 1; k <= centerIdx + 1; k++) {
-          if (k >= 0 && k < INDUSTRIES_DATA.length) keep.add(k);
-        }
+        keep.add(centerIdx);
+        if (centerIdx + 1 < INDUSTRIES_DATA.length) keep.add(centerIdx + 1);
       }
 
       for (const [k, vid] of pool.entries()) {
@@ -365,9 +398,13 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
             vs.rvfcVideo = null;
           }
           vid.pause();
-          vid.removeAttribute('src');
-          vid.load();
           pool.delete(k);
+          lastDrawnTimeRef.current.delete(k);
+          // Defer hardware decoder teardown off the active scroll frame
+          globalThis.setTimeout(() => {
+            vid.removeAttribute('src');
+            vid.load();
+          }, 80);
         }
       }
 
@@ -384,7 +421,7 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
           v.src = spec.videoUrl;
           v.addEventListener('loadeddata', () => {
             if (vs.mounted && vs.s3Visible && vs.activeIdx === k) {
-              drawActiveVideoWord(k);
+              drawActiveVideoWord(k, true);
               startVideoPump();
             }
           });
@@ -392,12 +429,9 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
         }
       });
 
-      // Play ONLY the active word video (adjacent ±1 stay buffered & paused for instant entry)
       pool.forEach((vid, k) => {
         if (!prewarmOnly && k === centerIdx) {
-          vid.play().catch(() => {
-            // Autoplay rejected gracefully; first decoded frame still renders
-          });
+          vid.play().catch(() => {});
         } else {
           vid.pause();
         }
@@ -423,11 +457,24 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
     useEffect(() => {
       videoStateRef.current.mounted = true;
 
+      const updateSlotSize = () => {
+        const roller = s3SlotRefs.current[0]?.parentElement;
+        if (roller && roller.clientWidth > 0 && roller.clientHeight > 0) {
+          slotSizeRef.current = {
+            w: roller.clientWidth,
+            h: roller.clientHeight,
+            dpr: Math.min(window.devicePixelRatio || 1, 1.5),
+          };
+        }
+      };
+
       const onResize = () => {
         oMetricsRef.current = null;
+        maskCacheRef.current.clear();
+        updateSlotSize();
         remeasureO();
         if (videoStateRef.current.activeIdx >= 0) {
-          drawActiveVideoWord(videoStateRef.current.activeIdx);
+          drawActiveVideoWord(videoStateRef.current.activeIdx, true);
         }
       };
       window.addEventListener('resize', onResize);
@@ -437,9 +484,11 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
         document.fonts.ready.then(() => {
           if (cancelled) return;
           oMetricsRef.current = null;
+          maskCacheRef.current.clear();
+          updateSlotSize();
           remeasureO();
           if (videoStateRef.current.activeIdx >= 0) {
-            drawActiveVideoWord(videoStateRef.current.activeIdx);
+            drawActiveVideoWord(videoStateRef.current.activeIdx, true);
           }
         });
       }
@@ -455,6 +504,7 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
           vid.load();
         });
         videoPoolRef.current.clear();
+        maskCacheRef.current.clear();
       };
     }, []);
 
@@ -470,43 +520,43 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
           introLayer.style.display = p >= 0.999 ? 'none' : 'block';
         }
 
-        const navyT = easeInOutCubic(bandProgress(p, [0.19, 0.34]));
+        const navyT = easeInOutCubic(bandProgress(p, [0.16, 0.27]));
         if (bgRef.current) {
           bgRef.current.style.backgroundColor = lerpRgb(WHITE_RGB, NAVY_RGB, navyT);
           bgRef.current.style.opacity = '1';
         }
 
         if (sheenRef.current) {
-          const sheenT = bandProgress(p, [0.17, 0.38]);
-          const sheenOp = Math.sin(Math.PI * sheenT) * 0.85;
-          sheenRef.current.style.opacity = String(p >= 0.17 && p <= 0.38 ? sheenOp : 0);
-          sheenRef.current.style.transform = `translate3d(${((sheenT - 0.5) * 44).toFixed(2)}%, 0, 0)`;
+          const sheenT = bandProgress(p, [0.15, 0.34]);
+          sheenRef.current.style.opacity = String(
+            p >= 0.15 && p <= 0.34 ? Math.sin(Math.PI * sheenT) * 0.72 : 0
+          );
+          sheenRef.current.style.transform = `translate3d(${((sheenT - 0.5) * 38).toFixed(1)}%, 0, 0)`;
         }
 
-        // ── SCENE 01: "It begins / with steel." (0.00–0.20)
+        // ── SCENE 01: "It begins / with steel." (18% enter / 64% rest / 18% exit; overlaps S2)
         const s1 = s1Ref.current;
         const s1L1 = s1L1Ref.current;
         const s1L2 = s1L2Ref.current;
         if (s1 && s1L1 && s1L2) {
-          const visible = p <= 0.25;
+          const visible = p <= 0.22;
           s1.style.display = visible ? 'flex' : 'none';
           if (visible) {
-            const enterT = bandProgress(p, [0.0, 0.06]);
-            const exitT = bandProgress(p, [0.16, 0.24]);
-            const l1In = easeOutCubic(enterT / 0.72);
-            const l2In = easeOutCubic((enterT - 0.12) / 0.78);
-            const exitE = easeInCubic(exitT);
+            const t = bandProgress(p, bands.s1Steel);
+            const inE = easeOutCubic(clamp01(t / 0.18));
+            const outE = t > 0.82 ? easeInOutCubic(clamp01((t - 0.82) / 0.18)) : 0;
+            const op = inE * (1 - outE);
 
-            s1.style.opacity = String(1 - exitE);
-            s1.style.transform = `translate3d(0, ${(-exitE * 12).toFixed(2)}vh, 0)`;
-            s1L1.style.transform = `translate3d(0, ${((1 - l1In) * 95).toFixed(
-              2
-            )}%, 0) rotateX(${((1 - l1In) * 12).toFixed(2)}deg)`;
-            s1L2.style.transform = `translate3d(0, ${((1 - l2In) * 95).toFixed(
-              2
-            )}%, 0) rotateX(${((1 - l2In) * 12).toFixed(2)}deg)`;
+            s1.style.opacity = String(op);
+            s1.style.transform = `translate3d(0, ${((1 - inE) * 30 - outE * 26).toFixed(
+              1
+            )}px, 0) scale(${(0.985 + 0.015 * inE + 0.01 * outE).toFixed(4)})`;
 
-            const metalSweep = bandProgress(p, [0.0, 0.22]);
+            const l2In = easeOutCubic(clamp01((t - 0.04) / 0.18));
+            s1L1.style.transform = `translate3d(0, ${((1 - inE) * 18).toFixed(1)}px, 0)`;
+            s1L2.style.transform = `translate3d(0, ${((1 - l2In) * 24).toFixed(1)}px, 0)`;
+
+            const metalSweep = bandProgress(p, [0.0, 0.21]);
             if (softboxRef.current) {
               softboxRef.current.setAttribute('x', String((-52 + metalSweep * 182).toFixed(1)));
             }
@@ -518,64 +568,59 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
           }
         }
 
-        // ── SCENE 02: "But it goes / much further." (0.20–0.36)
+        // ── SCENE 02: "But it goes / much further." (18% enter / 64% rest / 18% exit)
         const s2 = s2Ref.current;
         const s2H = s2HeadingRef.current;
         const s2L1 = s2L1Ref.current;
         const s2L2 = s2L2Ref.current;
         if (s2 && s2H && s2L1 && s2L2) {
-          const visible = p >= 0.18 && p <= 0.39;
+          const visible = p >= 0.165 && p <= 0.375;
           s2.style.display = visible ? 'flex' : 'none';
           if (visible) {
-            const enterT = bandProgress(p, [0.19, 0.27]);
-            const exitT = bandProgress(p, [0.33, 0.385]);
-            const l1In = easeOutCubic(enterT / 0.72);
-            const l2In = easeOutCubic((enterT - 0.16) / 0.8);
-            const exitE = easeInCubic(exitT);
+            const t = bandProgress(p, [0.175, 0.365]);
+            const inE = easeOutCubic(clamp01(t / 0.18));
+            const outE = t > 0.82 ? easeInOutCubic(clamp01((t - 0.82) / 0.18)) : 0;
+            const inkT = smoothstep(bandProgress(p, [0.19, 0.245]));
 
-            const inkT = smoothstep(bandProgress(p, [0.215, 0.285]));
             s2H.style.color = lerpRgb(NAVY_RGB, WHITE_RGB, inkT);
-            s2.style.opacity = String(1 - exitE);
-            s2.style.transform = `translate3d(0, ${(-exitE * 9).toFixed(2)}vh, 0)`;
+            s2.style.opacity = String(inE * (1 - outE));
+            s2.style.transform = `translate3d(0, ${((1 - inE) * 32 - outE * 26).toFixed(
+              1
+            )}px, 0) scale(${(0.985 + 0.015 * inE + 0.01 * outE).toFixed(4)})`;
 
-            s2L1.style.transform = `translate3d(0, ${((1 - l1In) * 105).toFixed(
-              2
-            )}%, 0) rotateX(${((1 - l1In) * 14).toFixed(2)}deg)`;
-            s2L2.style.transform = `translate3d(0, ${((1 - l2In) * 105).toFixed(
-              2
-            )}%, 0) rotateX(${((1 - l2In) * 14).toFixed(2)}deg)`;
+            const l2In = easeOutCubic(clamp01((t - 0.04) / 0.18));
+            s2L1.style.transform = `translate3d(0, ${((1 - inE) * 16).toFixed(1)}px, 0)`;
+            s2L2.style.transform = `translate3d(0, ${((1 - l2In) * 22).toFixed(1)}px, 0)`;
           }
         }
 
-        // Prewarm industry1 & industry2 MP4s quietly during Scene 02
-        if (p >= 0.2 && p < 0.355) {
+        // Prewarm Medicine MP4 quietly during Scene 02
+        if (p >= 0.18 && p < 0.345) {
           syncVideoPool(0, true);
         }
 
-        // ── SCENE 03: "Behind every" × 6 continuously playing MP4 video-masked phrases
+        // ── SCENE 03: "Behind every" × 6 live MP4 words (20% enter / 60% rest / 20% exit)
         const s3 = s3Ref.current;
         if (s3) {
-          const visible = p >= 0.355 && p <= 0.815;
+          const visible = p >= 0.345 && p <= 0.805;
           s3.style.display = visible ? 'flex' : 'none';
 
           if (!visible) {
-            if (videoStateRef.current.s3Visible) {
-              pauseAllVideos();
-            }
+            if (videoStateRef.current.s3Visible) pauseAllVideos();
             for (let idx = 0; idx < s3SlotRefs.current.length; idx++) {
               const slot = s3SlotRefs.current[idx];
               if (slot) slot.style.display = 'none';
             }
           } else {
-            const enterS3 = easeOutCubic(bandProgress(p, [0.36, 0.39]));
-            const exitS3 = easeInCubic(bandProgress(p, [0.775, 0.81]));
+            const enterS3 = easeOutCubic(bandProgress(p, [0.345, 0.385]));
+            const exitS3 = easeInOutCubic(bandProgress(p, [0.77, 0.805]));
             s3.style.opacity = String(enterS3 * (1 - exitS3));
 
             if (s3PrefixRef.current) {
               s3PrefixRef.current.style.transform = `translate3d(0, ${(
                 (1 - enterS3) * 18 -
-                exitS3 * 22
-              ).toFixed(2)}px, 0)`;
+                exitS3 * 16
+              ).toFixed(1)}px, 0)`;
             }
 
             const local = bandProgress(p, bands.s3BehindEvery);
@@ -595,9 +640,7 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
               startVideoPump();
             }
 
-            if (s3MetaRef.current) {
-              s3MetaRef.current.style.opacity = String(enterS3 * (1 - exitS3));
-            }
+            if (s3MetaRef.current) s3MetaRef.current.style.opacity = String(enterS3 * (1 - exitS3));
             if (s3IdxTextRef.current) {
               s3IdxTextRef.current.textContent = INDUSTRIES_DATA[activeIdx].number;
             }
@@ -611,60 +654,52 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
             for (let idx = 0; idx < count; idx++) {
               const slot = s3SlotRefs.current[idx];
               if (!slot) continue;
-
               if (idx !== activeIdx) {
                 slot.style.display = 'none';
                 continue;
               }
-
               slot.style.display = 'flex';
               const isFirst = idx === 0;
               const isLast = idx === count - 1;
-              let yPct = 0;
-              let rotX = 0;
-              let opacity = 1;
-              let blurPx = 0;
+              let ty = 0;
+              let sc = 1;
+              let op = 1;
 
-              if (!isFirst && slotLocal < 0.16) {
-                const t = clamp01(slotLocal / 0.16);
-                const e = easeOutCubic(t);
-                yPct = (1 - e) * 105;
-                rotX = -(1 - e) * 18;
-                opacity = e;
-                blurPx = (1 - e) * 3.5;
-              } else if (!isLast && slotLocal > 0.84) {
-                const t = clamp01((slotLocal - 0.84) / 0.16);
-                const e = easeInCubic(t);
-                yPct = -e * 105;
-                rotX = e * 18;
-                opacity = 1 - e;
-                blurPx = e * 3.5;
+              if (!isFirst && slotLocal < 0.2) {
+                const e = easeOutCubic(slotLocal / 0.2);
+                ty = (1 - e) * 34;
+                sc = 0.985 + 0.015 * e;
+                op = e;
+              } else if (!isLast && slotLocal > 0.8) {
+                const e = easeInOutCubic((slotLocal - 0.8) / 0.2);
+                ty = -e * 28;
+                sc = 1 + 0.01 * e;
+                op = 1 - e;
               }
 
-              slot.style.opacity = String(opacity);
-              slot.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0) rotateX(${rotX.toFixed(
-                2
-              )}deg)`;
-              slot.style.filter = blurPx > 0.08 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+              slot.style.opacity = String(op);
+              slot.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
 
-              // Ensure live canvas draws immediately on word transition
-              if (prevIdx !== activeIdx) drawActiveVideoWord(idx);
+              if (prevIdx !== activeIdx) drawActiveVideoWord(idx, true);
             }
           }
         }
 
-        // Release videos completely once user moves into Scene 04/05+
         if (p >= 0.84 && videoPoolRef.current.size > 0) {
           stopVideoPump();
-          videoPoolRef.current.forEach((vid) => {
-            vid.pause();
-            vid.removeAttribute('src');
-            vid.load();
-          });
+          const stale = Array.from(videoPoolRef.current.values());
           videoPoolRef.current.clear();
+          lastDrawnTimeRef.current.clear();
+          stale.forEach((vid) => vid.pause());
+          globalThis.setTimeout(() => {
+            stale.forEach((vid) => {
+              vid.removeAttribute('src');
+              vid.load();
+            });
+          }, 100);
         }
 
-        // ── SCENE 04 & 05: "Six industries. / One standard of precision." -> Letter O Zoom
+        // ── SCENE 04 & 05: Statement (prompt 18% enter) -> Letter O Zoom
         const s4 = s4Ref.current;
         const s4Rig = s4RigRef.current;
         const s4L1 = s4L1Ref.current;
@@ -680,30 +715,27 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
         };
 
         if (s4 && s4Rig && s4L1 && s4RestL2 && s4O) {
-          const visible = p >= 0.785 && p < 0.999;
+          const visible = p >= 0.775 && p < 0.999;
           s4.style.display = visible ? 'flex' : 'none';
 
           if (visible) {
-            const enterT = bandProgress(p, [0.79, 0.855]);
-            const l1In = easeOutCubic(enterT / 0.68);
-            const l2In = easeOutCubic((enterT - 0.16) / 0.72);
+            const enterT = bandProgress(p, [0.775, 0.835]);
+            const l1In = easeOutCubic(clamp01(enterT / 0.78));
+            const l2In = easeOutCubic(clamp01((enterT - 0.12) / 0.82));
             const zoomT = bandProgress(p, bands.s5ZoomO);
-            const surroundFade = 1 - smoothstep(zoomT / 0.34);
+            const surroundFade = 1 - smoothstep(zoomT / 0.3);
 
-            s4.style.opacity = String(Math.min(1, enterT * 3.5));
-
-            if (!oMetricsRef.current) {
-              remeasureO();
-            }
+            s4.style.opacity = String(Math.min(1, l1In * 1.4));
+            if (!oMetricsRef.current) remeasureO();
 
             if (zoomT <= 0.0005) {
               s4Rig.style.transform = 'none';
               s4L1.style.opacity = String(l1In);
-              s4L1.style.transform = `translate3d(0, ${((1 - l1In) * 105).toFixed(2)}%, 0)`;
+              s4L1.style.transform = `translate3d(0, ${((1 - l1In) * 30).toFixed(1)}px, 0)`;
               s4RestL2.style.opacity = String(l2In);
-              s4RestL2.style.transform = `translate3d(0, ${((1 - l2In) * 105).toFixed(2)}%, 0)`;
+              s4RestL2.style.transform = `translate3d(0, ${((1 - l2In) * 30).toFixed(1)}px, 0)`;
               s4O.style.opacity = String(l2In);
-              s4O.style.transform = `translate3d(0, ${((1 - l2In) * 105).toFixed(2)}%, 0)`;
+              s4O.style.transform = `translate3d(0, ${((1 - l2In) * 30).toFixed(1)}px, 0)`;
             } else {
               s4L1.style.opacity = String(surroundFade);
               s4L1.style.transform = 'translate3d(0, 0, 0)';
@@ -751,7 +783,7 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
                   : `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(
                       1
                     )}px ${left.toFixed(1)}px round ${curRadius.toFixed(1)}px)`,
-                backdropOpacity: smoothstep(clamp01(zoomT / 0.22)),
+                backdropOpacity: smoothstep(clamp01(zoomT / 0.2)),
                 backdropScale: 1.07 - 0.07 * smoothstep(zoomT),
               };
             }
@@ -767,7 +799,6 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
         <div ref={bgRef} className="ind-intro-bg" />
         <div ref={sheenRef} className="ind-intro-sheen" />
 
-        {/* Scene 01: "It begins / with steel." */}
         <div ref={s1Ref} className="ind-s1">
           <h2 className="ind-intro-display ind-s1-heading">
             <span className="ind-line-mask">
@@ -810,29 +841,10 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
                       <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
                     </linearGradient>
 
-                    <pattern
-                      id="ind-steel-grain"
-                      width="120"
-                      height="5"
-                      patternUnits="userSpaceOnUse"
-                    >
+                    <pattern id="ind-steel-grain" width="120" height="5" patternUnits="userSpaceOnUse">
                       <rect width="120" height="5" fill="transparent" />
-                      <line
-                        x1="0"
-                        y1="1"
-                        x2="120"
-                        y2="1"
-                        stroke="rgba(255,255,255,0.18)"
-                        strokeWidth="0.7"
-                      />
-                      <line
-                        x1="0"
-                        y1="3.1"
-                        x2="120"
-                        y2="3.1"
-                        stroke="rgba(8,16,28,0.22)"
-                        strokeWidth="0.6"
-                      />
+                      <line x1="0" y1="1" x2="120" y2="1" stroke="rgba(255,255,255,0.18)" strokeWidth="0.7" />
+                      <line x1="0" y1="3.1" x2="120" y2="3.1" stroke="rgba(8,16,28,0.22)" strokeWidth="0.6" />
                     </pattern>
 
                     <clipPath id="ind-steel-text-clip">
@@ -883,7 +895,6 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
           </h2>
         </div>
 
-        {/* Scene 02: "But it goes / much further." */}
         <div ref={s2Ref} className="ind-s2" style={{ display: 'none' }}>
           <h2 ref={s2HeadingRef} className="ind-intro-display ind-s2-heading">
             <span className="ind-line-mask">
@@ -899,7 +910,6 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
           </h2>
         </div>
 
-        {/* Scene 03: "Behind every" × 6 live MP4 video-masked phrases */}
         <div ref={s3Ref} className="ind-s3" style={{ display: 'none' }}>
           <div className="ind-s3-inner">
             <p ref={s3PrefixRef} className="ind-s3-prefix">
@@ -937,7 +947,6 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
           </div>
         </div>
 
-        {/* Scene 04 & 05: "Six industries. / One standard of precision." -> Letter O Zoom */}
         <div ref={s4Ref} className="ind-s4" style={{ display: 'none' }}>
           <div ref={s4RigRef} className="ind-s4-rig">
             <h2 className="ind-intro-display ind-s4-heading">

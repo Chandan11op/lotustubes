@@ -103,6 +103,7 @@ export function IndustriesSection() {
     rafId: 0,
     prepared: false,
     zoomPreloaded: false,
+    lastWipeKey: '',
   });
 
   useEffect(() => {
@@ -126,35 +127,7 @@ export function IndustriesSection() {
   const applyState = useCallback(
     (progress: number) => {
       const rt = runtimeRef.current;
-      const stageEl = stageRef.current;
-      if (stageEl) {
-        const liveW = stageEl.clientWidth || window.innerWidth;
-        const liveH = stageEl.clientHeight || window.innerHeight;
-        if (liveW !== rt.width || liveH !== rt.height) {
-          const mobile = isMobileViewport();
-          const maxDpr = mobile
-            ? INDUSTRIES_CONFIG.canvas.maxDprMobile
-            : INDUSTRIES_CONFIG.canvas.maxDprDesktop;
-          const maxW = mobile
-            ? INDUSTRIES_CONFIG.canvas.maxWidthMobile
-            : INDUSTRIES_CONFIG.canvas.maxWidthDesktop;
-          rt.isMobile = mobile;
-          rt.width = liveW;
-          rt.height = liveH;
-          rt.dpr = Math.min(window.devicePixelRatio || 1, maxDpr, maxW / Math.max(1, liveW));
-          if (seqCanvasRef.current) {
-            seqCanvasRef.current.width = Math.max(1, Math.round(liveW * rt.dpr));
-            seqCanvasRef.current.height = Math.max(1, Math.round(liveH * rt.dpr));
-          }
-          if (wipeFallbackRef.current) {
-            wipeFallbackRef.current.width = Math.max(1, Math.round(liveW * rt.dpr));
-            wipeFallbackRef.current.height = Math.max(1, Math.round(liveH * rt.dpr));
-          }
-          wipeEngineRef.current?.resize(liveW, liveH, mobile);
-          introRef.current?.remeasureO();
-        }
-      }
-
+      // Zero forced layout reads (clientWidth/clientHeight cached in ResizeObserver)
       const state = evaluateIndustriesTimeline(progress, rt.isMobile);
       const cache = cacheRef.current;
       const section = sectionRef.current;
@@ -205,10 +178,12 @@ export function IndustriesSection() {
               rt.zoomPreloaded = true;
               cache.scheduleZoomPreload(rt.isMobile);
             }
+            // Compile lightweight WebGL wipe shader ahead of first industry transition (zero mid-wipe stutter)
+            ensureWipeEngine();
           }
         } else {
           const hasWipe = state.currentIndex < INDUSTRIES_DATA.length - 1;
-          const preloadNext = hasWipe && state.frameNumber >= 70;
+          const preloadNext = hasWipe && state.frameNumber >= 68;
           const isArrival = hasWipe && state.frameNumber >= INDUSTRIES_CONFIG.frames.wipeEnd + 0.1;
 
           if (isArrival) {
@@ -228,7 +203,7 @@ export function IndustriesSection() {
             );
           }
 
-          if (hasWipe && state.frameNumber >= 85) {
+          if (hasWipe && state.frameNumber >= 30) {
             ensureWipeEngine();
           }
         }
@@ -344,18 +319,23 @@ export function IndustriesSection() {
             incomingFocal: rt.isMobile ? inSpec.mobilePosition : inSpec.desktopPosition,
           };
 
-          if (wipeEngineRef.current && !webglFailed) {
-            wipeEngineRef.current.render(wipeParams);
-          } else if (wipeFallbackRef.current) {
-            const fctx = wipeFallbackRef.current.getContext('2d');
-            if (fctx) {
-              fctx.setTransform(rt.dpr, 0, 0, rt.dpr, 0, 0);
-              fctx.clearRect(0, 0, rt.width, rt.height);
-              renderForegroundWipeFallback2D(fctx, wipeParams);
+          const wipeKey = `${state.wipeIndex}:${state.wipeProgress.toFixed(4)}:${state.actualFrameIndex}:${rt.width}x${rt.height}:${outFrame ? 1 : 0}${inFrame ? 1 : 0}`;
+          if (wipeKey !== rt.lastWipeKey) {
+            rt.lastWipeKey = wipeKey;
+            if (wipeEngineRef.current && !webglFailed) {
+              wipeEngineRef.current.render(wipeParams);
+            } else if (wipeFallbackRef.current) {
+              const fctx = wipeFallbackRef.current.getContext('2d');
+              if (fctx) {
+                fctx.setTransform(rt.dpr, 0, 0, rt.dpr, 0, 0);
+                fctx.clearRect(0, 0, rt.width, rt.height);
+                renderForegroundWipeFallback2D(fctx, wipeParams);
+              }
             }
           }
         } else {
           wipeLayerRef.current.style.display = 'none';
+          rt.lastWipeKey = '';
         }
       }
 
@@ -400,30 +380,30 @@ export function IndustriesSection() {
               meta.style.transform = `translate3d(0, ${(-(1 - outMeta) * 10).toFixed(2)}px, 0)`;
             } else {
               let inP = 1;
-              if (idx === 0 && f <= 15) {
-                inP = clamp01((f - 1) / 14);
+              if (idx === 0 && f <= 9) {
+                inP = clamp01((f - 1) / 8);
               } else if (hasWipe && f >= INDUSTRIES_CONFIG.frames.wipeEnd + 0.1) {
-                inP = clamp01((f - INDUSTRIES_CONFIG.frames.wipeEnd) / 10);
-              } else if (idx > 0 && f <= 12) {
-                inP = 0.55 + clamp01((f - 1) / 11) * 0.45;
+                inP = clamp01((f - INDUSTRIES_CONFIG.frames.wipeEnd) / 6);
+              } else if (idx > 0 && f <= 8) {
+                inP = 0.65 + clamp01((f - 1) / 7) * 0.35;
               }
 
-              const eMeta = easeOutCubic(inP / 0.55);
-              const eL1 = easeOutCubic((inP - 0.08) / 0.6);
-              const eL2 = easeOutCubic((inP - 0.16) / 0.62);
-              const eDesc = easeOutCubic((inP - 0.28) / 0.62);
-              const eProd = easeOutCubic((inP - 0.38) / 0.62);
+              const eMeta = easeOutCubic(clamp01(inP / 0.55));
+              const eL1 = easeOutCubic(clamp01((inP - 0.04) / 0.58));
+              const eL2 = easeOutCubic(clamp01((inP - 0.1) / 0.6));
+              const eDesc = easeOutCubic(clamp01((inP - 0.18) / 0.62));
+              const eProd = easeOutCubic(clamp01((inP - 0.25) / 0.62));
 
               meta.style.opacity = String(eMeta);
-              meta.style.transform = `translate3d(0, ${((1 - eMeta) * 14).toFixed(2)}px, 0)`;
-              l1.style.opacity = String(eL1 > 0.01 ? 1 : 0);
-              l1.style.transform = `translate3d(0, ${((1 - eL1) * 108).toFixed(2)}%, 0)`;
-              l2.style.opacity = String(eL2 > 0.01 ? 1 : 0);
-              l2.style.transform = `translate3d(0, ${((1 - eL2) * 108).toFixed(2)}%, 0)`;
+              meta.style.transform = `translate3d(0, ${((1 - eMeta) * 14).toFixed(1)}px, 0)`;
+              l1.style.opacity = String(eL1);
+              l1.style.transform = `translate3d(0, ${((1 - eL1) * 28).toFixed(1)}px, 0)`;
+              l2.style.opacity = String(eL2);
+              l2.style.transform = `translate3d(0, ${((1 - eL2) * 32).toFixed(1)}px, 0)`;
               desc.style.opacity = String(eDesc);
-              desc.style.transform = `translate3d(0, ${((1 - eDesc) * 16).toFixed(2)}px, 0)`;
+              desc.style.transform = `translate3d(0, ${((1 - eDesc) * 18).toFixed(1)}px, 0)`;
               prod.style.opacity = String(eProd);
-              prod.style.transform = `translate3d(0, ${((1 - eProd) * 12).toFixed(2)}px, 0)`;
+              prod.style.transform = `translate3d(0, ${((1 - eProd) * 14).toFixed(1)}px, 0)`;
             }
           }
         }
@@ -463,10 +443,18 @@ export function IndustriesSection() {
     );
     preloadObserver.observe(section);
 
-    const resize = () => {
+    let lastResizeW = 0;
+    let lastResizeH = 0;
+    const resize = (forceRefresh = true) => {
       const mobile = isMobileViewport();
       const w = stage.clientWidth || window.innerWidth;
       const h = stage.clientHeight || window.innerHeight;
+      // Ignore tiny mobile browser address-bar height-only jitter to avoid ScrollTrigger thrash
+      if (!forceRefresh && w === lastResizeW && Math.abs(h - lastResizeH) < 120) {
+        return;
+      }
+      lastResizeW = w;
+      lastResizeH = h;
       const maxDpr = mobile
         ? INDUSTRIES_CONFIG.canvas.maxDprMobile
         : INDUSTRIES_CONFIG.canvas.maxDprDesktop;
@@ -488,27 +476,21 @@ export function IndustriesSection() {
       wipeEngineRef.current?.resize(w, h, mobile);
       introRef.current?.remeasureO();
       ScrollTrigger.refresh();
+      rt.lastWipeKey = '';
       applyState(rt.currentProgress);
     };
 
-    const scheduleSmoothRender = () => {
+    // Single coalesced rAF per display frame — no stacked second lerp behind Lenis
+    const scheduleRender = () => {
       if (rt.rafId) return;
-      const step = () => {
-        const diff = rt.targetProgress - rt.currentProgress;
-        if (Math.abs(diff) < 0.00014 || Math.abs(diff) > 0.1) {
-          rt.currentProgress = rt.targetProgress;
-          applyState(rt.currentProgress);
-          rt.rafId = 0;
-          return;
-        }
-        rt.currentProgress += diff * 0.42;
+      rt.rafId = requestAnimationFrame(() => {
+        rt.rafId = 0;
+        rt.currentProgress = rt.targetProgress;
         applyState(rt.currentProgress);
-        rt.rafId = requestAnimationFrame(step);
-      };
-      rt.rafId = requestAnimationFrame(step);
+      });
     };
 
-    resize();
+    resize(true);
 
     const ctx = gsap.context(() => {
       const st = ScrollTrigger.create({
@@ -527,7 +509,7 @@ export function IndustriesSection() {
         onUpdate: (self) => {
           if (self.progress > 0) prepare();
           rt.targetProgress = self.progress;
-          scheduleSmoothRender();
+          scheduleRender();
         },
         onLeave: () => {
           introRef.current?.pauseAllVideos();
@@ -554,8 +536,9 @@ export function IndustriesSection() {
       applyState(rt.currentProgress);
     }, section);
 
-    window.addEventListener('resize', resize);
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    const onWinResize = () => resize(false);
+    window.addEventListener('resize', onWinResize);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => resize(false)) : null;
     ro?.observe(stage);
 
     if (document.fonts?.ready) {
@@ -568,7 +551,7 @@ export function IndustriesSection() {
     return () => {
       preloadObserver.disconnect();
       ro?.disconnect();
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onWinResize);
       cancelAnimationFrame(rt.rafId);
       rt.rafId = 0;
       ctx.revert();

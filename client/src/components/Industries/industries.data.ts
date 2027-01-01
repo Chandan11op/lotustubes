@@ -61,14 +61,14 @@ export const INDUSTRIES_CONFIG = {
   /** Configurable scroll distances (reading duration & dedicated transition duration). */
   scrollVh: {
     desktop: {
-      intro: 320,
-      reading: 115,
-      transition: 52, // Dedicated 45–60vh window for frames 101..144
+      intro: 265,
+      reading: 112,
+      transition: 50,
     },
     mobile: {
-      intro: 230,
-      reading: 86,
-      transition: 44,
+      intro: 205,
+      reading: 84,
+      transition: 42,
     },
   },
 
@@ -199,7 +199,7 @@ const RAW_INDUSTRIES: readonly Omit<IndustryItem, 'frames' | 'frameCount'>[] = [
     desktopPosition: [0.6, 0.5],
     mobilePosition: [0.68, 0.44],
     titleSizeClass: 'lg',
-    maskFilter: 'brightness(1.24) contrast(1.18) saturate(1.04)',
+    maskFilter: 'brightness(1.30) contrast(1.18) saturate(1.06)',
   },
   {
     id: 'biotechnology-sterile-processing',
@@ -217,7 +217,7 @@ const RAW_INDUSTRIES: readonly Omit<IndustryItem, 'frames' | 'frameCount'>[] = [
     desktopPosition: [0.6, 0.5],
     mobilePosition: [0.66, 0.44],
     titleSizeClass: 'md',
-    maskFilter: 'brightness(1.16) contrast(1.16) saturate(1.04)',
+    maskFilter: 'brightness(1.24) contrast(1.16) saturate(1.06)',
   },
   {
     id: 'dairy-processing',
@@ -271,7 +271,7 @@ const RAW_INDUSTRIES: readonly Omit<IndustryItem, 'frames' | 'frameCount'>[] = [
     desktopPosition: [0.6, 0.5],
     mobilePosition: [0.66, 0.44],
     titleSizeClass: 'lg',
-    maskFilter: 'brightness(1.22) contrast(1.16) saturate(1.08)',
+    maskFilter: 'brightness(1.28) contrast(1.18) saturate(1.10)',
   },
   {
     id: 'water-purification',
@@ -289,7 +289,7 @@ const RAW_INDUSTRIES: readonly Omit<IndustryItem, 'frames' | 'frameCount'>[] = [
     desktopPosition: [0.6, 0.5],
     mobilePosition: [0.66, 0.44],
     titleSizeClass: 'lg',
-    maskFilter: 'brightness(1.18) contrast(1.16) saturate(1.06)',
+    maskFilter: 'brightness(1.24) contrast(1.16) saturate(1.08)',
   },
 ];
 
