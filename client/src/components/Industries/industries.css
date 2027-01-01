@@ -1,81 +1,306 @@
 .ind-section {
   position: relative;
   width: 100%;
+  background-color: #ffffff;
+  color: #071321;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+.ind-stage {
+  position: relative;
+  width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background-color: #030d1c;
-  color: #f8fafd;
-  font-family: 'Inter', Arial, sans-serif;
+  background-color: #ffffff;
   isolation: isolate;
 }
 
-/* Layer 01 & 02: Fullscreen Background Canvas Stage */
-.ind-video-stage {
+/* Layer 1: Fullscreen Industry Sequence Canvas */
+.ind-bg-canvas {
   position: absolute;
   inset: 0;
-  z-index: 5;
-  overflow: hidden;
-  background-color: #030d1c;
-}
-
-.ind-bg-canvas {
-  display: block;
   width: 100%;
   height: 100%;
+  z-index: 4;
+  display: block;
   pointer-events: none;
+  will-change: clip-path, opacity;
 }
 
-/* Layer 03: Directional Contrast & Lighting Scrim */
+/* Layer 2: Directional Contrast Scrim */
 .ind-scrim {
   position: absolute;
   inset: 0;
-  z-index: 15;
+  z-index: 6;
   pointer-events: none;
+  opacity: 0;
   background:
     linear-gradient(
       90deg,
-      rgba(3, 13, 28, 0.74) 0%,
-      rgba(3, 13, 28, 0.46) 30%,
-      rgba(3, 13, 28, 0.14) 60%,
-      rgba(3, 13, 28, 0.03) 100%
+      rgba(5, 13, 24, 0.8) 0%,
+      rgba(5, 13, 24, 0.5) 28%,
+      rgba(5, 13, 24, 0.14) 56%,
+      rgba(5, 13, 24, 0.03) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(2, 12, 26, 0.44) 0%,
-      rgba(2, 12, 26, 0) 20%,
-      rgba(2, 12, 26, 0) 80%,
-      rgba(2, 12, 26, 0.34) 100%
+      rgba(5, 13, 24, 0.48) 0%,
+      rgba(5, 13, 24, 0) 20%,
+      rgba(5, 13, 24, 0) 80%,
+      rgba(5, 13, 24, 0.38) 100%
     );
 }
 
-.ind-accent-wash {
+/* Layer 3: Kinetic Typography Intro (no z-index so bg/canvas/text stack around z-index: 4) */
+.ind-intro-layer {
   position: absolute;
   inset: 0;
-  z-index: 16;
   pointer-events: none;
-  opacity: 0.11;
-  transition: background 0.55s ease;
+  overflow: hidden;
 }
 
-/* Layer 04: Light-Speed Canvas Overlay (sits above typography during transitions so streaks can sweep past departing copy) */
-.ind-lightspeed-canvas {
+.ind-intro-bg {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  background-color: #ffffff;
+  will-change: background-color, opacity;
+}
+
+.ind-intro-sheen {
+  position: absolute;
+  inset: -20%;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(197, 205, 212, 0.09) 42%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(18, 62, 130, 0.12) 56%,
+    transparent 74%
+  );
+  will-change: transform, opacity;
+}
+
+.ind-s1,
+.ind-s2,
+.ind-s3,
+.ind-s4 {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(20px, 5vw, 72px);
+  text-align: center;
+  perspective: 1200px;
+}
+
+.ind-s4 {
+  z-index: 15;
+}
+
+.ind-intro-display {
+  margin: 0;
+  font-family: 'LotusBebas', 'Barlow Condensed', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+.ind-line-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.02em 0.04em 0.04em;
+}
+
+.ind-line-inner {
+  display: block;
+  will-change: transform, opacity;
+  transform-origin: center bottom;
+}
+
+/* Scene 01: It begins / with steel. */
+.ind-s1-heading {
+  width: min(92vw, 1380px);
+  font-size: clamp(64px, 14.5vw, 224px);
+  line-height: 0.87;
+  color: #101114;
+}
+
+.ind-s1-steel-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.14em;
+}
+
+.ind-s1-steel-svg {
+  display: inline-block;
+  overflow: visible;
+  vertical-align: baseline;
+  width: auto;
+  height: 0.77em;
+  transform: translateY(0.025em);
+}
+
+/* Scene 02: But it goes / much further. */
+.ind-s2-heading {
+  width: min(92vw, 1380px);
+  font-size: clamp(58px, 13.4vw, 206px);
+  line-height: 0.88;
+  color: #071321;
+}
+
+/* Scene 03: Behind every + rolling masked industry words */
+.ind-s3-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: min(94vw, 1480px);
+}
+
+.ind-s3-prefix {
+  margin: 0 0 clamp(8px, 1.4vh, 18px);
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(14px, 1.45vw, 22px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(197, 205, 212, 0.86);
+  will-change: transform, opacity;
+}
+
+.ind-s3-roller {
+  position: relative;
+  width: 100%;
+  height: clamp(86px, 21vw, 286px);
+  overflow: hidden;
+  perspective: 1100px;
+}
+
+.ind-s3-slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.ind-s3-word-canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  z-index: 25;
+}
+
+.ind-s3-meta {
+  position: absolute;
+  bottom: clamp(28px, 5.2dvh, 50px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(320px, 72vw);
+  will-change: opacity;
+}
+
+.ind-s3-meta-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: rgba(197, 205, 212, 0.78);
+}
+
+.ind-s3-progress-track {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(197, 205, 212, 0.24);
+  overflow: hidden;
+}
+
+.ind-s3-progress-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #c5cdd4 0%, #d60061 100%);
+  will-change: transform;
+}
+
+/* Scene 04 & 05: Statement -> Letter O Zoom */
+.ind-s4-rig {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(20px, 5vw, 72px);
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.ind-s4-heading {
+  font-size: clamp(46px, 9.6vw, 152px);
+  line-height: 0.92;
+  color: #ffffff;
+  max-width: min(92vw, 1440px);
+}
+
+.ind-s4-pink-dot {
+  color: #d60061;
+}
+
+.ind-s4-o-glyph {
+  display: inline-block;
+  position: relative;
+  line-height: 0.92;
+  will-change: opacity;
+}
+
+/* Layer 4: Cinematic Foreground Wipe / Hidden Cut */
+.ind-wipe-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
   pointer-events: none;
 }
 
-/* Layer 05: Editorial Typography */
+.ind-wipe-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Layer 5: Editorial Industry Typography (Left aligned) */
 .ind-typography {
   position: absolute;
-  left: clamp(32px, 6.8vw, 128px);
+  left: clamp(28px, 6.8vw, 128px);
   top: 52%;
   transform: translateY(-50%);
-  width: min(45vw, 660px);
-  max-width: calc(100vw - 64px);
-  z-index: 20;
+  width: min(46vw, 680px);
+  max-width: calc(100vw - 56px);
+  z-index: 24;
   pointer-events: none;
 }
 
@@ -90,29 +315,27 @@
 .ind-eyebrow {
   display: inline-flex;
   align-items: center;
-  font-size: clamp(11px, 0.85vw, 14px);
+  font-size: clamp(11px, 0.85vw, 13px);
   font-weight: 600;
-  letter-spacing: 0.19em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(244, 248, 255, 0.9);
+  color: rgba(244, 248, 255, 0.92);
 }
 
 .ind-eyebrow-line {
   display: inline-block;
-  width: 2.6em;
+  width: 2.5em;
   height: 2px;
-  margin-right: 0.95em;
-  background-color: var(--ind-accent, #bfdfff);
-  transition: background-color 0.35s ease;
+  margin-right: 0.9em;
+  background-color: var(--ind-accent, #c5ddf5);
 }
 
 .ind-chapter-num {
-  font-size: clamp(11px, 0.85vw, 14px);
+  font-size: clamp(11px, 0.85vw, 13px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.2em;
-  color: var(--ind-accent, #bfdfff);
-  transition: color 0.35s ease;
+  color: var(--ind-accent, #c5ddf5);
 }
 
 .ind-heading {
@@ -123,55 +346,54 @@
   line-height: 0.9;
   letter-spacing: -0.01em;
   color: #ffffff;
-  text-shadow: 0 4px 28px rgba(2, 10, 24, 0.35);
+  text-shadow: 0 4px 28px rgba(4, 10, 20, 0.36);
 }
 
 .ind-heading--xl {
-  font-size: clamp(64px, 7.6vw, 144px);
+  font-size: clamp(62px, 7.5vw, 142px);
 }
 
 .ind-heading--lg {
-  font-size: clamp(56px, 6.7vw, 126px);
+  font-size: clamp(54px, 6.7vw, 128px);
 }
 
 .ind-heading--md {
-  font-size: clamp(46px, 5.7vw, 110px);
-}
-
-.ind-line-mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.04em;
-}
-
-.ind-line-inner {
-  display: block;
-  will-change: transform, opacity;
+  font-size: clamp(44px, 5.6vw, 110px);
 }
 
 .ind-description {
   margin: clamp(14px, 2vh, 24px) 0 0;
-  max-width: 450px;
-  font-size: clamp(15px, 1.15vw, 19px);
+  max-width: 490px;
+  font-size: clamp(17px, 1.18vw, 20px);
   line-height: 1.54;
   font-weight: 400;
-  color: rgba(241, 246, 253, 0.88);
+  color: rgba(244, 248, 254, 0.94);
   will-change: transform, opacity;
 }
 
 .ind-products {
   margin: clamp(14px, 1.8vh, 22px) 0 0;
   padding-top: clamp(10px, 1.2vh, 14px);
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  max-width: 450px;
-  font-size: clamp(12px, 0.88vw, 14px);
-  letter-spacing: 0.06em;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  max-width: 490px;
+  font-size: clamp(13px, 0.92vw, 14.5px);
   font-weight: 500;
-  color: var(--ind-accent, #bfdfff);
+  letter-spacing: 0.06em;
+  color: var(--ind-accent, #c5ddf5);
   will-change: transform, opacity;
 }
 
-/* Layer 06: Minimal Chapter Progress Navigation */
+/* Layer 6: Minimal Chapter Progress Navigation */
+.ind-nav-shell {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.ind-nav-shell--visible {
+  opacity: 1;
+}
+
 .ind-nav-wrap {
   position: absolute;
   left: 5%;
@@ -197,7 +419,7 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.18em;
-  color: rgba(244, 248, 255, 0.82);
+  color: rgba(244, 248, 255, 0.88);
   user-select: none;
 }
 
@@ -217,12 +439,10 @@
   padding: 14px 0 8px;
   width: clamp(26px, 3vw, 46px);
   cursor: pointer;
-  color: rgba(255, 255, 255, 0.36);
-  transition: color 0.25s ease;
 }
 
 .ind-nav-item:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.75);
+  outline: 2px solid rgba(255, 255, 255, 0.78);
   outline-offset: 4px;
 }
 
@@ -230,7 +450,7 @@
   position: relative;
   display: block;
   width: 100%;
-  height: 2.5px;
+  height: 2px;
   background-color: rgba(255, 255, 255, 0.26);
   overflow: hidden;
   transition: background-color 0.25s ease, height 0.2s ease;
@@ -241,7 +461,7 @@
   inset: 0;
   transform-origin: left center;
   transform: scaleX(0);
-  background-color: var(--ind-accent, #bfdfff);
+  background-color: var(--ind-accent, #c5ddf5);
   transition: transform 0.28s ease, background-color 0.3s ease;
 }
 
@@ -256,7 +476,7 @@
 
 .ind-nav-item:hover .ind-nav-bar,
 .ind-nav-item:focus-visible .ind-nav-bar {
-  background-color: rgba(255, 255, 255, 0.58);
+  background-color: rgba(255, 255, 255, 0.62);
 }
 
 .ind-nav-tooltip {
@@ -282,10 +502,10 @@
   transform: translateY(0);
 }
 
-/* Layer 07: Global Website Navigation Mirror (above light-speed canvas) */
+/* Layer 7: Minimal Global Website Header */
 .ind-global-header {
   position: absolute;
-  top: 4%;
+  top: clamp(18px, 3.6dvh, 36px);
   left: 5%;
   right: 5%;
   z-index: 40;
@@ -293,11 +513,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 2vw;
-  font-size: clamp(13px, 1.25vw, 23px);
+  font-size: clamp(13px, 1.2vw, 21px);
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: #ffffff;
+  color: #071321;
+  opacity: 0;
   pointer-events: none;
+  transition: color 0.35s ease, opacity 0.28s ease;
+}
+
+.ind-global-header--light {
+  color: #ffffff;
+}
+
+.ind-global-header--visible {
+  opacity: 1;
 }
 
 .ind-global-brand,
@@ -318,37 +548,120 @@
 }
 
 .ind-global-brand img {
-  width: 2.55em;
+  width: 2.35em;
   margin-right: 0.55em;
 }
 
 .ind-global-top {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0;
-  border-bottom: 2px solid #f0076a;
-  padding: 10px 0 6px;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid #d60061;
+  padding: 8px 0 5px;
   transition: color 0.2s ease;
 }
 
 .ind-global-top:hover,
 .ind-global-top:focus-visible,
 .ind-global-brand:focus-visible {
-  color: #ef1976;
+  color: #d60061;
   outline: none;
 }
 
-/* Mobile Dedicated Composition (Portrait / Narrow) */
+/* Reduced-Motion Accessible Vertical Flow */
+.ind-reduced {
+  background: #071321;
+  color: #ffffff;
+  padding: clamp(56px, 9vh, 108px) 6vw;
+}
+
+.ind-reduced-intro {
+  max-width: 1120px;
+  margin: 0 auto 48px;
+}
+
+.ind-reduced-intro h2 {
+  font-family: 'LotusBebas', 'Barlow Condensed', sans-serif;
+  font-size: clamp(48px, 8vw, 108px);
+  line-height: 0.92;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.ind-reduced-intro p {
+  font-size: clamp(16px, 1.4vw, 20px);
+  color: rgba(241, 246, 253, 0.88);
+  margin: 0;
+}
+
+.ind-reduced-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 32px;
+}
+
+.ind-reduced-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.ind-reduced-card small {
+  color: #c5ddf5;
+  letter-spacing: 0.18em;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ind-reduced-card h3 {
+  font-family: 'LotusBebas', 'Barlow Condensed', sans-serif;
+  font-size: 38px;
+  line-height: 0.94;
+  margin: 6px 0 8px;
+}
+
+.ind-reduced-card p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(241, 246, 253, 0.86);
+  margin: 0 0 8px;
+}
+
+.ind-reduced-products {
+  font-size: 12.5px;
+  color: #8edcd6;
+}
+
+/* Tablet & Mobile Composition */
 @media (max-width: 767px), (max-aspect-ratio: 4/5) {
+  .ind-s1-heading {
+    font-size: clamp(56px, 18vw, 112px);
+  }
+
+  .ind-s2-heading {
+    font-size: clamp(52px, 16vw, 102px);
+  }
+
+  .ind-s3-roller {
+    height: clamp(82px, 26vw, 152px);
+  }
+
+  .ind-s4-heading {
+    font-size: clamp(40px, 12.2vw, 84px);
+  }
+
   .ind-scrim {
-    background:
-      linear-gradient(
-        0deg,
-        rgba(3, 13, 28, 0.88) 0%,
-        rgba(3, 13, 28, 0.62) 38%,
-        rgba(3, 13, 28, 0.16) 66%,
-        rgba(3, 13, 28, 0.34) 100%
-      );
+    background: linear-gradient(
+      0deg,
+      rgba(5, 13, 24, 0.9) 0%,
+      rgba(5, 13, 24, 0.62) 38%,
+      rgba(5, 13, 24, 0.14) 68%,
+      rgba(5, 13, 24, 0.42) 100%
+    );
   }
 
   .ind-typography {
@@ -366,16 +679,7 @@
     gap: 12px;
   }
 
-  .ind-eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.14em;
-  }
-
-  .ind-eyebrow-line {
-    width: 2em;
-    margin-right: 0.7em;
-  }
-
+  .ind-eyebrow,
   .ind-chapter-num {
     font-size: 11px;
   }
@@ -394,16 +698,15 @@
 
   .ind-description {
     margin-top: 10px;
-    font-size: 14px;
-    line-height: 1.45;
+    font-size: 15px;
+    line-height: 1.46;
     max-width: 100%;
   }
 
   .ind-products {
     margin-top: 10px;
     padding-top: 8px;
-    font-size: 11.5px;
-    letter-spacing: 0.04em;
+    font-size: 12px;
     max-width: 100%;
   }
 
@@ -423,12 +726,6 @@
   }
 
   .ind-global-top {
-    font-size: 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ind-lightspeed-canvas {
-    display: none;
+    font-size: 11.5px;
   }
 }

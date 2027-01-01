@@ -5,6 +5,9 @@ export interface IndustryItem {
   folderKey: string;
   number: string;
   shortName: string;
+  phrase: string;
+  videoUrl: string;
+  videoFocal: [number, number];
   lines: [string, string];
   description: string;
   products: string;
@@ -12,254 +15,515 @@ export interface IndustryItem {
   desktopPosition: [number, number];
   mobilePosition: [number, number];
   titleSizeClass: 'xl' | 'lg' | 'md';
+  maskFilter: string;
   frames: readonly string[];
   frameCount: number;
-  globalFrameOffset: number;
 }
 
+export type WipeProfileId =
+  | 'door-frame'
+  | 'curved-tank'
+  | 'support-column'
+  | 'equipment-casing'
+  | 'partition';
+
+export interface ForegroundWipeVariant {
+  id: string;
+  profile: WipeProfileId;
+  /** Numeric shader profile index (0..4). */
+  profileIndex: 0 | 1 | 2 | 3 | 4;
+  /** +1 = right-to-left across viewport, -1 = left-to-right. */
+  direction: 1 | -1;
+  /** Foreground occluder width as fraction of viewport width (0.18..0.35). */
+  widthFrac: number;
+  /** Subtle architectural perspective slant across viewport height. */
+  tilt: number;
+  /** Subtle tint nudges on leading (outgoing) and trailing (incoming) sides. */
+  leadTintHex: string;
+  trailTintHex: string;
+  /** Controls how strongly live industry edges reflect off the steel bevels. */
+  sceneReflectMix: number;
+}
+
+export const BRAND_PALETTE = {
+  white: '#FFFFFF',
+  softWhite: '#F5F6F8',
+  navy: '#071321',
+  graphite: '#101114',
+  silver: '#C5CDD4',
+  royalBlue: '#123E82',
+  lotusPink: '#D60061',
+} as const;
+
 export const INDUSTRIES_CONFIG = {
-  /** Conceptual frame timeline per industry (mapped onto actual manifest frame count). */
-  conceptualFrameCount: 145,
-  typographyEntryFrames: [1, 15] as const,
-  typographyExitFrames: [86, 100] as const,
-  transitionStartFrame: 101,
-  transitionEndFrame: 145,
+  frameCountPerIndustry: 144,
 
-  /** Scroll budget per industry in viewport height multiples (1.15 = 115vh/industry -> 690vh total). */
-  scrollVhPerIndustry: 115,
-  /** Immersive resting jump target frame when clicking a chapter nav item. */
-  navJumpConceptualFrame: 28,
+  /** Configurable scroll distances (reading duration & dedicated transition duration). */
+  scrollVh: {
+    desktop: {
+      intro: 320,
+      reading: 115,
+      transition: 52, // Dedicated 45–60vh window for frames 101..144
+    },
+    mobile: {
+      intro: 230,
+      reading: 86,
+      transition: 44,
+    },
+  },
 
-  /** Canvas rendering caps & background transition scale. */
+  /** Scene progress bands [0..1] inside the kinetic typography introduction. */
+  introBands: {
+    s1Steel: [0.0, 0.2] as const,
+    s2Further: [0.2, 0.36] as const,
+    s3BehindEvery: [0.36, 0.79] as const,
+    s4Statement: [0.79, 0.915] as const,
+    s5ZoomO: [0.915, 1.0] as const,
+  },
+
+  /** Exact 144-frame choreography for industries 01..05 (06 exits cleanly without wipe). */
+  frames: {
+    entryEnd: 15,
+    exitStart: 86,
+    exitEnd: 100,
+    wipeStart: 101,
+    wipeMidStart: 119,
+    wipeMidEnd: 130,
+    wipeEnd: 139,
+    arrivalEnd: 144,
+    /** Next chapter resumes from frame 4 so arrival frames 139–144 never replay. */
+    arrivalCarryFrames: 4,
+  },
+
+  navJumpFrame: 28,
+  introWordSampleCount: 8,
+
   canvas: {
     maxDprDesktop: 1.75,
     maxDprMobile: 1.25,
-    maxResolutionWidth: 2560,
-    maxBackgroundZoom: 1.08,
+    maxWidthDesktop: 2560,
+    maxWidthMobile: 1280,
   },
 
-  /** Bounded direction-aware frame loading & cache limits. */
-  frameLoading: {
+  cache: {
     desktop: {
-      aheadBuffer: 26,
-      behindBuffer: 10,
-      maxCachedFrames: 52,
+      aheadBuffer: 14,
+      behindBuffer: 5,
+      maxCachedFrames: 32,
+      lowMemMaxCached: 24,
       concurrency: 4,
     },
     mobile: {
-      aheadBuffer: 13,
-      behindBuffer: 5,
-      maxCachedFrames: 26,
+      aheadBuffer: 7,
+      behindBuffer: 3,
+      maxCachedFrames: 14,
+      lowMemMaxCached: 10,
       concurrency: 2,
     },
   },
-
-  /** Lotus Tubes signature light-speed renderer parameters. */
-  lightSpeed: {
-    desktopStreakCount: 280,
-    mobileStreakCount: 115,
-    streakLengthMultiplier: 1.0,
-    streakThicknessMultiplier: 1.0,
-    streakBrightness: 1.0,
-    centralBloomIntensity: 0.48,
-    tunnelVeilAlpha: 0.28,
-    maxDprDesktop: 1.75,
-    maxDprMobile: 1.25,
-    /** Brand palette weights: ~40% Platinum White, ~25% Silver, ~20% Royal Blue, ~10% Lotus Pink, ~5% Ice Blue. */
-    palette: [
-      { color: '#F5F7FA', tailColor: '#B8C5D6', weight: 0.4 },
-      { color: '#B8C5D6', tailColor: '#6D83A3', weight: 0.25 },
-      { color: '#16469B', tailColor: '#0E2E6B', weight: 0.2 },
-      { color: '#E50063', tailColor: '#7C083D', weight: 0.1 },
-      { color: '#A9D8FF', tailColor: '#16469B', weight: 0.05 },
-    ] as const,
-  },
 } as const;
 
-interface RawIndustrySeed {
-  id: string;
-  folderKey: string;
-  number: string;
-  shortName: string;
-  lines: [string, string];
-  description: string;
-  products: string;
-  accentColor: string;
-  desktopPosition: [number, number];
-  mobilePosition: [number, number];
-  titleSizeClass: 'xl' | 'lg' | 'md';
-}
+/** Five bespoke environment-specific stainless steel foreground occluders. */
+export const WIPE_VARIANTS: readonly ForegroundWipeVariant[] = [
+  {
+    id: 'pharma-to-biotech',
+    profile: 'door-frame',
+    profileIndex: 0,
+    direction: 1, // Right to left
+    widthFrac: 0.25,
+    tilt: 0.018,
+    leadTintHex: '#D0D6DC',
+    trailTintHex: '#C6D6DC',
+    sceneReflectMix: 0.42,
+  },
+  {
+    id: 'biotech-to-dairy',
+    profile: 'curved-tank',
+    profileIndex: 1,
+    direction: -1, // Left to right
+    widthFrac: 0.3,
+    tilt: -0.015,
+    leadTintHex: '#C8D8DE',
+    trailTintHex: '#DFE4E8',
+    sceneReflectMix: 0.46,
+  },
+  {
+    id: 'dairy-to-food',
+    profile: 'support-column',
+    profileIndex: 2,
+    direction: 1, // Right to left
+    widthFrac: 0.22,
+    tilt: 0.016,
+    leadTintHex: '#D6DCE2',
+    trailTintHex: '#DFCFBB',
+    sceneReflectMix: 0.5,
+  },
+  {
+    id: 'food-to-breweries',
+    profile: 'equipment-casing',
+    profileIndex: 3,
+    direction: 1, // Right to left
+    widthFrac: 0.28,
+    tilt: 0.02,
+    leadTintHex: '#D4CFC8',
+    trailTintHex: '#C9956A', // Warm copper reflection from incoming brewery
+    sceneReflectMix: 0.58,
+  },
+  {
+    id: 'breweries-to-water',
+    profile: 'partition',
+    profileIndex: 4,
+    direction: -1, // Left to right
+    widthFrac: 0.24,
+    tilt: -0.016,
+    leadTintHex: '#C8A586',
+    trailTintHex: '#C8DCE4',
+    sceneReflectMix: 0.52,
+  },
+];
 
-const RAW_INDUSTRIES: readonly RawIndustrySeed[] = [
+const RAW_INDUSTRIES: readonly Omit<IndustryItem, 'frames' | 'frameCount'>[] = [
   {
     id: 'pharmaceutical-processing',
     folderKey: 'industry1',
     number: '01 / 06',
     shortName: 'Pharmaceuticals',
+    phrase: 'Medicine.',
+    videoUrl: encodeURI('/industrial videos/industry1.mp4'),
+    videoFocal: [0.64, 0.5],
     lines: ['PHARMACEUTICAL', 'PROCESSING'],
     description:
       'From formulation to filling, precision-engineered stainless steel components support hygienic pharmaceutical processing.',
     products: 'Sanitary Valves · Tubes · Precision Fittings',
-    accentColor: '#BFDFFF',
-    desktopPosition: [0.62, 0.5],
-    mobilePosition: [0.68, 0.42],
+    accentColor: '#C5DDF5',
+    desktopPosition: [0.6, 0.5],
+    mobilePosition: [0.68, 0.44],
     titleSizeClass: 'lg',
+    maskFilter: 'brightness(1.24) contrast(1.18) saturate(1.04)',
   },
   {
-    id: 'biotechnology-sterile-process',
+    id: 'biotechnology-sterile-processing',
     folderKey: 'industry2',
     number: '02 / 06',
     shortName: 'Biotechnology',
-    lines: ['BIOTECHNOLOGY', '& STERILE PROCESS'],
+    phrase: 'Breakthrough.',
+    videoUrl: encodeURI('/industrial videos/industry2.mp4'),
+    videoFocal: [0.62, 0.48],
+    lines: ['BIOTECHNOLOGY', '& STERILE PROCESSING'],
     description:
       'Supporting controlled processing environments with hygienic connections, precision tubing and stainless steel components.',
     products: 'High-Purity Tubes · Fittings · Valves',
-    accentColor: '#73D8D0',
+    accentColor: '#8EDCD6',
     desktopPosition: [0.6, 0.5],
-    mobilePosition: [0.66, 0.42],
+    mobilePosition: [0.66, 0.44],
     titleSizeClass: 'md',
+    maskFilter: 'brightness(1.16) contrast(1.16) saturate(1.04)',
   },
   {
     id: 'dairy-processing',
     folderKey: 'industry3',
     number: '03 / 06',
     shortName: 'Dairy',
+    phrase: 'Glass of milk.',
+    videoUrl: encodeURI('/industrial videos/industry3.mp4'),
+    videoFocal: [0.6, 0.5],
     lines: ['DAIRY', 'PROCESSING'],
     description:
       'From milk transfer to packaging, hygienic stainless steel components help maintain product integrity throughout production.',
     products: 'Sanitary Pumps · Valves · Tank Accessories',
-    accentColor: '#D9EDFF',
+    accentColor: '#D6EAFF',
     desktopPosition: [0.6, 0.5],
     mobilePosition: [0.64, 0.44],
     titleSizeClass: 'xl',
+    maskFilter: 'brightness(1.16) contrast(1.14) saturate(1.02)',
   },
   {
-    id: 'food-and-beverages',
+    id: 'food-and-beverage-processing',
     folderKey: 'industry4',
     number: '04 / 06',
     shortName: 'Food & Beverages',
-    lines: ['FOOD &', 'BEVERAGES'],
+    phrase: 'Meal.',
+    videoUrl: encodeURI('/industrial videos/industry4.mp4'),
+    videoFocal: [0.68, 0.52],
+    lines: ['FOOD &', 'BEVERAGE PROCESSING'],
     description:
       'From blending to bottling, our stainless steel components connect the stages of modern food and beverage production.',
     products: 'Sanitary Fittings · Pumps · Sight Glasses',
-    accentColor: '#FFAD52',
+    accentColor: '#FFD29E',
     desktopPosition: [0.6, 0.5],
     mobilePosition: [0.65, 0.44],
-    titleSizeClass: 'xl',
+    titleSizeClass: 'md',
+    maskFilter: 'brightness(1.16) contrast(1.16) saturate(1.06)',
   },
   {
     id: 'breweries-and-distilleries',
     folderKey: 'industry5',
     number: '05 / 06',
     shortName: 'Breweries',
+    phrase: 'Celebration.',
+    videoUrl: encodeURI('/industrial videos/industry5.mp4'),
+    videoFocal: [0.65, 0.5],
     lines: ['BREWERIES &', 'DISTILLERIES'],
     description:
       'Connecting brewing, fermentation and transfer systems through precision-engineered stainless steel components.',
     products: 'Sanitary Tubes · Valves · Tank Accessories',
-    accentColor: '#E5AC70',
+    accentColor: '#E5B582',
     desktopPosition: [0.6, 0.5],
-    mobilePosition: [0.66, 0.42],
+    mobilePosition: [0.66, 0.44],
     titleSizeClass: 'lg',
+    maskFilter: 'brightness(1.22) contrast(1.16) saturate(1.08)',
   },
   {
     id: 'water-purification',
     folderKey: 'industry6',
     number: '06 / 06',
     shortName: 'Water Purification',
+    phrase: 'Drop of water.',
+    videoUrl: encodeURI('/industrial videos/industry6.mp4'),
+    videoFocal: [0.64, 0.5],
     lines: ['WATER', 'PURIFICATION'],
     description:
       'From filtration to distribution, stainless steel components support the infrastructure behind clean water processing.',
     products: 'Precision Tubes · Check Valves · Pumps',
-    accentColor: '#75D9F3',
+    accentColor: '#8EDDF5',
     desktopPosition: [0.6, 0.5],
     mobilePosition: [0.66, 0.44],
     titleSizeClass: 'lg',
+    maskFilter: 'brightness(1.18) contrast(1.16) saturate(1.06)',
   },
 ];
 
-let runningOffset = 0;
 export const INDUSTRIES_DATA: readonly IndustryItem[] = RAW_INDUSTRIES.map((seed) => {
   const frames = INDUSTRY_FRAMES_MANIFEST[seed.folderKey] ?? [];
-  const item: IndustryItem = {
+  return {
     ...seed,
     frames,
     frameCount: frames.length,
-    globalFrameOffset: runningOffset,
   };
-  runningOffset += frames.length;
-  return item;
 });
 
-export const TOTAL_GLOBAL_FRAMES = runningOffset;
+export const clamp01 = (v: number): number => Math.min(1, Math.max(0, v));
 
-export const ALL_FRAME_URLS: readonly string[] = INDUSTRIES_DATA.flatMap((d) => d.frames);
+export const smoothstep = (v: number): number => {
+  const c = clamp01(v);
+  return c * c * (3 - 2 * c);
+};
 
-export const TOTAL_SCROLL_VH_MULTIPLIER =
-  (INDUSTRIES_CONFIG.scrollVhPerIndustry * INDUSTRIES_DATA.length) / 100;
+export const easeOutCubic = (v: number): number => {
+  const c = clamp01(v);
+  return 1 - Math.pow(1 - c, 3);
+};
 
-export function getIndustryProgressForFrame(industryIndex: number, conceptualFrame: number): number {
-  const count = INDUSTRIES_DATA.length;
-  const clampedIdx = Math.min(count - 1, Math.max(0, industryIndex));
-  const localU = Math.min(
-    1,
-    Math.max(0, (conceptualFrame - 1) / (INDUSTRIES_CONFIG.conceptualFrameCount - 1))
-  );
-  return (clampedIdx + localU) / count;
+export const easeInCubic = (v: number): number => {
+  const c = clamp01(v);
+  return c * c * c;
+};
+
+export const easeInOutCubic = (v: number): number => {
+  const c = clamp01(v);
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+};
+
+export const bandProgress = (value: number, band: readonly [number, number]): number =>
+  clamp01((value - band[0]) / Math.max(1e-6, band[1] - band[0]));
+
+export interface CoverRect {
+  dx: number;
+  dy: number;
+  dw: number;
+  dh: number;
 }
 
-export interface EvaluatedTimeline {
-  currentIndex: number;
-  nextIndex: number;
-  localProgress: number;
-  /** Conceptual frame 1..145 (fractional for smooth interpolation). */
-  conceptualFrame: number;
-  /** Zero-based frame index within current industry's actual manifest. */
-  actualFrameIndex: number;
-  /** Global linear frame index across all 6 industry manifests. */
-  globalFrameIndex: number;
-  /** Global linear index of the incoming industry's Frame 1 (for transition preload & aperture). */
-  nextIndustryFirstGlobalIndex: number;
-  /** Normalized transition progress [0..1] across Frames 101..145; 0 before 101 or on Industry 06. */
-  transitionProgress: number;
-  inTransition: boolean;
+export function computeCoverFocalRect(
+  sw: number,
+  sh: number,
+  cw: number,
+  ch: number,
+  scale: number,
+  focalX: number,
+  focalY: number
+): CoverRect {
+  if (!sw || !sh || !cw || !ch) {
+    return { dx: 0, dy: 0, dw: cw, dh: ch };
+  }
+  const baseCover = Math.max(cw / sw, ch / sh);
+  const dw = sw * baseCover * scale;
+  const dh = sh * baseCover * scale;
+  const baseDx = (cw - sw * baseCover) * focalX;
+  const baseDy = (ch - sh * baseCover) * focalY;
+  const cx = cw * 0.5;
+  const cy = ch * 0.5;
+  return {
+    dx: cx + (baseDx - cx) * scale,
+    dy: cy + (baseDy - cy) * scale,
+    dw,
+    dh,
+  };
 }
 
-export function evaluateTimeline(progress: number): EvaluatedTimeline {
-  const p = Math.min(1, Math.max(0, progress));
+/**
+ * Computes exact vh scroll layout with explicit separate reading & transition budgets
+ * for industries 01..05 and reading budget for final Water Purification (no exit wipe).
+ */
+export function getScrollLayout(isMobile: boolean) {
+  const cfg = isMobile ? INDUSTRIES_CONFIG.scrollVh.mobile : INDUSTRIES_CONFIG.scrollVh.desktop;
+  const introVh = cfg.intro;
   const count = INDUSTRIES_DATA.length;
-  const scaled = p * count;
-  const currentIndex = Math.min(count - 1, Math.max(0, Math.floor(scaled)));
-  const localProgress = Math.min(1, Math.max(0, scaled - currentIndex));
+  const chapterOffsetsVh: number[] = [];
+  const chapterLengthsVh: number[] = [];
+  let cursor = introVh;
 
-  const industry = INDUSTRIES_DATA[currentIndex];
-  const frameMax = Math.max(0, industry.frameCount - 1);
-  const actualFrameIndex = Math.min(frameMax, Math.max(0, Math.round(localProgress * frameMax)));
-  const globalFrameIndex = industry.globalFrameOffset + actualFrameIndex;
-
-  const conceptualFrame = 1 + localProgress * (INDUSTRIES_CONFIG.conceptualFrameCount - 1);
-  const hasNext = currentIndex < count - 1;
-  const nextIndex = hasNext ? currentIndex + 1 : currentIndex;
-  const nextIndustryFirstGlobalIndex = INDUSTRIES_DATA[nextIndex].globalFrameOffset;
-
-  const { transitionStartFrame, transitionEndFrame } = INDUSTRIES_CONFIG;
-  let transitionProgress = 0;
-  let inTransition = false;
-
-  if (hasNext && conceptualFrame >= transitionStartFrame) {
-    const span = Math.max(1, transitionEndFrame - transitionStartFrame);
-    transitionProgress = Math.min(1, Math.max(0, (conceptualFrame - transitionStartFrame) / span));
-    inTransition = transitionProgress > 0;
+  for (let i = 0; i < count; i++) {
+    chapterOffsetsVh.push(cursor);
+    const hasWipe = i < count - 1;
+    const len = hasWipe ? cfg.reading + cfg.transition : cfg.reading + 18;
+    chapterLengthsVh.push(len);
+    cursor += len;
   }
 
   return {
+    introVh,
+    readingVh: cfg.reading,
+    transitionVh: cfg.transition,
+    totalVh: cursor,
+    introFraction: introVh / cursor,
+    chapterOffsetsVh,
+    chapterLengthsVh,
+  };
+}
+
+export interface EvaluatedIndustriesTimeline {
+  masterProgress: number;
+  inIntro: boolean;
+  introProgress: number;
+  currentIndex: number;
+  nextIndex: number;
+  /** Authoritative continuous frame number 1..144. */
+  frameNumber: number;
+  /** Zero-based frame index inside current industry manifest [0..143]. */
+  actualFrameIndex: number;
+  /** Normalized 0..1 wipe progress across frames 101..139. */
+  wipeProgress: number;
+  /** True while rendering the cinematic foreground wipe layer (frames 100.2..139.8). */
+  showWipe: boolean;
+  /** Active wipe variant index [0..4]. */
+  wipeIndex: number;
+  /** Explicit single owner for chapter heading, description, and XX / 06 counter. */
+  displayIndex: number;
+}
+
+export function evaluateIndustriesTimeline(
+  masterProgress: number,
+  isMobile: boolean
+): EvaluatedIndustriesTimeline {
+  const p = clamp01(masterProgress);
+  const layout = getScrollLayout(isMobile);
+
+  if (p < layout.introFraction) {
+    return {
+      masterProgress: p,
+      inIntro: true,
+      introProgress: clamp01(p / Math.max(1e-6, layout.introFraction)),
+      currentIndex: 0,
+      nextIndex: 1,
+      frameNumber: 1,
+      actualFrameIndex: 0,
+      wipeProgress: 0,
+      showWipe: false,
+      wipeIndex: 0,
+      displayIndex: 0,
+    };
+  }
+
+  const vhPos = p * layout.totalVh;
+  const count = INDUSTRIES_DATA.length;
+  let currentIndex = count - 1;
+  for (let i = 0; i < count; i++) {
+    const start = layout.chapterOffsetsVh[i];
+    const end = start + layout.chapterLengthsVh[i];
+    if (vhPos < end || i === count - 1) {
+      currentIndex = i;
+      break;
+    }
+  }
+
+  const chStart = layout.chapterOffsetsVh[currentIndex];
+  const chLen = layout.chapterLengthsVh[currentIndex];
+  const localVh = clamp01((vhPos - chStart) / Math.max(1e-6, chLen)) * chLen;
+  const hasWipe = currentIndex < count - 1;
+  const nextIndex = hasWipe ? currentIndex + 1 : currentIndex;
+
+  // Map 0..readingVh -> frames 1..100; readingVh..readingVh+transitionVh -> frames 100..144
+  let frameNumber: number;
+  if (hasWipe) {
+    if (localVh <= layout.readingVh) {
+      frameNumber = 1 + (localVh / Math.max(1e-6, layout.readingVh)) * 99;
+    } else {
+      const wt = clamp01((localVh - layout.readingVh) / Math.max(1e-6, layout.transitionVh));
+      frameNumber = 100 + wt * 44;
+    }
+  } else {
+    frameNumber = 1 + (localVh / Math.max(1e-6, chLen)) * (INDUSTRIES_CONFIG.frameCountPerIndustry - 1);
+  }
+
+  const spec = INDUSTRIES_DATA[currentIndex];
+  const frameMax = Math.max(0, spec.frameCount - 1);
+  const norm = clamp01((frameNumber - 1) / Math.max(1, INDUSTRIES_CONFIG.frameCountPerIndustry - 1));
+  let actualFrameIndex: number;
+  if (currentIndex === 0) {
+    actualFrameIndex = Math.min(frameMax, Math.max(0, Math.round(norm * frameMax)));
+  } else {
+    const startOffset = Math.min(frameMax, INDUSTRIES_CONFIG.frames.arrivalCarryFrames);
+    actualFrameIndex = Math.min(
+      frameMax,
+      Math.max(startOffset, startOffset + Math.round(norm * (frameMax - startOffset)))
+    );
+  }
+
+  const { wipeStart, wipeEnd } = INDUSTRIES_CONFIG.frames;
+  const wipeProgress = hasWipe ? clamp01((frameNumber - wipeStart) / (wipeEnd - wipeStart)) : 0;
+  const showWipe = hasWipe && frameNumber >= wipeStart - 0.8 && frameNumber <= wipeEnd + 0.8;
+
+  // Switch displayed chapter copy strictly once the foreground occluder has cleared
+  const displayIndex = hasWipe && frameNumber >= wipeEnd + 0.1 ? nextIndex : currentIndex;
+
+  return {
+    masterProgress: p,
+    inIntro: false,
+    introProgress: 1,
     currentIndex,
     nextIndex,
-    localProgress,
-    conceptualFrame,
+    frameNumber,
     actualFrameIndex,
-    globalFrameIndex,
-    nextIndustryFirstGlobalIndex,
-    transitionProgress,
-    inTransition,
+    wipeProgress,
+    showWipe,
+    wipeIndex: Math.min(WIPE_VARIANTS.length - 1, currentIndex),
+    displayIndex,
   };
+}
+
+export function getMasterProgressForIndustryFrame(
+  industryIndex: number,
+  frameNumber: number,
+  isMobile: boolean
+): number {
+  const layout = getScrollLayout(isMobile);
+  const count = INDUSTRIES_DATA.length;
+  const idx = Math.min(count - 1, Math.max(0, industryIndex));
+  const chStart = layout.chapterOffsetsVh[idx];
+  const chLen = layout.chapterLengthsVh[idx];
+  const hasWipe = idx < count - 1;
+
+  let localVh = 0;
+  if (hasWipe) {
+    if (frameNumber <= 100) {
+      localVh = clamp01((frameNumber - 1) / 99) * layout.readingVh;
+    } else {
+      localVh = layout.readingVh + clamp01((frameNumber - 100) / 44) * layout.transitionVh;
+    }
+  } else {
+    localVh = clamp01((frameNumber - 1) / (INDUSTRIES_CONFIG.frameCountPerIndustry - 1)) * chLen;
+  }
+
+  return clamp01((chStart + localVh) / Math.max(1e-6, layout.totalVh));
 }

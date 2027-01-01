@@ -40,19 +40,23 @@ function loadImg(src: string): HTMLImageElement {
   return im;
 }
 
-function drawCover(
+function drawCoverInRect(
   ctx: CanvasRenderingContext2D,
   media: HTMLVideoElement | HTMLImageElement,
-  W: number,
-  H: number
+  rx: number,
+  ry: number,
+  rw: number,
+  rh: number
 ) {
   const aw =
     media instanceof HTMLVideoElement ? media.videoWidth : media.naturalWidth;
   const ah =
     media instanceof HTMLVideoElement ? media.videoHeight : media.naturalHeight;
-  if (!aw || !ah) return;
-  const z = Math.max(W / aw, H / ah);
-  ctx.drawImage(media, (W - aw * z) / 2, (H - ah * z) / 2, aw * z, ah * z);
+  if (!aw || !ah || rw <= 0 || rh <= 0) return;
+  const z = Math.max(rw / aw, rh / ah);
+  const dw = aw * z;
+  const dh = ah * z;
+  ctx.drawImage(media, rx + (rw - dw) * 0.5, ry + (rh - dh) * 0.5, dw, dh);
 }
 
 /**
@@ -75,7 +79,6 @@ export function LotusV3Experience() {
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const captionRef = useRef<HTMLDivElement | null>(null);
   const introRef = useRef<HTMLDivElement | null>(null);
-  const finalRef = useRef<HTMLDivElement | null>(null);
   const skipRef = useRef<HTMLButtonElement | null>(null);
   const railRef = useRef<HTMLElement | null>(null);
   const playBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -111,6 +114,12 @@ export function LotusV3Experience() {
 
   const jumpTo = (n: number) => {
     const maxY = getHeroMaxY();
+    if (n >= 13) {
+      // Smoothly advance right to the start of the Industries section below v3-main
+      const h = mainRef.current?.offsetHeight ?? maxY;
+      window.scrollTo({ top: h, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
     window.scrollTo({
       top: (maxY * n) / 13,
       behavior: 'instant' as ScrollBehavior,
@@ -238,7 +247,6 @@ export function LotusV3Experience() {
       const mobile = w / h < 0.8;
       const i = Math.min(10, Math.max(0, Math.floor(p - 1)));
       const u = clamp01(p - 1 - i);
-      const end = ease(p - 12);
       const q = clamp01((p - 5.08) / 6.92);
       const enter = ease(p);
       const closing = ease((p - 7) / 4);
@@ -247,9 +255,25 @@ export function LotusV3Experience() {
       const slot = pool.get(i);
       if (!slot) return;
 
+      // Shared coordinate system: video scales smoothly from fullscreen into the logo bounding box
+      const hasBrand = q > 0 && brand.naturalWidth > 0;
+      const targetLogoW = Math.min(w * (mobile ? 0.92 : 0.7), h * 1.56);
+      const logoW = hasBrand
+        ? targetLogoW * Math.pow(Math.max(w * 5, h * 8) / targetLogoW, 1 - q)
+        : w;
+      const logoH = (logoW * 746) / 2048;
+      const logoX = w * 0.5 - logoW * (0.506 - 0.006 * q);
+      const logoY = h * 0.5 - logoH * (0.22 + 0.28 * Math.pow(q, 4));
+
+      const fitScale = hasBrand ? Math.min(1, logoW / w) : 1;
+      const vidW = w * fitScale;
+      const vidH = h * fitScale;
+      const vidCx = hasBrand ? logoX + logoW * 0.5 : w * 0.5;
+      const vidCy = hasBrand ? logoY + logoH * 0.5 : h * 0.5;
+
       const frame = slot.v.readyState >= 2 ? slot.v : slot.a;
       c.clearRect(0, 0, w, h);
-      drawCover(c, frame, w, h);
+      drawCoverInRect(c, frame, vidCx - vidW * 0.5, vidCy - vidH * 0.5, vidW, vidH);
 
       // Feathered flagship product shot overlay
       const product = ease((u - 0.15) / 0.32) * (1 - ease((u - 0.8) / 0.2));
@@ -321,12 +345,8 @@ export function LotusV3Experience() {
       }
 
       // Unbroken pullback into complete transparent brand.webp mask starting in Chapter 5 (q > 0)
-      if (q > 0 && brand.naturalWidth) {
-        const target = Math.min(w * (mobile ? 0.94 : 0.67), h * 1.53);
-        const W = target * Math.pow(Math.max(w * 5, h * 8) / target, 1 - q);
-        const H = (W * 746) / 2048;
-        const X = w * 0.5 - W * (0.506 - 0.006 * q);
-        const Y = h * (0.5 - end * (mobile ? 0.14 : 0.115)) - H * (0.22 + 0.28 * Math.pow(q, 4));
+      // Live manufacturing video continues playing inside the complete logo silhouette at rest.
+      if (hasBrand) {
         if (!logoCanvas) logoCanvas = document.createElement('canvas');
         if (logoCanvas.width !== w || logoCanvas.height !== h) {
           logoCanvas.width = w;
@@ -338,12 +358,13 @@ export function LotusV3Experience() {
           const veil = 1 - ease(q) * (0.38 + 0.62 * ease((q - 0.77) / 0.23));
           m.fillStyle = `rgba(0,0,0,${veil})`;
           m.fillRect(0, 0, w, h);
-          m.drawImage(brand, X, Y, W, H);
+          m.drawImage(brand, logoX, logoY, logoW, logoH);
           c.globalCompositeOperation = 'destination-in';
           c.drawImage(logoCanvas, 0, 0);
+          // Controlled translucent brand overlay keeps Lotus pink/navy/metallic recognizable over live footage
           c.globalCompositeOperation = 'source-atop';
-          c.globalAlpha = ease(q) * 0.56;
-          c.drawImage(brand, X, Y, W, H);
+          c.globalAlpha = ease(q) * 0.44;
+          c.drawImage(brand, logoX, logoY, logoW, logoH);
           c.globalAlpha = 1;
           c.globalCompositeOperation = 'source-over';
         }
@@ -360,14 +381,15 @@ export function LotusV3Experience() {
         c.restore();
       }
 
-      if (p >= 7 && p < 12.15) {
-        const base = c.createLinearGradient(0, h * 0.63, 0, h);
+      // Keep white bottom backing aligned strictly with departing category text
+      if (p >= 7 && p < 11.4) {
+        const base = c.createLinearGradient(0, h * 0.66, 0, h);
         base.addColorStop(0, '#ffffff00');
-        base.addColorStop(0.43, '#fffffff2');
-        base.addColorStop(1, 'white');
-        c.globalAlpha = ease((p - 7) * 9) * (1 - ease((p - 11.83) * 4));
+        base.addColorStop(0.45, '#fffffff4');
+        base.addColorStop(1, '#ffffff');
+        c.globalAlpha = ease((p - 7) * 6) * (1 - ease((p - 10.7) / 0.65));
         c.fillStyle = base;
-        c.fillRect(0, h * 0.63, w, h * 0.37);
+        c.fillRect(0, h * 0.66, w, h * 0.34);
         c.globalAlpha = 1;
       }
 
@@ -375,28 +397,32 @@ export function LotusV3Experience() {
       const white = dark ? 'white' : '#081d42';
       if (stageRef.current) stageRef.current.style.color = white;
 
-      // Top-left Navbar logo stays hidden (opacity: 0; pointer-events: none) until brand lockup forms (~p >= 10.2)
+      // Top-left Navbar logo stays hidden until brand lockup forms (~p >= 10.2), then fades cleanly out for pure logo handoff
       if (brandBadgeRef.current) {
-        const navAlpha = ease((p - 10.2) / 0.6);
+        const navAlpha = ease((p - 10.2) / 0.6) * (1 - ease((p - 11.75) / 0.55));
         brandBadgeRef.current.style.opacity = String(navAlpha);
         brandBadgeRef.current.style.pointerEvents = navAlpha > 0.5 ? 'auto' : 'none';
       }
 
       const small = p >= 7;
-      if (footerRef.current) footerRef.current.style.color = small ? '#081d42' : white;
+      if (footerRef.current) {
+        footerRef.current.style.color = small ? '#081d42' : white;
+        footerRef.current.style.opacity = String(1 - ease((p - 11.2) / 0.6));
+      }
       if (copyRef.current) {
+        const tailOut = 1 - ease((p - 10.7) / 0.6);
         copyRef.current.style.color = small ? '#081d42' : 'white';
         copyRef.current.style.opacity = String(
-          ease((p - 0.93) / 0.23) * (1 - ease((u - 0.82) / 0.18)) * ease(u / 0.14)
+          ease((p - 0.93) / 0.23) * (1 - ease((u - 0.82) / 0.18)) * ease(u / 0.14) * tailOut
         );
         copyRef.current.style.transform = `translateY(${
           (1 - ease(u / 0.23)) * 22 - ease((u - 0.8) / 0.2) * 22
         }px)`;
-        copyRef.current.style.top = small ? '80%' : mobile ? '24%' : '50%';
+        copyRef.current.style.top = small ? '81%' : mobile ? '24%' : '50%';
       }
       if (headingRef.current) {
         headingRef.current.style.fontSize = small
-          ? 'min(10vw,10vh)'
+          ? 'min(9.2vw,9.2vh)'
           : mobile
             ? '25vw'
             : 'min(17vw,32vh)';
@@ -407,18 +433,16 @@ export function LotusV3Experience() {
       if (introRef.current) {
         introRef.current.style.opacity = String(1 - ease(p * 3));
       }
-      if (finalRef.current) {
-        finalRef.current.style.opacity = String(ease((p - 12.1) / 0.65));
-        finalRef.current.style.transform = `translateY(${(1 - end) * 25}px)`;
-      }
       if (skipRef.current) {
-        skipRef.current.textContent = p > 12.45 ? 'Back to top ↑' : 'Industries ↓';
+        skipRef.current.textContent = 'Industries ↓';
+        skipRef.current.style.opacity = String(1 - ease((p - 11.75) / 0.55));
+        skipRef.current.style.pointerEvents = p > 12.1 ? 'none' : 'auto';
       }
       if (playBtnRef.current) {
-        playBtnRef.current.style.visibility = p > 0.96 ? 'visible' : 'hidden';
+        playBtnRef.current.style.visibility = p > 0.96 && p < 11.6 ? 'visible' : 'hidden';
       }
       if (railRef.current) {
-        railRef.current.style.visibility = p > 0.94 && p < 12 ? 'visible' : 'hidden';
+        railRef.current.style.visibility = p > 0.94 && p < 11.6 ? 'visible' : 'hidden';
       }
     };
 
@@ -439,7 +463,8 @@ export function LotusV3Experience() {
         st.dirty = true;
       }
 
-      let target = Math.min(13, Math.max(0, (13 * window.scrollY) / maxY));
+      // Map 960vh hero so p = 12.0..12.75 holds the complete animated logo for ~50vh on clean white
+      let target = Math.min(12.75, Math.max(0, (12.75 * window.scrollY) / maxY));
 
       if (reduced) {
         target =
@@ -514,17 +539,6 @@ export function LotusV3Experience() {
 
           <div ref={introRef} className="v3-intro">
             SCROLL TO ENTER　↓
-          </div>
-
-          <div ref={finalRef} className="v3-final" data-testid="v3-final">
-            <small className="v3-final-eyebrow">FLAGSHIP PRODUCTS</small>
-            <h2>
-              What does your industry need<span style={{ color: '#e40064' }}>?</span>
-            </h2>
-            <p>
-              Explore the valves, tubes and fittings behind dairy, pharmaceutical, food and
-              beverage, brewing and water purification systems.
-            </p>
           </div>
 
           <footer ref={footerRef} className="v3-footer">

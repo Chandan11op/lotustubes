@@ -13,7 +13,7 @@
 }
 
 .v3-main {
-  height: 920vh;
+  height: 960vh;
 }
 
 .v3-stage {
@@ -125,58 +125,17 @@
   letter-spacing: -0.03em;
 }
 
-.v3-intro,
-.v3-final {
+.v3-intro {
   position: absolute;
   text-align: center;
   left: 4%;
   right: 4%;
   pointer-events: none;
   z-index: 10;
-}
-
-.v3-intro {
   bottom: 14%;
   font-size: 11px;
   letter-spacing: 0.24em;
   font-weight: 600;
-}
-
-.v3-final {
-  top: 66%;
-}
-
-.v3-final-eyebrow {
-  display: inline-block;
-  font: 600 clamp(10px, 0.86vw, 15px) 'Inter', Arial, sans-serif;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.v3-final-eyebrow::before {
-  content: '';
-  display: inline-block;
-  vertical-align: middle;
-  width: 3em;
-  border-top: 3px solid #ef1976;
-  margin-right: 1em;
-}
-
-.v3-final h2 {
-  font-size: clamp(33px, min(4.5vw, 7vh), 95px);
-  letter-spacing: -0.058em;
-  margin: 0.21em 0;
-  font-weight: 600;
-  line-height: 1.04;
-  text-wrap: balance;
-}
-
-.v3-final p {
-  font-size: clamp(14px, 1.2vw, 24px);
-  margin: 1em auto;
-  line-height: 1.4;
-  max-width: 48em;
-  text-wrap: balance;
 }
 
 .v3-rail {
@@ -227,15 +186,6 @@
   }
   .v3-label {
     letter-spacing: 0.08em;
-  }
-  .v3-final {
-    top: 57%;
-  }
-  .v3-final h2 {
-    font-size: 9vw;
-  }
-  .v3-final p {
-    max-width: 90%;
   }
   .v3-rail {
     gap: 4px;
