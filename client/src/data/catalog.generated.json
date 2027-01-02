@@ -1,0 +1,2885 @@
+{
+  "generatedAt": "2027-01-01T18:00:24.919Z",
+  "source": "client/public/products images",
+  "totalCategories": 11,
+  "totalProducts": 52,
+  "categories": [
+    {
+      "order": 1,
+      "number": "01",
+      "slug": "sanitary-valves",
+      "name": "Sanitary Valves",
+      "shortName": "Valves",
+      "headline": "Control",
+      "tagline": "Precision isolation and flow regulation across hygienic process lines.",
+      "heroImage": "/assets/v3/1start.jpg",
+      "cutoutImage": "/assets/v3/1end.jpg",
+      "heroVideo": "/assets/v3/1.mp4",
+      "groups": [
+        "Sanitary Ball Valve",
+        "Sanitary Butterfly Valve",
+        "Sanitary Check Valve (NRV)",
+        "Sanitary Diaphragm Valve",
+        "Sanitary Plug Valve",
+        "Sanitary Pneumatic Valve",
+        "Tank Bottom Valve"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "productCount": 19
+    },
+    {
+      "order": 2,
+      "number": "02",
+      "slug": "sanitary-fittings",
+      "name": "Sanitary Fittings",
+      "shortName": "Fittings",
+      "headline": "Connect",
+      "tagline": "Clean, weldable, clamped, and union connections engineered for smooth fluid flow.",
+      "heroImage": "/assets/v3/2start.jpg",
+      "cutoutImage": "/assets/v3/2end.jpg",
+      "heroVideo": "/assets/v3/2.mp4",
+      "groups": [
+        "Biopharm (BPE) Fittings",
+        "Pipe Adapters",
+        "Sanitary Clamped Fittings",
+        "Sanitary Welded Fittings",
+        "SMS Union Fittings",
+        "Tri-Clover Clamps and Tube Holders"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "productCount": 20
+    },
+    {
+      "order": 3,
+      "number": "03",
+      "slug": "sanitary-hose-fittings",
+      "name": "Sanitary Hose Fittings",
+      "shortName": "Hose Fittings",
+      "headline": "Flex",
+      "tagline": "Hygienic adapters and Tri-Clamp hose nipples where rigid lines meet flexible transfer.",
+      "heroImage": "/assets/v3/3start.jpg",
+      "cutoutImage": "/assets/v3/3end.jpg",
+      "heroVideo": "/assets/v3/3.mp4",
+      "groups": [
+        "Sanitary Hose Adapter",
+        "Tri-Clover Hose Nipple"
+      ],
+      "industries": [
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "pharmaceutical"
+      ],
+      "productCount": 4
+    },
+    {
+      "order": 4,
+      "number": "04",
+      "slug": "sanitary-tank-accessories",
+      "name": "Sanitary Tank Accessories",
+      "shortName": "Tank Accessories",
+      "headline": "Equip",
+      "tagline": "CIP spray balls, vessel sight glasses, manholes, and flush bottom valves.",
+      "heroImage": "/assets/v3/4start.jpg",
+      "cutoutImage": "/assets/v3/4end.jpg",
+      "heroVideo": "/assets/v3/4.mp4",
+      "groups": [
+        "Sanitary Sight Glass",
+        "Sanitary Spray Ball",
+        "Stainless Steel Manways - Manholes",
+        "Tank Bottom Valves"
+      ],
+      "industries": [
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "pharmaceutical",
+        "biotechnology"
+      ],
+      "productCount": 5
+    },
+    {
+      "order": 5,
+      "number": "05",
+      "slug": "sanitary-tubes",
+      "name": "Sanitary Tubes",
+      "shortName": "Tubes",
+      "headline": "Flow",
+      "tagline": "SS 304 and SS 316L electropolished, mechanically polished, and round polish pipes.",
+      "heroImage": "/assets/v3/5start.jpg",
+      "cutoutImage": "/assets/v3/5end.jpg",
+      "heroVideo": "/assets/v3/5.mp4",
+      "groups": [
+        "Round Pipes"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "productCount": 3
+    },
+    {
+      "order": 6,
+      "number": "06",
+      "slug": "sanitary-pumps",
+      "name": "Sanitary Pumps",
+      "shortName": "Pumps",
+      "headline": "Move",
+      "tagline": "Hygienic stainless steel centrifugal pumping solutions for process transfer.",
+      "heroImage": "/assets/v3/6start.jpg",
+      "cutoutImage": "/assets/v3/6end.jpg",
+      "heroVideo": "/assets/v3/6.mp4",
+      "groups": [
+        "SS Sanitary Centrifugal Pump"
+      ],
+      "industries": [
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "productCount": 1
+    },
+    {
+      "order": 7,
+      "number": "07",
+      "slug": "sanitary-gaskets",
+      "name": "Sanitary Gaskets",
+      "shortName": "Gaskets",
+      "headline": "Seal",
+      "tagline": "Precision sealing components supporting hygienic joints and diaphragm valves.",
+      "heroImage": "/assets/v3/7start.jpg",
+      "cutoutImage": "/assets/v3/7end.jpg",
+      "heroVideo": "/assets/v3/7.mp4",
+      "groups": [
+        "SS Diaphragm Valve Gasket"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "water-purification"
+      ],
+      "productCount": 1
+    },
+    {
+      "order": 8,
+      "number": "08",
+      "slug": "customised-products",
+      "name": "Customised Products",
+      "shortName": "Customised",
+      "headline": "Observe",
+      "tagline": "Drawing-based sanitary spools, manifolds, sight glasses, and special transitions.",
+      "heroImage": "/assets/v3/8start.jpg",
+      "cutoutImage": "/assets/v3/8end.jpg",
+      "heroVideo": "/assets/v3/8.mp4",
+      "groups": [
+        "Drawing-Based Fabrication"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "productCount": 1
+    },
+    {
+      "order": 9,
+      "number": "09",
+      "slug": "data-centre-cooling",
+      "name": "Data Centre Cooling",
+      "shortName": "Cooling",
+      "headline": "Cool",
+      "tagline": "Clean-line stainless steel Tri-Clamp valves, tees, elbows, and clamps for cooling loops.",
+      "heroImage": "/assets/v3/9start.jpg",
+      "cutoutImage": "/assets/v3/9end.jpg",
+      "heroVideo": "/assets/v3/9.mp4",
+      "groups": [
+        "Elbow",
+        "Equal Tee",
+        "TC 3-Piece Ball Valve",
+        "TC Butterfly Valve",
+        "TC Check Valve",
+        "TC Reducer",
+        "TC Wing Clamp"
+      ],
+      "industries": [
+        "water-purification",
+        "pharmaceutical"
+      ],
+      "productCount": 11
+    },
+    {
+      "order": 10,
+      "number": "10",
+      "slug": "semiconductor",
+      "name": "Semiconductor",
+      "shortName": "Semiconductor",
+      "headline": "Refine",
+      "tagline": "High-purity diaphragm valves, EP tubes, and precision fittings for controlled lines.",
+      "heroImage": "/assets/v3/10start.jpg",
+      "cutoutImage": "/assets/v3/10end.jpg",
+      "heroVideo": "/assets/v3/10.mp4",
+      "groups": [
+        "Diaphragm Valves",
+        "EP Tubes",
+        "High-Purity Fittings",
+        "High-Purity Valves"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "water-purification"
+      ],
+      "productCount": 15
+    },
+    {
+      "order": 11,
+      "number": "11",
+      "slug": "ba-ep-tubes-fittings",
+      "name": "BA / EP Tubes & Fittings",
+      "shortName": "BA / EP",
+      "headline": "Finish",
+      "tagline": "Bright annealed and electropolished stainless steel tubing and precision fittings.",
+      "heroImage": "/assets/v3/11start.jpg",
+      "cutoutImage": "/assets/v3/11end.jpg",
+      "heroVideo": "/assets/v3/11.mp4",
+      "groups": [
+        "EP - Electropolished"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "water-purification"
+      ],
+      "productCount": 2
+    }
+  ],
+  "products": [
+    {
+      "id": "ss-3-way-block-diaphragm-valve-tc-end",
+      "slug": "ss-3-way-block-diaphragm-valve-tc-end",
+      "name": "SS 3-Way Block Diaphragm Valve TC End",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Valves",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Sanitary Diaphragm Valve",
+        "Diaphragm Valves"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%203-Way%20Block%20Diaphragm%20Valve%20TC%20End/sanitary-3-way-block-valve.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%203-Way%20Block%20Diaphragm%20Valve%20TC%20End/sanitary-3-way-block-valve.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%203-Way%20Block%20Diaphragm%20Valve%20TC%20End/stainless-steel-sanitary-3-way-diaphragm-valve-1--!j.webp",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%203-Way%20Block%20Diaphragm%20Valve%20TC%20End/stainless-steel-sanitary-3-way-diaphragm-valve-2--!j.webp",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%203-Way%20Block%20Diaphragm%20Valve%20TC%20End/stainless-steel-sanitary-t-type-forging-diaphragm-valve-!j.webp"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%203-Way%20Block%20Diaphragm%20Valve%20TC%20End/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Zero Dead Leg Block Valve",
+          "filename": "28-ss-zero-dead-leg-block-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Diaphragm Valve/SS 3-Way Block Diaphragm Valve TC End/catalogue/28-ss-zero-dead-leg-block-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%203-Way%20Block%20Diaphragm%20Valve%20TC%20End/catalogue/28-ss-zero-dead-leg-block-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS 3-Way Block Diaphragm Valve TC End for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-3-way-plug-valve-sms-union",
+      "slug": "ss-3-way-plug-valve-sms-union",
+      "name": "SS 3-Way Plug Valve SMS Union",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves"
+      ],
+      "categories": [
+        "Sanitary Valves"
+      ],
+      "groups": [
+        "Sanitary Plug Valve"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Plug%20Valve/SS%203-Way%20Plug%20Valve%20SMS%20Union/TPM-329.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Plug%20Valve/SS%203-Way%20Plug%20Valve%20SMS%20Union/TPM-329.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Plug%20Valve/SS%203-Way%20Plug%20Valve%20SMS%20Union/TPM-330.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Plug%20Valve/SS%203-Way%20Plug%20Valve%20SMS%20Union/TPM-331.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Plug%20Valve/SS%203-Way%20Plug%20Valve%20SMS%20Union/TPM-334.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Plug%20Valve/SS%203-Way%20Plug%20Valve%20SMS%20Union/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS 3 Way Plug Valve SMS Union",
+          "filename": "37-ss-3-way-plug-valve-sms-union.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Plug Valve/SS 3-Way Plug Valve SMS Union/catalogue/37-ss-3-way-plug-valve-sms-union.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Plug%20Valve/SS%203-Way%20Plug%20Valve%20SMS%20Union/catalogue/37-ss-3-way-plug-valve-sms-union.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "SMS Union",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS 3-Way Plug Valve SMS Union for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-ball-valve-2-piece-tc-end",
+      "slug": "ss-ball-valve-2-piece-tc-end",
+      "name": "SS Ball Valve 2-Piece TC End",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves"
+      ],
+      "categories": [
+        "Sanitary Valves"
+      ],
+      "groups": [
+        "Sanitary Ball Valve"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%202-Piece%20TC%20End/TPM-276.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%202-Piece%20TC%20End/TPM-276.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%202-Piece%20TC%20End/TPM-278.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%202-Piece%20TC%20End/TPM-280.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%202-Piece%20TC%20End/TPM-306.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%202-Piece%20TC%20End/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS 2-Piece Barstock Mini Ball Valve",
+          "filename": "26-ss-2pc-barstock-mini-ball-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Ball Valve/SS Ball Valve 2-Piece TC End/catalogue/26-ss-2pc-barstock-mini-ball-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%202-Piece%20TC%20End/catalogue/26-ss-2pc-barstock-mini-ball-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Ball Valve 2-Piece TC End for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-ball-valve-3-piece-tc-end",
+      "slug": "ss-ball-valve-3-piece-tc-end",
+      "name": "SS Ball Valve 3-Piece TC End",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Valves",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Sanitary Ball Valve",
+        "High-Purity Valves"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%203-Piece%20TC%20End/TPM-292.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%203-Piece%20TC%20End/TPM-292.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%203-Piece%20TC%20End/TPM-297.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%203-Piece%20TC%20End/TPM-301.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%203-Piece%20TC%20End/TPM-371.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%203-Piece%20TC%20End/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS 3-Piece Ball Valve TC",
+          "filename": "25-ss-3pc-ball-valve-tc.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Ball Valve/SS Ball Valve 3-Piece TC End/catalogue/25-ss-3pc-ball-valve-tc.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%203-Piece%20TC%20End/catalogue/25-ss-3pc-ball-valve-tc.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Ball Valve 3-Piece TC End for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-ball-valve-bar-stock-tc-end",
+      "slug": "ss-ball-valve-bar-stock-tc-end",
+      "name": "SS Ball Valve Bar Stock TC End",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves"
+      ],
+      "categories": [
+        "Sanitary Valves"
+      ],
+      "groups": [
+        "Sanitary Ball Valve"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%20Bar%20Stock%20TC%20End/TPM-412.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%20Bar%20Stock%20TC%20End/TPM-412.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%20Bar%20Stock%20TC%20End/TPM-413.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%20Bar%20Stock%20TC%20End/TPM-414.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%20Bar%20Stock%20TC%20End/TPM-415.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%20Bar%20Stock%20TC%20End/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS 2-Piece Barstock Mini Ball Valve",
+          "filename": "26-ss-2pc-barstock-mini-ball-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Ball Valve/SS Ball Valve Bar Stock TC End/catalogue/26-ss-2pc-barstock-mini-ball-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Ball%20Valve%20Bar%20Stock%20TC%20End/catalogue/26-ss-2pc-barstock-mini-ball-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Ball Valve Bar Stock TC End for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-butterfly-valve-handle",
+      "slug": "ss-butterfly-valve-handle",
+      "name": "SS Butterfly Valve Handle",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves"
+      ],
+      "categories": [
+        "Sanitary Valves"
+      ],
+      "groups": [
+        "Sanitary Butterfly Valve"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Handle/handle_BL.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Handle/handle_BL.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Handle/handle_BR.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Handle/TPM-365.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Handle/TPM-366.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Handle/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Butterfly Valve Handle",
+          "filename": "38-ss-butterfly-valve-handle.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Butterfly Valve/SS Butterfly Valve Handle/catalogue/38-ss-butterfly-valve-handle.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Handle/catalogue/38-ss-butterfly-valve-handle.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp / Butt-Weld options (confirm per enquiry)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Butterfly Valve Handle for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-butterfly-valve-pneumatic-actuator",
+      "slug": "ss-butterfly-valve-pneumatic-actuator",
+      "name": "SS Butterfly Valve Pneumatic Actuator",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves"
+      ],
+      "categories": [
+        "Sanitary Valves"
+      ],
+      "groups": [
+        "Sanitary Butterfly Valve",
+        "Sanitary Pneumatic Valve"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Pneumatic%20Actuator/actuator_S1.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Pneumatic%20Actuator/actuator_S1.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Pneumatic%20Actuator/TPM-367.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Pneumatic%20Actuator/TPM-368.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Pneumatic%20Actuator/TPM-369.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Pneumatic%20Actuator/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Butterfly Valve Pneumatic Actuator",
+          "filename": "39-ss-butterfly-valve-pneumatic-actuator.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Butterfly Valve/SS Butterfly Valve Pneumatic Actuator/catalogue/39-ss-butterfly-valve-pneumatic-actuator.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Pneumatic%20Actuator/catalogue/39-ss-butterfly-valve-pneumatic-actuator.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp / Butt-Weld options (confirm per enquiry)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Butterfly Valve Pneumatic Actuator supporting automated hygienic flow control and CIP/SIP process isolation. Actuator specs, elastomer options, and documentation are confirmed against enquiry requirements.",
+      "featured": false
+    },
+    {
+      "id": "ss-butterfly-valve-tc-end",
+      "slug": "ss-butterfly-valve-tc-end",
+      "name": "SS Butterfly Valve TC End",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves"
+      ],
+      "categories": [
+        "Sanitary Valves"
+      ],
+      "groups": [
+        "Sanitary Butterfly Valve"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20TC%20End/TPM-227.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20TC%20End/TPM-227.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20TC%20End/TPM-231.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20TC%20End/TPM-270.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20TC%20End/TPM-359.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20TC%20End/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Butterfly Valve",
+          "filename": "24-ss-butterfly-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Butterfly Valve/SS Butterfly Valve TC End/catalogue/24-ss-butterfly-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20TC%20End/catalogue/24-ss-butterfly-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Butterfly Valve TC End for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-butterfly-valve-weldable",
+      "slug": "ss-butterfly-valve-weldable",
+      "name": "SS Butterfly Valve Weldable",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves"
+      ],
+      "categories": [
+        "Sanitary Valves"
+      ],
+      "groups": [
+        "Sanitary Butterfly Valve"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Weldable/bfv_weldable_BL.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Weldable/bfv_weldable_BL.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Weldable/bfv_weldable_BR.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Weldable/bfv_weldable_TL.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Weldable/bfv_weldable_TR.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Weldable/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Butterfly Valve",
+          "filename": "24-ss-butterfly-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Butterfly Valve/SS Butterfly Valve Weldable/catalogue/24-ss-butterfly-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Butterfly%20Valve%20Weldable/catalogue/24-ss-butterfly-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Butt-Weld / Socket-Weld",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Butterfly Valve Weldable for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-diaphragm-valve-gasket",
+      "slug": "ss-diaphragm-valve-gasket",
+      "name": "SS Diaphragm Valve Gasket",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves",
+        "sanitary-gaskets"
+      ],
+      "categories": [
+        "Sanitary Valves",
+        "Sanitary Gaskets"
+      ],
+      "groups": [
+        "Sanitary Diaphragm Valve",
+        "SS Diaphragm Valve Gasket"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Gasket/gasket_BL.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Gasket/gasket_BL.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Gasket/gasket_BR.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Gasket/gasket_TL.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Gasket/gasket_TR.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Gasket/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Diaphragm Valve Gasket",
+          "filename": "40-ss-diaphragm-valve-gasket.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Diaphragm Valve/SS Diaphragm Valve Gasket/catalogue/40-ss-diaphragm-valve-gasket.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Gasket/catalogue/40-ss-diaphragm-valve-gasket.pdf"
+        }
+      ],
+      "material": "Elastomer Options (Confirm per enquiry)",
+      "finish": "FDA-grade elastomer options (confirm compound per enquiry)",
+      "connection": "Valve / Flange sealing interface",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Diaphragm Valve Gasket for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-diaphragm-valve-tc-end",
+      "slug": "ss-diaphragm-valve-tc-end",
+      "name": "SS Diaphragm Valve TC End",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Valves",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Sanitary Diaphragm Valve",
+        "Diaphragm Valves"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20TC%20End/TPM-205.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20TC%20End/TPM-205.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20TC%20End/TPM-210.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20TC%20End/TPM-215.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20TC%20End/TPM-219.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20TC%20End/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS 316l Diaphragm Valve",
+          "filename": "27-ss-316l-diaphragm-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Diaphragm Valve/SS Diaphragm Valve TC End/catalogue/27-ss-316l-diaphragm-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20TC%20End/catalogue/27-ss-316l-diaphragm-valve.pdf"
+        },
+        {
+          "title": "Diaphragm Valve Manual Operated TC End",
+          "filename": "Diaphragm-Valve-Manual-Operated-TC-End.pdf",
+          "relativePath": "10. Semiconductor/Diaphragm Valves/SS Diaphragm Valve TC End/Diaphragm-Valve-Manual-Operated-TC-End.pdf",
+          "url": "/products%20images/10.%20Semiconductor/Diaphragm%20Valves/SS%20Diaphragm%20Valve%20TC%20End/Diaphragm-Valve-Manual-Operated-TC-End.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Diaphragm Valve TC End for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-diaphragm-valve-weld-end",
+      "slug": "ss-diaphragm-valve-weld-end",
+      "name": "SS Diaphragm Valve Weld End",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Valves",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Sanitary Diaphragm Valve",
+        "Diaphragm Valves"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Weld%20End/diaph_weld_BL.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Weld%20End/diaph_weld_BL.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Weld%20End/diaph_weld_BR.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Weld%20End/diaph_weld_TL.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Weld%20End/diaph_weld_TR.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Weld%20End/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS 316l Diaphragm Valve",
+          "filename": "27-ss-316l-diaphragm-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Diaphragm Valve/SS Diaphragm Valve Weld End/catalogue/27-ss-316l-diaphragm-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Diaphragm%20Valve%20Weld%20End/catalogue/27-ss-316l-diaphragm-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Butt-Weld / Socket-Weld",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Diaphragm Valve Weld End for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-flush-bottom-diaphragm-valve",
+      "slug": "ss-flush-bottom-diaphragm-valve",
+      "name": "SS Flush Bottom Diaphragm Valve",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves",
+        "sanitary-tank-accessories"
+      ],
+      "categories": [
+        "Sanitary Valves",
+        "Sanitary Tank Accessories"
+      ],
+      "groups": [
+        "Tank Bottom Valve",
+        "Tank Bottom Valves"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Tank%20Bottom%20Valve/SS%20Flush%20Bottom%20Diaphragm%20Valve/TPM-257.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Tank%20Bottom%20Valve/SS%20Flush%20Bottom%20Diaphragm%20Valve/TPM-257.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Tank%20Bottom%20Valve/SS%20Flush%20Bottom%20Diaphragm%20Valve/TPM-259.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Tank%20Bottom%20Valve/SS%20Flush%20Bottom%20Diaphragm%20Valve/TPM-260.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Tank%20Bottom%20Valve/SS%20Flush%20Bottom%20Diaphragm%20Valve/TPM-262.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Tank%20Bottom%20Valve/SS%20Flush%20Bottom%20Diaphragm%20Valve/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Flush Bottom Valve",
+          "filename": "33-ss-flush-bottom-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Tank Bottom Valve/SS Flush Bottom Diaphragm Valve/catalogue/33-ss-flush-bottom-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Tank%20Bottom%20Valve/SS%20Flush%20Bottom%20Diaphragm%20Valve/catalogue/33-ss-flush-bottom-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Vessel mount / TC End (confirm per drawing)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Flush Bottom Diaphragm Valve for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-mini-ball-valve-threaded",
+      "slug": "ss-mini-ball-valve-threaded",
+      "name": "SS Mini Ball Valve Threaded",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves"
+      ],
+      "categories": [
+        "Sanitary Valves"
+      ],
+      "groups": [
+        "Sanitary Ball Valve"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Mini%20Ball%20Valve%20Threaded/TPM-318.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Mini%20Ball%20Valve%20Threaded/TPM-318.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Mini%20Ball%20Valve%20Threaded/TPM-319.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Mini%20Ball%20Valve%20Threaded/TPM-320.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Mini%20Ball%20Valve%20Threaded/TPM-321.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Mini%20Ball%20Valve%20Threaded/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS 2-Piece Barstock Mini Ball Valve",
+          "filename": "26-ss-2pc-barstock-mini-ball-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Ball Valve/SS Mini Ball Valve Threaded/catalogue/26-ss-2pc-barstock-mini-ball-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Ball%20Valve/SS%20Mini%20Ball%20Valve%20Threaded/catalogue/26-ss-2pc-barstock-mini-ball-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Threaded (BSP / NPT — confirm per enquiry)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Mini Ball Valve Threaded for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-non-return-valve-nrv",
+      "slug": "ss-non-return-valve-nrv",
+      "name": "SS Non-Return Valve (NRV)",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Valves",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Sanitary Check Valve (NRV)",
+        "High-Purity Valves"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Check%20Valve%20(NRV)/SS%20Non-Return%20Valve%20(NRV)/TPM-233.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Check%20Valve%20(NRV)/SS%20Non-Return%20Valve%20(NRV)/TPM-233.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Check%20Valve%20(NRV)/SS%20Non-Return%20Valve%20(NRV)/TPM-237.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Check%20Valve%20(NRV)/SS%20Non-Return%20Valve%20(NRV)/TPM-241.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Check%20Valve%20(NRV)/SS%20Non-Return%20Valve%20(NRV)/TPM-243.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Check%20Valve%20(NRV)/SS%20Non-Return%20Valve%20(NRV)/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Non Return Check Valve",
+          "filename": "29-ss-non-return-check-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Check Valve (NRV)/SS Non-Return Valve (NRV)/catalogue/29-ss-non-return-check-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Check%20Valve%20(NRV)/SS%20Non-Return%20Valve%20(NRV)/catalogue/29-ss-non-return-check-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp / Butt-Weld options (confirm per enquiry)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Non-Return Valve (NRV) for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-pneumatic-butterfly-valve",
+      "slug": "ss-pneumatic-butterfly-valve",
+      "name": "SS Pneumatic Butterfly Valve",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves"
+      ],
+      "categories": [
+        "Sanitary Valves"
+      ],
+      "groups": [
+        "Sanitary Butterfly Valve",
+        "Sanitary Pneumatic Valve"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Pneumatic%20Butterfly%20Valve/pneu_bfv_BL.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Pneumatic%20Butterfly%20Valve/pneu_bfv_BL.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Pneumatic%20Butterfly%20Valve/pneu_bfv_TL.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Pneumatic%20Butterfly%20Valve/pneu_bfv_TR.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Pneumatic%20Butterfly%20Valve/pneumatic-sanitary-butterfly-valve.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Pneumatic%20Butterfly%20Valve/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "Pneumatic Ball Butterfly Valve",
+          "filename": "31-pneumatic-ball-butterfly-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Butterfly Valve/SS Pneumatic Butterfly Valve/catalogue/31-pneumatic-ball-butterfly-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Butterfly%20Valve/SS%20Pneumatic%20Butterfly%20Valve/catalogue/31-pneumatic-ball-butterfly-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp / Butt-Weld options (confirm per enquiry)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Pneumatic Butterfly Valve supporting automated hygienic flow control and CIP/SIP process isolation. Actuator specs, elastomer options, and documentation are confirmed against enquiry requirements.",
+      "featured": false
+    },
+    {
+      "id": "ss-pneumatic-diaphragm-valve",
+      "slug": "ss-pneumatic-diaphragm-valve",
+      "name": "SS Pneumatic Diaphragm Valve",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Valves",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Sanitary Diaphragm Valve",
+        "Sanitary Pneumatic Valve",
+        "Diaphragm Valves"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Pneumatic%20Diaphragm%20Valve/3fuben-1--!j.webp",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Pneumatic%20Diaphragm%20Valve/3fuben-1--!j.webp",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Pneumatic%20Diaphragm%20Valve/pneumatic-sanitary-diaphragm-valve.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Pneumatic%20Diaphragm%20Valve/stainless-steel-sanitary-pneumatic-diaphragm-valve-!j.webp",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Pneumatic%20Diaphragm%20Valve/stainless-steel-sanitary-pneumatic-diaphragm-valve-1--!j.webp"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Pneumatic%20Diaphragm%20Valve/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "Pneumatic Diaphragm Valve",
+          "filename": "32-pneumatic-diaphragm-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Diaphragm Valve/SS Pneumatic Diaphragm Valve/catalogue/32-pneumatic-diaphragm-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Pneumatic%20Diaphragm%20Valve/catalogue/32-pneumatic-diaphragm-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp / Butt-Weld options (confirm per enquiry)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Pneumatic Diaphragm Valve supporting automated hygienic flow control and CIP/SIP process isolation. Actuator specs, elastomer options, and documentation are confirmed against enquiry requirements.",
+      "featured": false
+    },
+    {
+      "id": "ss-pneumatic-tank-bottom-ball-valve",
+      "slug": "ss-pneumatic-tank-bottom-ball-valve",
+      "name": "SS Pneumatic Tank Bottom Ball Valve",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves",
+        "sanitary-tank-accessories"
+      ],
+      "categories": [
+        "Sanitary Valves",
+        "Sanitary Tank Accessories"
+      ],
+      "groups": [
+        "Sanitary Pneumatic Valve",
+        "Tank Bottom Valve",
+        "Tank Bottom Valves"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Pneumatic%20Valve/SS%20Pneumatic%20Tank%20Bottom%20Ball%20Valve/tank_ball_BL.jpg",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Pneumatic%20Valve/SS%20Pneumatic%20Tank%20Bottom%20Ball%20Valve/tank_ball_BL.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Pneumatic%20Valve/SS%20Pneumatic%20Tank%20Bottom%20Ball%20Valve/tank_ball_BR.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Pneumatic%20Valve/SS%20Pneumatic%20Tank%20Bottom%20Ball%20Valve/tank_ball_TL.jpg",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Pneumatic%20Valve/SS%20Pneumatic%20Tank%20Bottom%20Ball%20Valve/tank_ball_TR.jpg"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Pneumatic%20Valve/SS%20Pneumatic%20Tank%20Bottom%20Ball%20Valve/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "3-A  Pneumatic Calmped Tank Bottom Ball Valve Drawing",
+          "filename": "3A- Pneumatic calmped tank bottom ball valve drawing.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Pneumatic Valve/SS Pneumatic Tank Bottom Ball Valve/3A- Pneumatic calmped tank bottom ball valve drawing.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Pneumatic%20Valve/SS%20Pneumatic%20Tank%20Bottom%20Ball%20Valve/3A-%20Pneumatic%20calmped%20tank%20bottom%20ball%20valve%20drawing.pdf"
+        },
+        {
+          "title": "SS Pneumatic Tank Bottom Ball Valve",
+          "filename": "41-ss-pneumatic-tank-bottom-ball-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Pneumatic Valve/SS Pneumatic Tank Bottom Ball Valve/catalogue/41-ss-pneumatic-tank-bottom-ball-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Pneumatic%20Valve/SS%20Pneumatic%20Tank%20Bottom%20Ball%20Valve/catalogue/41-ss-pneumatic-tank-bottom-ball-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Vessel mount / TC End (confirm per drawing)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Pneumatic Tank Bottom Ball Valve supporting automated hygienic flow control and CIP/SIP process isolation. Actuator specs, elastomer options, and documentation are confirmed against enquiry requirements.",
+      "featured": false
+    },
+    {
+      "id": "ss-zero-dead-leg-valve-with-drain",
+      "slug": "ss-zero-dead-leg-valve-with-drain",
+      "name": "SS Zero Dead Leg Valve with Drain",
+      "primaryCategorySlug": "sanitary-valves",
+      "primaryCategoryName": "Sanitary Valves",
+      "categorySlugs": [
+        "sanitary-valves",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Valves",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Sanitary Diaphragm Valve",
+        "Diaphragm Valves"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Zero%20Dead%20Leg%20Valve%20with%20Drain/stainless-steel-sanitary-diaphragm-valve-with-drain-!j.webp",
+      "images": [
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Zero%20Dead%20Leg%20Valve%20with%20Drain/stainless-steel-sanitary-diaphragm-valve-with-drain-!j.webp",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Zero%20Dead%20Leg%20Valve%20with%20Drain/stainless-steel-sanitary-diaphragm-valve-with-drain-1--!j.webp",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Zero%20Dead%20Leg%20Valve%20with%20Drain/stainless-steel-sanitary-diaphragm-valve-with-drain-2--!j.webp",
+        "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Zero%20Dead%20Leg%20Valve%20with%20Drain/stainless-steel-sanitary-diaphragm-valve-with-drain-3--!j.webp"
+      ],
+      "sizeChart": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Zero%20Dead%20Leg%20Valve%20with%20Drain/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Zero Dead Leg Block Valve",
+          "filename": "28-ss-zero-dead-leg-block-valve.pdf",
+          "relativePath": "1. Sanitary Valves/Sanitary Diaphragm Valve/SS Zero Dead Leg Valve with Drain/catalogue/28-ss-zero-dead-leg-block-valve.pdf",
+          "url": "/products%20images/1.%20Sanitary%20Valves/Sanitary%20Diaphragm%20Valve/SS%20Zero%20Dead%20Leg%20Valve%20with%20Drain/catalogue/28-ss-zero-dead-leg-block-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp / Butt-Weld options (confirm per enquiry)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Zero Dead Leg Valve with Drain for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-butt-weld-elbow",
+      "slug": "ss-butt-weld-elbow",
+      "name": "SS Butt-Weld Elbow",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "data-centre-cooling"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Data Centre Cooling"
+      ],
+      "groups": [
+        "Sanitary Welded Fittings",
+        "Elbow"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Elbow/TPM-142.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Elbow/TPM-142.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Elbow/TPM-143.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Elbow/TPM-144.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Elbow/TPM-145.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Elbow/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary 90 Bend",
+          "filename": "07-ss-sanitary-90-bend.pdf",
+          "relativePath": "2. Sanitary Fittings/Sanitary Welded Fittings/SS Butt-Weld Elbow/catalogue/07-ss-sanitary-90-bend.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Elbow/catalogue/07-ss-sanitary-90-bend.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Butt-Weld / Socket-Weld",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Butt-Weld Elbow supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-butt-weld-tee",
+      "slug": "ss-butt-weld-tee",
+      "name": "SS Butt-Weld Tee",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings"
+      ],
+      "groups": [
+        "Sanitary Welded Fittings"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Tee/TPM-135.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Tee/TPM-135.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Tee/TPM-138.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Tee/TPM-140.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Tee/TPM-146.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Tee/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary Equal Tee",
+          "filename": "10-ss-sanitary-equal-tee.pdf",
+          "relativePath": "2. Sanitary Fittings/Sanitary Welded Fittings/SS Butt-Weld Tee/catalogue/10-ss-sanitary-equal-tee.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Butt-Weld%20Tee/catalogue/10-ss-sanitary-equal-tee.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Butt-Weld / Socket-Weld",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Butt-Weld Tee supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-concentric-reducer",
+      "slug": "ss-concentric-reducer",
+      "name": "SS Concentric Reducer",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "semiconductor",
+        "ba-ep-tubes-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Semiconductor",
+        "BA / EP Tubes & Fittings"
+      ],
+      "groups": [
+        "Biopharm (BPE) Fittings",
+        "Sanitary Welded Fittings",
+        "High-Purity Fittings",
+        "EP - Electropolished"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20Concentric%20Reducer/TPM-121.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20Concentric%20Reducer/TPM-121.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20Concentric%20Reducer/TPM-122.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20Concentric%20Reducer/TPM-124.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20Concentric%20Reducer/TPM-125.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20Concentric%20Reducer/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary Concentric Reducer",
+          "filename": "13-ss-sanitary-concentric-reducer.pdf",
+          "relativePath": "2. Sanitary Fittings/Biopharm (BPE) Fittings/SS Concentric Reducer/catalogue/13-ss-sanitary-concentric-reducer.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20Concentric%20Reducer/catalogue/13-ss-sanitary-concentric-reducer.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp / Butt-Weld options (confirm per enquiry)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Concentric Reducer supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-eccentric-reducer",
+      "slug": "ss-eccentric-reducer",
+      "name": "SS Eccentric Reducer",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings"
+      ],
+      "groups": [
+        "Sanitary Welded Fittings"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Eccentric%20Reducer/TPM-126.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Eccentric%20Reducer/TPM-126.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Eccentric%20Reducer/TPM-127.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Eccentric%20Reducer/TPM-129.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Eccentric%20Reducer/TPM-131.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Eccentric%20Reducer/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary Eccentric Reducer",
+          "filename": "14-ss-sanitary-eccentric-reducer.pdf",
+          "relativePath": "2. Sanitary Fittings/Sanitary Welded Fittings/SS Eccentric Reducer/catalogue/14-ss-sanitary-eccentric-reducer.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Eccentric%20Reducer/catalogue/14-ss-sanitary-eccentric-reducer.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Butt-Weld / Socket-Weld",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Eccentric Reducer supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-equal-tee",
+      "slug": "ss-equal-tee",
+      "name": "SS Equal Tee",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "data-centre-cooling",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Data Centre Cooling",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Sanitary Welded Fittings",
+        "Equal Tee",
+        "High-Purity Fittings"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Equal%20Tee/TPM-106.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Equal%20Tee/TPM-106.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Equal%20Tee/TPM-114.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Equal%20Tee/TPM-116.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Equal%20Tee/TPM-175.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Equal%20Tee/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary Equal Tee",
+          "filename": "10-ss-sanitary-equal-tee.pdf",
+          "relativePath": "2. Sanitary Fittings/Sanitary Welded Fittings/SS Equal Tee/catalogue/10-ss-sanitary-equal-tee.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Equal%20Tee/catalogue/10-ss-sanitary-equal-tee.pdf"
+        },
+        {
+          "title": "3-A  Welded Long Equal Tee Drawing",
+          "filename": "3A- Welded long equal tee drawing.pdf",
+          "relativePath": "2. Sanitary Fittings/Sanitary Welded Fittings/SS Equal Tee/3A- Welded long equal tee drawing.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Equal%20Tee/3A-%20Welded%20long%20equal%20tee%20drawing.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Butt-Weld / Socket-Weld",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Equal Tee supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-long-bend",
+      "slug": "ss-long-bend",
+      "name": "SS Long Bend",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "data-centre-cooling",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Data Centre Cooling",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Sanitary Welded Fittings",
+        "Elbow",
+        "High-Purity Fittings"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Long%20Bend/TPM-100.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Long%20Bend/TPM-100.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Long%20Bend/TPM-69.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Long%20Bend/TPM-71.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Long%20Bend/TPM-84.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Long%20Bend/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary 90 Bend",
+          "filename": "07-ss-sanitary-90-bend.pdf",
+          "relativePath": "2. Sanitary Fittings/Sanitary Welded Fittings/SS Long Bend/catalogue/07-ss-sanitary-90-bend.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Long%20Bend/catalogue/07-ss-sanitary-90-bend.pdf"
+        },
+        {
+          "title": "3-A  Welded 90° Long Elbow Drawing",
+          "filename": "3A- Welded 90° long elbow drawing.pdf",
+          "relativePath": "2. Sanitary Fittings/Sanitary Welded Fittings/SS Long Bend/3A- Welded 90° long elbow drawing.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Long%20Bend/3A-%20Welded%2090%C2%B0%20long%20elbow%20drawing.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Butt-Weld / Socket-Weld",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Long Bend supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-pipe-holding-clamp",
+      "slug": "ss-pipe-holding-clamp",
+      "name": "SS Pipe Holding Clamp",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings"
+      ],
+      "groups": [
+        "Tri-Clover Clamps and Tube Holders"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20Pipe%20Holding%20Clamp/TPM-375.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20Pipe%20Holding%20Clamp/TPM-375.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20Pipe%20Holding%20Clamp/TPM-398.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20Pipe%20Holding%20Clamp/TPM-400.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20Pipe%20Holding%20Clamp/TPM-402.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20Pipe%20Holding%20Clamp/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Pipe Holder Clamp",
+          "filename": "21-ss-pipe-holder-clamp.pdf",
+          "relativePath": "2. Sanitary Fittings/Tri-Clover Clamps and Tube Holders/SS Pipe Holding Clamp/catalogue/21-ss-pipe-holder-clamp.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20Pipe%20Holding%20Clamp/catalogue/21-ss-pipe-holder-clamp.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Mechanically Polished (MP) (confirm Ra per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Pipe Holding Clamp supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-seamless-cross-tee",
+      "slug": "ss-seamless-cross-tee",
+      "name": "SS Seamless Cross Tee",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings"
+      ],
+      "groups": [
+        "Sanitary Welded Fittings"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Seamless%20Cross%20Tee/TPM-153.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Seamless%20Cross%20Tee/TPM-153.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Seamless%20Cross%20Tee/TPM-156.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Seamless%20Cross%20Tee/TPM-157.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Seamless%20Cross%20Tee/TPM-158.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Seamless%20Cross%20Tee/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary Cross Y Fitting",
+          "filename": "12-ss-sanitary-cross-y-fitting.pdf",
+          "relativePath": "2. Sanitary Fittings/Sanitary Welded Fittings/SS Seamless Cross Tee/catalogue/12-ss-sanitary-cross-y-fitting.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Seamless%20Cross%20Tee/catalogue/12-ss-sanitary-cross-y-fitting.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Butt-Weld / Socket-Weld",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Seamless Cross Tee supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-short-elbow",
+      "slug": "ss-short-elbow",
+      "name": "SS Short Elbow",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "data-centre-cooling"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Data Centre Cooling"
+      ],
+      "groups": [
+        "Sanitary Welded Fittings",
+        "Elbow"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Short%20Elbow/short_elbow_S1.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Short%20Elbow/short_elbow_S1.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Short%20Elbow/TPM-118.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Short%20Elbow/TPM-119.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Short%20Elbow/TPM-120.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Short%20Elbow/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary 90 Bend",
+          "filename": "07-ss-sanitary-90-bend.pdf",
+          "relativePath": "2. Sanitary Fittings/Sanitary Welded Fittings/SS Short Elbow/catalogue/07-ss-sanitary-90-bend.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Short%20Elbow/catalogue/07-ss-sanitary-90-bend.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Butt-Weld / Socket-Weld",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Short Elbow supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-sms-union",
+      "slug": "ss-sms-union",
+      "name": "SS SMS Union",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings"
+      ],
+      "groups": [
+        "SMS Union Fittings"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/SMS%20Union%20Fittings/SS%20SMS%20Union/TPM-379.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/SMS%20Union%20Fittings/SS%20SMS%20Union/TPM-379.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/SMS%20Union%20Fittings/SS%20SMS%20Union/TPM-380.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/SMS%20Union%20Fittings/SS%20SMS%20Union/TPM-382.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/SMS%20Union%20Fittings/SS%20SMS%20Union/TPM-385.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/SMS%20Union%20Fittings/SS%20SMS%20Union/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS SMS Union",
+          "filename": "19-ss-sms-union.pdf",
+          "relativePath": "2. Sanitary Fittings/SMS Union Fittings/SS SMS Union/catalogue/19-ss-sms-union.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/SMS%20Union%20Fittings/SS%20SMS%20Union/catalogue/19-ss-sms-union.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "SMS Union",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS SMS Union supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-socket-weld-reducer",
+      "slug": "ss-socket-weld-reducer",
+      "name": "SS Socket Weld Reducer",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings"
+      ],
+      "groups": [
+        "Sanitary Welded Fittings"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Socket%20Weld%20Reducer/TPM-181.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Socket%20Weld%20Reducer/TPM-181.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Socket%20Weld%20Reducer/TPM-184.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Socket%20Weld%20Reducer/TPM-185.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Socket%20Weld%20Reducer/TPM-186.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Socket%20Weld%20Reducer/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Socket Weld Reducer",
+          "filename": "43-ss-socket-weld-reducer.pdf",
+          "relativePath": "2. Sanitary Fittings/Sanitary Welded Fittings/SS Socket Weld Reducer/catalogue/43-ss-socket-weld-reducer.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Sanitary%20Welded%20Fittings/SS%20Socket%20Weld%20Reducer/catalogue/43-ss-socket-weld-reducer.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Butt-Weld / Socket-Weld",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Socket Weld Reducer supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-tc-adapters-combo",
+      "slug": "ss-tc-adapters-combo",
+      "name": "SS TC Adapters (Combo)",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "sanitary-hose-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Sanitary Hose Fittings"
+      ],
+      "groups": [
+        "Pipe Adapters",
+        "Sanitary Hose Adapter"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Adapters%20(Combo)/tc_combo_S1.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Adapters%20(Combo)/tc_combo_S1.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Adapters%20(Combo)/TPM-403.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Adapters%20(Combo)/TPM-404.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Adapters%20(Combo)/TPM-405.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Adapters%20(Combo)/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS TC Adapters Combo",
+          "filename": "44-ss-tc-adapters-combo.pdf",
+          "relativePath": "2. Sanitary Fittings/Pipe Adapters/SS TC Adapters (Combo)/catalogue/44-ss-tc-adapters-combo.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Adapters%20(Combo)/catalogue/44-ss-tc-adapters-combo.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS TC Adapters (Combo) supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-tc-bend",
+      "slug": "ss-tc-bend",
+      "name": "SS TC Bend",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "data-centre-cooling",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Data Centre Cooling",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Biopharm (BPE) Fittings",
+        "Sanitary Clamped Fittings",
+        "Elbow",
+        "High-Purity Fittings"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Bend/TPM-177.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Bend/TPM-177.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Bend/TPM-178.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Bend/TPM-179.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Bend/TPM-180.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Bend/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS TC Bend",
+          "filename": "09-ss-tc-bend.pdf",
+          "relativePath": "2. Sanitary Fittings/Biopharm (BPE) Fittings/SS TC Bend/catalogue/09-ss-tc-bend.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Bend/catalogue/09-ss-tc-bend.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS TC Bend supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-tc-clamp",
+      "slug": "ss-tc-clamp",
+      "name": "SS TC Clamp",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings"
+      ],
+      "groups": [
+        "Tri-Clover Clamps and Tube Holders"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20TC%20Clamp/TPM-389.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20TC%20Clamp/TPM-389.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20TC%20Clamp/TPM-391.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20TC%20Clamp/TPM-393.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20TC%20Clamp/TPM-397.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20TC%20Clamp/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Tri Clamp Heavy Clamp",
+          "filename": "18-ss-tri-clamp-heavy-clamp.pdf",
+          "relativePath": "2. Sanitary Fittings/Tri-Clover Clamps and Tube Holders/SS TC Clamp/catalogue/18-ss-tri-clamp-heavy-clamp.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Tri-Clover%20Clamps%20and%20Tube%20Holders/SS%20TC%20Clamp/catalogue/18-ss-tri-clamp-heavy-clamp.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Mechanically Polished (MP) (confirm Ra per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS TC Clamp supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-tc-concentric-reducer",
+      "slug": "ss-tc-concentric-reducer",
+      "name": "SS TC Concentric Reducer",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Biopharm (BPE) Fittings",
+        "Sanitary Clamped Fittings",
+        "High-Purity Fittings"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Concentric%20Reducer/TPM-187.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Concentric%20Reducer/TPM-187.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Concentric%20Reducer/TPM-191.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Concentric%20Reducer/TPM-192.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Concentric%20Reducer/TPM-194.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Concentric%20Reducer/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary Concentric Reducer",
+          "filename": "13-ss-sanitary-concentric-reducer.pdf",
+          "relativePath": "2. Sanitary Fittings/Biopharm (BPE) Fittings/SS TC Concentric Reducer/catalogue/13-ss-sanitary-concentric-reducer.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Concentric%20Reducer/catalogue/13-ss-sanitary-concentric-reducer.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS TC Concentric Reducer supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-tc-equal-tee",
+      "slug": "ss-tc-equal-tee",
+      "name": "SS TC Equal Tee",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "data-centre-cooling",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Data Centre Cooling",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Biopharm (BPE) Fittings",
+        "Sanitary Clamped Fittings",
+        "Equal Tee",
+        "High-Purity Fittings"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Equal%20Tee/TPM-159.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Equal%20Tee/TPM-159.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Equal%20Tee/TPM-164.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Equal%20Tee/TPM-165.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Equal%20Tee/TPM-167.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Equal%20Tee/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary Equal Tee",
+          "filename": "10-ss-sanitary-equal-tee.pdf",
+          "relativePath": "2. Sanitary Fittings/Biopharm (BPE) Fittings/SS TC Equal Tee/catalogue/10-ss-sanitary-equal-tee.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Equal%20Tee/catalogue/10-ss-sanitary-equal-tee.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS TC Equal Tee supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-tc-female-threaded-adapter",
+      "slug": "ss-tc-female-threaded-adapter",
+      "name": "SS TC Female Threaded Adapter",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "sanitary-hose-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Sanitary Hose Fittings"
+      ],
+      "groups": [
+        "Pipe Adapters",
+        "Sanitary Hose Adapter"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Female%20Threaded%20Adapter/tc_female_BL.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Female%20Threaded%20Adapter/tc_female_BL.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Female%20Threaded%20Adapter/tc_female_TL.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Female%20Threaded%20Adapter/tc_female_TR.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Female%20Threaded%20Adapter/TPM-409.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Female%20Threaded%20Adapter/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS TC Female Threaded Adapter",
+          "filename": "45-ss-tc-female-threaded-adapter.pdf",
+          "relativePath": "2. Sanitary Fittings/Pipe Adapters/SS TC Female Threaded Adapter/catalogue/45-ss-tc-female-threaded-adapter.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Female%20Threaded%20Adapter/catalogue/45-ss-tc-female-threaded-adapter.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS TC Female Threaded Adapter supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-tc-ferrule",
+      "slug": "ss-tc-ferrule",
+      "name": "SS TC Ferrule",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "semiconductor"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Semiconductor"
+      ],
+      "groups": [
+        "Biopharm (BPE) Fittings",
+        "Sanitary Clamped Fittings",
+        "High-Purity Fittings"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Ferrule/tc_ferrule_TL.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Ferrule/tc_ferrule_TL.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Ferrule/tc_ferrule_TR.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Ferrule/TPM-394.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Ferrule/TPM-395.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Ferrule/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Tri Clamp Ferrule",
+          "filename": "17-ss-tri-clamp-ferrule.pdf",
+          "relativePath": "2. Sanitary Fittings/Biopharm (BPE) Fittings/SS TC Ferrule/catalogue/17-ss-tri-clamp-ferrule.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Biopharm%20(BPE)%20Fittings/SS%20TC%20Ferrule/catalogue/17-ss-tri-clamp-ferrule.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS TC Ferrule supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-tc-hose-nipple",
+      "slug": "ss-tc-hose-nipple",
+      "name": "SS TC Hose Nipple",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "sanitary-hose-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Sanitary Hose Fittings"
+      ],
+      "groups": [
+        "Pipe Adapters",
+        "Tri-Clover Hose Nipple"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Hose%20Nipple/tc_hose_BR.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Hose%20Nipple/tc_hose_BR.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Hose%20Nipple/tc_hose_TL.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Hose%20Nipple/tc_hose_TR.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Hose%20Nipple/TPM-407.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Hose%20Nipple/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary Hose Nipple Transition",
+          "filename": "16-ss-sanitary-hose-nipple-transition.pdf",
+          "relativePath": "2. Sanitary Fittings/Pipe Adapters/SS TC Hose Nipple/catalogue/16-ss-sanitary-hose-nipple-transition.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Hose%20Nipple/catalogue/16-ss-sanitary-hose-nipple-transition.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS TC Hose Nipple supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-tc-male-threaded-adapter",
+      "slug": "ss-tc-male-threaded-adapter",
+      "name": "SS TC Male Threaded Adapter",
+      "primaryCategorySlug": "sanitary-fittings",
+      "primaryCategoryName": "Sanitary Fittings",
+      "categorySlugs": [
+        "sanitary-fittings",
+        "sanitary-hose-fittings"
+      ],
+      "categories": [
+        "Sanitary Fittings",
+        "Sanitary Hose Fittings"
+      ],
+      "groups": [
+        "Pipe Adapters",
+        "Sanitary Hose Adapter"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Male%20Threaded%20Adapter/tc_male_BL.jpg",
+      "images": [
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Male%20Threaded%20Adapter/tc_male_BL.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Male%20Threaded%20Adapter/tc_male_TR.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Male%20Threaded%20Adapter/TPM-406.jpg",
+        "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Male%20Threaded%20Adapter/TPM-408.jpg"
+      ],
+      "sizeChart": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Male%20Threaded%20Adapter/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS TC Male Threaded Adapter",
+          "filename": "46-ss-tc-male-threaded-adapter.pdf",
+          "relativePath": "2. Sanitary Fittings/Pipe Adapters/SS TC Male Threaded Adapter/catalogue/46-ss-tc-male-threaded-adapter.pdf",
+          "url": "/products%20images/2.%20Sanitary%20Fittings/Pipe%20Adapters/SS%20TC%20Male%20Threaded%20Adapter/catalogue/46-ss-tc-male-threaded-adapter.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS TC Male Threaded Adapter supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-manhole-cover",
+      "slug": "ss-manhole-cover",
+      "name": "SS Manhole Cover",
+      "primaryCategorySlug": "sanitary-tank-accessories",
+      "primaryCategoryName": "Sanitary Tank Accessories",
+      "categorySlugs": [
+        "sanitary-tank-accessories"
+      ],
+      "categories": [
+        "Sanitary Tank Accessories"
+      ],
+      "groups": [
+        "Stainless Steel Manways - Manholes"
+      ],
+      "industries": [
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "pharmaceutical",
+        "biotechnology"
+      ],
+      "image": "/products%20images/4.%20Sanitary%20Tank%20Accessories/Stainless%20Steel%20Manways%20-%20Manholes/SS%20Manhole%20Cover/TPM-416.jpg",
+      "images": [
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Stainless%20Steel%20Manways%20-%20Manholes/SS%20Manhole%20Cover/TPM-416.jpg",
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Stainless%20Steel%20Manways%20-%20Manholes/SS%20Manhole%20Cover/TPM-417.jpg",
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Stainless%20Steel%20Manways%20-%20Manholes/SS%20Manhole%20Cover/TPM-420.jpg",
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Stainless%20Steel%20Manways%20-%20Manholes/SS%20Manhole%20Cover/TPM-424.jpg"
+      ],
+      "sizeChart": "/products%20images/4.%20Sanitary%20Tank%20Accessories/Stainless%20Steel%20Manways%20-%20Manholes/SS%20Manhole%20Cover/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Manhole Custom Spools",
+          "filename": "36-ss-manhole-custom-spools.pdf",
+          "relativePath": "4. Sanitary Tank Accessories/Stainless Steel Manways - Manholes/SS Manhole Cover/catalogue/36-ss-manhole-custom-spools.pdf",
+          "url": "/products%20images/4.%20Sanitary%20Tank%20Accessories/Stainless%20Steel%20Manways%20-%20Manholes/SS%20Manhole%20Cover/catalogue/36-ss-manhole-custom-spools.pdf"
+        },
+        {
+          "title": "Round Non Pressure Manhole Cover",
+          "filename": "Round non-pressure manhole cover.pdf",
+          "relativePath": "4. Sanitary Tank Accessories/Stainless Steel Manways - Manholes/SS Manhole Cover/Round non-pressure manhole cover.pdf",
+          "url": "/products%20images/4.%20Sanitary%20Tank%20Accessories/Stainless%20Steel%20Manways%20-%20Manholes/SS%20Manhole%20Cover/Round%20non-pressure%20manhole%20cover.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Vessel mount / TC End (confirm per drawing)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Manhole Cover supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-rotary-spray-ball",
+      "slug": "ss-rotary-spray-ball",
+      "name": "SS Rotary Spray Ball",
+      "primaryCategorySlug": "sanitary-tank-accessories",
+      "primaryCategoryName": "Sanitary Tank Accessories",
+      "categorySlugs": [
+        "sanitary-tank-accessories"
+      ],
+      "categories": [
+        "Sanitary Tank Accessories"
+      ],
+      "groups": [
+        "Sanitary Spray Ball"
+      ],
+      "industries": [
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "pharmaceutical",
+        "biotechnology"
+      ],
+      "image": "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Spray%20Ball/SS%20Rotary%20Spray%20Ball/TPM-311.jpg",
+      "images": [
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Spray%20Ball/SS%20Rotary%20Spray%20Ball/TPM-311.jpg",
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Spray%20Ball/SS%20Rotary%20Spray%20Ball/TPM-314.jpg",
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Spray%20Ball/SS%20Rotary%20Spray%20Ball/TPM-315.jpg",
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Spray%20Ball/SS%20Rotary%20Spray%20Ball/TPM-317.jpg"
+      ],
+      "sizeChart": "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Spray%20Ball/SS%20Rotary%20Spray%20Ball/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Spray Ball",
+          "filename": "34-ss-spray-ball.pdf",
+          "relativePath": "4. Sanitary Tank Accessories/Sanitary Spray Ball/SS Rotary Spray Ball/catalogue/34-ss-spray-ball.pdf",
+          "url": "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Spray%20Ball/SS%20Rotary%20Spray%20Ball/catalogue/34-ss-spray-ball.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Vessel mount / TC End (confirm per drawing)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Rotary Spray Ball supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-sight-glass-tc-end",
+      "slug": "ss-sight-glass-tc-end",
+      "name": "SS Sight Glass TC End",
+      "primaryCategorySlug": "sanitary-tank-accessories",
+      "primaryCategoryName": "Sanitary Tank Accessories",
+      "categorySlugs": [
+        "sanitary-tank-accessories"
+      ],
+      "categories": [
+        "Sanitary Tank Accessories"
+      ],
+      "groups": [
+        "Sanitary Sight Glass"
+      ],
+      "industries": [
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "pharmaceutical",
+        "biotechnology"
+      ],
+      "image": "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Sight%20Glass/SS%20Sight%20Glass%20TC%20End/TPM-323.jpg",
+      "images": [
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Sight%20Glass/SS%20Sight%20Glass%20TC%20End/TPM-323.jpg",
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Sight%20Glass/SS%20Sight%20Glass%20TC%20End/TPM-324.jpg",
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Sight%20Glass/SS%20Sight%20Glass%20TC%20End/TPM-325.jpg",
+        "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Sight%20Glass/SS%20Sight%20Glass%20TC%20End/TPM-327.jpg"
+      ],
+      "sizeChart": "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Sight%20Glass/SS%20Sight%20Glass%20TC%20End/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Inline Sight Glass",
+          "filename": "35-ss-inline-sight-glass.pdf",
+          "relativePath": "4. Sanitary Tank Accessories/Sanitary Sight Glass/SS Sight Glass TC End/catalogue/35-ss-inline-sight-glass.pdf",
+          "url": "/products%20images/4.%20Sanitary%20Tank%20Accessories/Sanitary%20Sight%20Glass/SS%20Sight%20Glass%20TC%20End/catalogue/35-ss-inline-sight-glass.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Sight Glass TC End supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-ep-pipe",
+      "slug": "ss-ep-pipe",
+      "name": "SS EP Pipe",
+      "primaryCategorySlug": "sanitary-tubes",
+      "primaryCategoryName": "Sanitary Tubes",
+      "categorySlugs": [
+        "sanitary-tubes",
+        "semiconductor",
+        "ba-ep-tubes-fittings"
+      ],
+      "categories": [
+        "Sanitary Tubes",
+        "Semiconductor",
+        "BA / EP Tubes & Fittings"
+      ],
+      "groups": [
+        "Round Pipes",
+        "EP Tubes",
+        "EP - Electropolished"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20EP%20Pipe/TPM-21.jpg",
+      "images": [
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20EP%20Pipe/TPM-21.jpg",
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20EP%20Pipe/TPM-38.jpg",
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20EP%20Pipe/TPM-43.jpg",
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20EP%20Pipe/TPM-60.jpg"
+      ],
+      "sizeChart": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20EP%20Pipe/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS 316l EP Sanitary Pipe",
+          "filename": "01-ss-316l-ep-sanitary-pipe.pdf",
+          "relativePath": "5. Sanitary Tubes/Round Pipes/SS EP Pipe/catalogue/01-ss-316l-ep-sanitary-pipe.pdf",
+          "url": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20EP%20Pipe/catalogue/01-ss-316l-ep-sanitary-pipe.pdf"
+        },
+        {
+          "title": "SS 304 EP Sanitary Pipe",
+          "filename": "02-ss-304-ep-sanitary-pipe.pdf",
+          "relativePath": "5. Sanitary Tubes/Round Pipes/SS EP Pipe/catalogue/02-ss-304-ep-sanitary-pipe.pdf",
+          "url": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20EP%20Pipe/catalogue/02-ss-304-ep-sanitary-pipe.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Electropolished (EP) / Bright Annealed (confirm Ra per enquiry)",
+      "connection": "Tri-Clamp / Butt-Weld options (confirm per enquiry)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS EP Pipe supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-mp-pipe",
+      "slug": "ss-mp-pipe",
+      "name": "SS MP Pipe",
+      "primaryCategorySlug": "sanitary-tubes",
+      "primaryCategoryName": "Sanitary Tubes",
+      "categorySlugs": [
+        "sanitary-tubes"
+      ],
+      "categories": [
+        "Sanitary Tubes"
+      ],
+      "groups": [
+        "Round Pipes"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20MP%20Pipe/TPM-3.jpg",
+      "images": [
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20MP%20Pipe/TPM-3.jpg",
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20MP%20Pipe/TPM-32.jpg",
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20MP%20Pipe/TPM-35.jpg",
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20MP%20Pipe/TPM-50.jpg"
+      ],
+      "sizeChart": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20MP%20Pipe/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS 316l MP Sanitary Pipe",
+          "filename": "03-ss-316l-mp-sanitary-pipe.pdf",
+          "relativePath": "5. Sanitary Tubes/Round Pipes/SS MP Pipe/catalogue/03-ss-316l-mp-sanitary-pipe.pdf",
+          "url": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20MP%20Pipe/catalogue/03-ss-316l-mp-sanitary-pipe.pdf"
+        },
+        {
+          "title": "SS 304 MP Sanitary Pipe",
+          "filename": "04-ss-304-mp-sanitary-pipe.pdf",
+          "relativePath": "5. Sanitary Tubes/Round Pipes/SS MP Pipe/catalogue/04-ss-304-mp-sanitary-pipe.pdf",
+          "url": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20MP%20Pipe/catalogue/04-ss-304-mp-sanitary-pipe.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Mechanically Polished (MP) (confirm Ra per enquiry)",
+      "connection": "Tri-Clamp / Butt-Weld options (confirm per enquiry)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS MP Pipe supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "ss-round-polish-pipe",
+      "slug": "ss-round-polish-pipe",
+      "name": "SS Round Polish Pipe",
+      "primaryCategorySlug": "sanitary-tubes",
+      "primaryCategoryName": "Sanitary Tubes",
+      "categorySlugs": [
+        "sanitary-tubes"
+      ],
+      "categories": [
+        "Sanitary Tubes"
+      ],
+      "groups": [
+        "Round Pipes"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20Round%20Polish%20Pipe/TPM-55.jpg",
+      "images": [
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20Round%20Polish%20Pipe/TPM-55.jpg",
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20Round%20Polish%20Pipe/TPM-56.jpg",
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20Round%20Polish%20Pipe/TPM-57.jpg",
+        "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20Round%20Polish%20Pipe/TPM-58.jpg"
+      ],
+      "sizeChart": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20Round%20Polish%20Pipe/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS 316l Seamless Sanitary Tube",
+          "filename": "05-ss-316l-seamless-sanitary-tube.pdf",
+          "relativePath": "5. Sanitary Tubes/Round Pipes/SS Round Polish Pipe/catalogue/05-ss-316l-seamless-sanitary-tube.pdf",
+          "url": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20Round%20Polish%20Pipe/catalogue/05-ss-316l-seamless-sanitary-tube.pdf"
+        },
+        {
+          "title": "SS 304 Seamless Dairy Tube",
+          "filename": "06-ss-304-seamless-dairy-tube.pdf",
+          "relativePath": "5. Sanitary Tubes/Round Pipes/SS Round Polish Pipe/catalogue/06-ss-304-seamless-dairy-tube.pdf",
+          "url": "/products%20images/5.%20Sanitary%20Tubes/Round%20Pipes/SS%20Round%20Polish%20Pipe/catalogue/06-ss-304-seamless-dairy-tube.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp / Butt-Weld options (confirm per enquiry)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Round Polish Pipe supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "ss-sanitary-centrifugal-pump",
+      "slug": "ss-sanitary-centrifugal-pump",
+      "name": "SS Sanitary Centrifugal Pump",
+      "primaryCategorySlug": "sanitary-pumps",
+      "primaryCategoryName": "Sanitary Pumps",
+      "categorySlugs": [
+        "sanitary-pumps"
+      ],
+      "categories": [
+        "Sanitary Pumps"
+      ],
+      "groups": [
+        "SS Sanitary Centrifugal Pump"
+      ],
+      "industries": [
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/products%20images/6.%20Sanitary%20Pumps/SS%20Sanitary%20Centrifugal%20Pump/pump_BL.jpg",
+      "images": [
+        "/products%20images/6.%20Sanitary%20Pumps/SS%20Sanitary%20Centrifugal%20Pump/pump_BL.jpg",
+        "/products%20images/6.%20Sanitary%20Pumps/SS%20Sanitary%20Centrifugal%20Pump/pump_TL.jpg",
+        "/products%20images/6.%20Sanitary%20Pumps/SS%20Sanitary%20Centrifugal%20Pump/pump_TR.jpg",
+        "/products%20images/6.%20Sanitary%20Pumps/SS%20Sanitary%20Centrifugal%20Pump/sanitary-centrifugal-pump.jpg"
+      ],
+      "sizeChart": "/products%20images/6.%20Sanitary%20Pumps/SS%20Sanitary%20Centrifugal%20Pump/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary Centrifugal Pump",
+          "filename": "42-ss-sanitary-centrifugal-pump.pdf",
+          "relativePath": "6. Sanitary Pumps/SS Sanitary Centrifugal Pump/catalogue/42-ss-sanitary-centrifugal-pump.pdf",
+          "url": "/products%20images/6.%20Sanitary%20Pumps/SS%20Sanitary%20Centrifugal%20Pump/catalogue/42-ss-sanitary-centrifugal-pump.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Mechanically Polished (MP) (confirm Ra per enquiry)",
+      "connection": "Sanitary Tri-Clamp / SMS inlet & outlet (confirm)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "SS Sanitary Centrifugal Pump for hygienic liquid transfer across dairy, food, beverage, and water process systems. Flow rate, head, motor rating, and seal configuration are confirmed per enquiry.",
+      "featured": true
+    },
+    {
+      "id": "customised-sanitary-spools-and-sight-glasses",
+      "slug": "customised-sanitary-spools-and-sight-glasses",
+      "name": "Customised Sanitary Spools, Manifolds & Sight Glasses",
+      "primaryCategorySlug": "customised-products",
+      "primaryCategoryName": "Customised Products",
+      "categorySlugs": [
+        "customised-products"
+      ],
+      "categories": [
+        "Customised Products"
+      ],
+      "groups": [
+        "Drawing-Based Fabrication"
+      ],
+      "industries": [
+        "pharmaceutical",
+        "biotechnology",
+        "dairy",
+        "food-beverage",
+        "breweries",
+        "water-purification"
+      ],
+      "image": "/assets/v3/8end.jpg",
+      "images": [
+        "/assets/v3/8end.jpg",
+        "/assets/v3/8start.jpg"
+      ],
+      "sizeChart": "",
+      "pdfs": [],
+      "material": "SS 304 / SS 316L (Per customer drawing)",
+      "finish": "Specified on technical drawing (EP / MP options)",
+      "connection": "Tri-Clamp, Butt-Weld, SMS, or custom adapters",
+      "sizes": "Made to drawing dimensions",
+      "availability": "Quoted against technical drawing / BOQ",
+      "documentation": "MTC & inspection docs confirmed per enquiry",
+      "summary": "Custom hygienic assemblies, sanitary spools, instrument connections, and sized sight glasses sourced and coordinated against verified client drawings and process requirements.",
+      "featured": true
+    },
+    {
+      "id": "tc-3-piece-ball-valve",
+      "slug": "tc-3-piece-ball-valve",
+      "name": "TC 3-Piece Ball Valve",
+      "primaryCategorySlug": "data-centre-cooling",
+      "primaryCategoryName": "Data Centre Cooling",
+      "categorySlugs": [
+        "data-centre-cooling"
+      ],
+      "categories": [
+        "Data Centre Cooling"
+      ],
+      "groups": [
+        "TC 3-Piece Ball Valve"
+      ],
+      "industries": [
+        "water-purification",
+        "pharmaceutical"
+      ],
+      "image": "/products%20images/9.%20Data%20Cooling%20Centre/TC%203-Piece%20Ball%20Valve/TPM-292.jpg",
+      "images": [
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%203-Piece%20Ball%20Valve/TPM-292.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%203-Piece%20Ball%20Valve/TPM-297.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%203-Piece%20Ball%20Valve/TPM-301.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%203-Piece%20Ball%20Valve/TPM-371.jpg"
+      ],
+      "sizeChart": "/products%20images/9.%20Data%20Cooling%20Centre/TC%203-Piece%20Ball%20Valve/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS 3-Piece Ball Valve TC",
+          "filename": "25-ss-3pc-ball-valve-tc.pdf",
+          "relativePath": "9. Data Cooling Centre/TC 3-Piece Ball Valve/catalogue/25-ss-3pc-ball-valve-tc.pdf",
+          "url": "/products%20images/9.%20Data%20Cooling%20Centre/TC%203-Piece%20Ball%20Valve/catalogue/25-ss-3pc-ball-valve-tc.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "TC 3-Piece Ball Valve for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "tc-butterfly-valve",
+      "slug": "tc-butterfly-valve",
+      "name": "TC Butterfly Valve",
+      "primaryCategorySlug": "data-centre-cooling",
+      "primaryCategoryName": "Data Centre Cooling",
+      "categorySlugs": [
+        "data-centre-cooling"
+      ],
+      "categories": [
+        "Data Centre Cooling"
+      ],
+      "groups": [
+        "TC Butterfly Valve"
+      ],
+      "industries": [
+        "water-purification",
+        "pharmaceutical"
+      ],
+      "image": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Butterfly%20Valve/TPM-227.jpg",
+      "images": [
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Butterfly%20Valve/TPM-227.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Butterfly%20Valve/TPM-231.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Butterfly%20Valve/TPM-270.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Butterfly%20Valve/TPM-359.jpg"
+      ],
+      "sizeChart": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Butterfly%20Valve/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Butterfly Valve",
+          "filename": "24-ss-butterfly-valve.pdf",
+          "relativePath": "9. Data Cooling Centre/TC Butterfly Valve/catalogue/24-ss-butterfly-valve.pdf",
+          "url": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Butterfly%20Valve/catalogue/24-ss-butterfly-valve.pdf"
+        },
+        {
+          "title": "3-A Clamped Butterfly Valve",
+          "filename": "3A Clamped butterfly valve.pdf",
+          "relativePath": "9. Data Cooling Centre/TC Butterfly Valve/3A Clamped butterfly valve.pdf",
+          "url": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Butterfly%20Valve/3A%20Clamped%20butterfly%20valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "TC Butterfly Valve for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "tc-check-valve",
+      "slug": "tc-check-valve",
+      "name": "TC Check Valve",
+      "primaryCategorySlug": "data-centre-cooling",
+      "primaryCategoryName": "Data Centre Cooling",
+      "categorySlugs": [
+        "data-centre-cooling"
+      ],
+      "categories": [
+        "Data Centre Cooling"
+      ],
+      "groups": [
+        "TC Check Valve"
+      ],
+      "industries": [
+        "water-purification",
+        "pharmaceutical"
+      ],
+      "image": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Check%20Valve/TPM-233.jpg",
+      "images": [
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Check%20Valve/TPM-233.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Check%20Valve/TPM-237.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Check%20Valve/TPM-241.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Check%20Valve/TPM-243.jpg"
+      ],
+      "sizeChart": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Check%20Valve/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Non Return Check Valve",
+          "filename": "29-ss-non-return-check-valve.pdf",
+          "relativePath": "9. Data Cooling Centre/TC Check Valve/catalogue/29-ss-non-return-check-valve.pdf",
+          "url": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Check%20Valve/catalogue/29-ss-non-return-check-valve.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "TC Check Valve for cleanable flow shutoff, regulation, or backflow prevention in hygienic stainless steel piping loops. Exact seat material, dimensions, and pressure rating are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "tc-reducer",
+      "slug": "tc-reducer",
+      "name": "TC Reducer",
+      "primaryCategorySlug": "data-centre-cooling",
+      "primaryCategoryName": "Data Centre Cooling",
+      "categorySlugs": [
+        "data-centre-cooling"
+      ],
+      "categories": [
+        "Data Centre Cooling"
+      ],
+      "groups": [
+        "TC Reducer"
+      ],
+      "industries": [
+        "water-purification",
+        "pharmaceutical"
+      ],
+      "image": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Reducer/TPM-187.jpg",
+      "images": [
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Reducer/TPM-187.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Reducer/TPM-191.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Reducer/TPM-192.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Reducer/TPM-194.jpg"
+      ],
+      "sizeChart": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Reducer/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Sanitary Concentric Reducer",
+          "filename": "13-ss-sanitary-concentric-reducer.pdf",
+          "relativePath": "9. Data Cooling Centre/TC Reducer/catalogue/13-ss-sanitary-concentric-reducer.pdf",
+          "url": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Reducer/catalogue/13-ss-sanitary-concentric-reducer.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Satin / Sanitary Polish (confirm per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "TC Reducer supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    },
+    {
+      "id": "tc-wing-clamp",
+      "slug": "tc-wing-clamp",
+      "name": "TC Wing Clamp",
+      "primaryCategorySlug": "data-centre-cooling",
+      "primaryCategoryName": "Data Centre Cooling",
+      "categorySlugs": [
+        "data-centre-cooling"
+      ],
+      "categories": [
+        "Data Centre Cooling"
+      ],
+      "groups": [
+        "TC Wing Clamp"
+      ],
+      "industries": [
+        "water-purification",
+        "pharmaceutical"
+      ],
+      "image": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Wing%20Clamp/TPM-389.jpg",
+      "images": [
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Wing%20Clamp/TPM-389.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Wing%20Clamp/TPM-391.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Wing%20Clamp/TPM-393.jpg",
+        "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Wing%20Clamp/TPM-397.jpg"
+      ],
+      "sizeChart": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Wing%20Clamp/z_indian_size_chart.png",
+      "pdfs": [
+        {
+          "title": "SS Tri Clamp Heavy Clamp",
+          "filename": "18-ss-tri-clamp-heavy-clamp.pdf",
+          "relativePath": "9. Data Cooling Centre/TC Wing Clamp/catalogue/18-ss-tri-clamp-heavy-clamp.pdf",
+          "url": "/products%20images/9.%20Data%20Cooling%20Centre/TC%20Wing%20Clamp/catalogue/18-ss-tri-clamp-heavy-clamp.pdf"
+        }
+      ],
+      "material": "SS 304 / SS 316L (Confirm per SKU)",
+      "finish": "Mechanically Polished (MP) (confirm Ra per enquiry)",
+      "connection": "Tri-Clamp (TC End)",
+      "sizes": "Confirm OD / DN & wall thickness on enquiry",
+      "availability": "Confirm stock & lead time on enquiry",
+      "documentation": "MTC availability confirmed per supply",
+      "summary": "TC Wing Clamp supplied in stainless steel (SS 304 / SS 316L options) for hygienic process piping. Size, surface finish, connection style, and Mill Test Certificate (MTC) availability are confirmed per enquiry.",
+      "featured": false
+    }
+  ]
+}
