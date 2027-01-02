@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   INDUSTRIES_CONFIG,
   INDUSTRIES_DATA,
+  type ViewportTier,
   clamp01,
   computeCoverFocalRect,
   easeInCubic,
@@ -11,6 +12,7 @@ import {
   evaluateIndustriesTimeline,
   getMasterProgressForIndustryFrame,
   getScrollLayout,
+  getViewportTier,
   smoothstep,
 } from './industries.data';
 import {
@@ -31,8 +33,8 @@ import './industries.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function isMobileViewport(): boolean {
-  return window.innerWidth < 768 || window.innerWidth / Math.max(1, window.innerHeight) < 0.8;
+function getCurrentViewportTier(): ViewportTier {
+  return getViewportTier(window.innerWidth, window.innerHeight);
 }
 
 function drawCoverFrame(
@@ -63,7 +65,7 @@ export function IndustriesSection() {
   );
   const [displayIndex, setDisplayIndex] = useState(0);
   const [navVisible, setNavVisible] = useState(false);
-  const [headerLight, setHeaderLight] = useState(false);
+  const [headerLight, setHeaderLight] = useState(true);
   const [headerVisible, setHeaderVisible] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
 
@@ -88,14 +90,16 @@ export function IndustriesSection() {
   const triggerRef = useRef<ScrollTrigger | null>(null);
 
   const runtimeRef = useRef({
+    approachProgress: 0,
     targetProgress: 0,
     currentProgress: 0,
     lastKey: -1,
     direction: 1 as 1 | -1,
     displayIdx: 0,
     navVisible: false,
-    headerLight: false,
+    headerLight: true,
     headerVisible: false,
+    tier: 'desktop' as ViewportTier,
     isMobile: false,
     width: 0,
     height: 0,
@@ -128,13 +132,16 @@ export function IndustriesSection() {
     (progress: number) => {
       const rt = runtimeRef.current;
       // Zero forced layout reads (clientWidth/clientHeight cached in ResizeObserver)
-      const state = evaluateIndustriesTimeline(progress, rt.isMobile);
+      const state = evaluateIndustriesTimeline(progress, rt.tier);
       const cache = cacheRef.current;
       const section = sectionRef.current;
 
       if (section) {
         section.dataset.inIntro = state.inIntro ? 'true' : 'false';
         section.dataset.introProgress = state.introProgress.toFixed(4);
+        section.dataset.inOZoom = state.inOZoom ? 'true' : 'false';
+        section.dataset.oZoomProgress = state.oZoomProgress.toFixed(4);
+        section.dataset.oZoomVh = String(getScrollLayout(rt.tier).oZoomVh);
         section.dataset.industryIndex = String(state.displayIndex);
         section.dataset.frameNumber = state.frameNumber.toFixed(1);
         section.dataset.showWipe = state.showWipe ? 'true' : 'false';
@@ -158,10 +165,9 @@ export function IndustriesSection() {
         setNavVisible(wantNav);
       }
 
-      const wantLightHeader = !state.inIntro || state.introProgress >= 0.24;
-      if (wantLightHeader !== rt.headerLight) {
-        rt.headerLight = wantLightHeader;
-        setHeaderLight(wantLightHeader);
+      if (!rt.headerLight) {
+        rt.headerLight = true;
+        setHeaderLight(true);
       }
 
       const wantHeaderVisible = progress > 0.0005 || (triggerRef.current?.isActive ?? false);
@@ -173,13 +179,14 @@ export function IndustriesSection() {
       // Bounded frame loading for JPG sequences (Scene 03 manages its own live MP4 pool)
       if (cache && rt.prepared) {
         if (state.inIntro) {
-          if (state.introProgress >= INDUSTRIES_CONFIG.introBands.s4Statement[0] - 0.08) {
+          if (state.inOZoom || state.introProgress >= 0.72) {
             if (!rt.zoomPreloaded) {
               rt.zoomPreloaded = true;
               cache.scheduleZoomPreload(rt.isMobile);
             }
-            // Compile lightweight WebGL wipe shader ahead of first industry transition (zero mid-wipe stutter)
-            ensureWipeEngine();
+            if (state.inOZoom && state.oZoomProgress >= 0.5) {
+              ensureWipeEngine();
+            }
           }
         } else {
           const hasWipe = state.currentIndex < INDUSTRIES_DATA.length - 1;
@@ -209,20 +216,23 @@ export function IndustriesSection() {
         }
       }
 
-      // ── Kinetic Typography Intro (Scenes 01..05)
+      // ── Kinetic Typography Intro (Scenes 01..03) + Dedicated Vector O Zoom (Scenes 04..05)
       const zoomState = introRef.current?.update(
+        rt.approachProgress,
+        state.inIntro,
         state.introProgress,
+        state.inOZoom,
+        state.oZoomProgress,
         rt.width,
         rt.height
       ) ?? {
         active: false,
         zoomProgress: 0,
-        backdropClipPath: 'inset(50% 50% 50% 50%)',
         backdropOpacity: 0,
         backdropScale: 1,
       };
 
-      // ── Shared Background Sequence Canvas (frozen identically when scroll stops)
+      // ── Shared Background Sequence Canvas (SVG O cutout masks outside the O cleanly!)
       const seqCanvas = seqCanvasRef.current;
       const seqCtx = seqCanvas?.getContext('2d', { alpha: false });
       if (seqCanvas && seqCtx && rt.width > 0 && rt.height > 0) {
@@ -233,8 +243,8 @@ export function IndustriesSection() {
         if (state.inIntro) {
           if (zoomState.active && cache) {
             seqCanvas.style.visibility = 'visible';
-            seqCanvas.style.opacity = String(zoomState.backdropOpacity);
-            seqCanvas.style.clipPath = zoomState.backdropClipPath;
+            seqCanvas.style.opacity = '1';
+            seqCanvas.style.clipPath = 'none';
             const pharma0 = cache.getBestFrame(0, 0);
             if (pharma0) {
               const focal = rt.isMobile
@@ -278,10 +288,14 @@ export function IndustriesSection() {
         }
       }
 
-      // ── Directional Contrast Scrim (cleanly retracts during foreground wipe)
+      // ── Directional Contrast Scrim (ramps in right as O clears corners, retracts during wipes)
       if (seqScrimRef.current) {
         let scrimOp = 0;
-        if (!state.inIntro) {
+        if (state.inIntro) {
+          if (state.inOZoom && state.oZoomProgress >= 0.9) {
+            scrimOp = smoothstep((state.oZoomProgress - 0.9) / 0.1) * 0.65;
+          }
+        } else {
           const hasWipe = state.currentIndex < INDUSTRIES_DATA.length - 1;
           if (hasWipe) {
             const fadeOut =
@@ -290,7 +304,9 @@ export function IndustriesSection() {
               state.frameNumber >= INDUSTRIES_CONFIG.frames.wipeEnd + 0.1
                 ? smoothstep((state.frameNumber - INDUSTRIES_CONFIG.frames.wipeEnd) / 5.5)
                 : 0;
-            scrimOp = Math.max(fadeOut, arriveIn);
+            scrimOp = state.currentIndex === 0 && state.frameNumber <= 4
+              ? 0.65 + 0.35 * smoothstep((state.frameNumber - 1) / 3)
+              : Math.max(fadeOut, arriveIn);
           } else {
             scrimOp = 1;
           }
@@ -348,19 +364,20 @@ export function IndustriesSection() {
       const prod = indProdRef.current;
 
       if (typoWrap && meta && l1 && l2 && desc && prod) {
-        if (state.inIntro) {
+        const promptPharmaInO = state.inIntro && state.inOZoom && state.oZoomProgress >= 0.9;
+        if (state.inIntro && !promptPharmaInO) {
           typoWrap.style.display = 'none';
         } else {
           const f = state.frameNumber;
-          const idx = state.currentIndex;
+          const idx = state.inIntro ? 0 : state.currentIndex;
           const hasWipe = idx < INDUSTRIES_DATA.length - 1;
 
-          if (hasWipe && f > 100.4 && f < INDUSTRIES_CONFIG.frames.wipeEnd + 0.1) {
+          if (!state.inIntro && hasWipe && f > 100.4 && f < INDUSTRIES_CONFIG.frames.wipeEnd + 0.1) {
             typoWrap.style.display = 'none';
           } else {
             typoWrap.style.display = 'block';
 
-            if (hasWipe && f >= 86 && f <= 100.4) {
+            if (!state.inIntro && hasWipe && f >= 86 && f <= 100.4) {
               const outP = clamp01((f - 86) / 14);
               const outProd = 1 - easeInCubic(outP / 0.5);
               const outDesc = 1 - easeInCubic((outP - 0.08) / 0.52);
@@ -380,8 +397,10 @@ export function IndustriesSection() {
               meta.style.transform = `translate3d(0, ${(-(1 - outMeta) * 10).toFixed(2)}px, 0)`;
             } else {
               let inP = 1;
-              if (idx === 0 && f <= 9) {
-                inP = clamp01((f - 1) / 8);
+              if (promptPharmaInO) {
+                inP = clamp01((state.oZoomProgress - 0.9) / 0.1) * 0.52;
+              } else if (idx === 0 && f <= 9) {
+                inP = 0.52 + clamp01((f - 1) / 7) * 0.48;
               } else if (hasWipe && f >= INDUSTRIES_CONFIG.frames.wipeEnd + 0.1) {
                 inP = clamp01((f - INDUSTRIES_CONFIG.frames.wipeEnd) / 6);
               } else if (idx > 0 && f <= 8) {
@@ -446,7 +465,8 @@ export function IndustriesSection() {
     let lastResizeW = 0;
     let lastResizeH = 0;
     const resize = (forceRefresh = true) => {
-      const mobile = isMobileViewport();
+      const tier = getCurrentViewportTier();
+      const mobile = tier === 'mobile';
       const w = stage.clientWidth || window.innerWidth;
       const h = stage.clientHeight || window.innerHeight;
       // Ignore tiny mobile browser address-bar height-only jitter to avoid ScrollTrigger thrash
@@ -463,6 +483,7 @@ export function IndustriesSection() {
         : INDUSTRIES_CONFIG.canvas.maxWidthDesktop;
       const dpr = Math.min(window.devicePixelRatio || 1, maxDpr, maxW / Math.max(1, w));
 
+      rt.tier = tier;
       rt.isMobile = mobile;
       rt.width = w;
       rt.height = h;
@@ -493,21 +514,48 @@ export function IndustriesSection() {
     resize(true);
 
     const ctx = gsap.context(() => {
+      // Pre-pin approach progress (top bottom -> top top) so "It begins / with steel." rises immediately under departing logo
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top bottom',
+        end: 'top top',
+        scrub: true,
+        onUpdate: (self) => {
+          rt.approachProgress = self.progress;
+          if (self.progress > 0.1) prepare();
+          scheduleRender();
+        },
+        onLeave: () => {
+          rt.approachProgress = 1;
+          scheduleRender();
+        },
+        onLeaveBack: () => {
+          rt.approachProgress = 0;
+          scheduleRender();
+        },
+      });
+
       const st = ScrollTrigger.create({
         trigger: section,
         start: 'top top',
         end: () => {
-          const layout = getScrollLayout(isMobileViewport());
+          const layout = getScrollLayout(getCurrentViewportTier());
           return `+=${Math.round(window.innerHeight * (layout.totalVh / 100))}`;
         },
         pin: stage,
         pinSpacing: true,
         anticipatePin: 1,
         scrub: true,
-        onEnter: () => prepare(),
+        onEnter: () => {
+          rt.approachProgress = 1;
+          prepare();
+        },
         onEnterBack: () => prepare(),
         onUpdate: (self) => {
-          if (self.progress > 0) prepare();
+          if (self.progress > 0) {
+            rt.approachProgress = 1;
+            prepare();
+          }
           rt.targetProgress = self.progress;
           scheduleRender();
         },
@@ -530,6 +578,7 @@ export function IndustriesSection() {
 
       if (st.progress > 0) {
         prepare();
+        rt.approachProgress = 1;
         rt.targetProgress = st.progress;
         rt.currentProgress = st.progress;
       }
@@ -575,10 +624,11 @@ export function IndustriesSection() {
     const p = getMasterProgressForIndustryFrame(
       idx,
       INDUSTRIES_CONFIG.navJumpFrame,
-      runtimeRef.current.isMobile
+      runtimeRef.current.tier
     );
     const y = st.start + (st.end - st.start) * p;
     runtimeRef.current.prepared = true;
+    runtimeRef.current.approachProgress = 1;
     runtimeRef.current.targetProgress = p;
     runtimeRef.current.currentProgress = p;
     applyState(p);

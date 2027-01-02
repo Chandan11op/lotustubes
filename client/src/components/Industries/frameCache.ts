@@ -35,7 +35,7 @@ function getAdaptiveCacheLimit(isMobile: boolean): { maxCached: number; concurre
 
 async function decodeImageUrl(url: string, signal: AbortSignal): Promise<DecodedFrame> {
   if (typeof createImageBitmap === 'function') {
-    const res = await fetch(url, { signal, cache: 'force-cache' });
+    const res = await fetch(url, { signal });
     if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
     const blob = await res.blob();
     if (signal.aborted) throw new DOMException('Aborted', 'AbortError');

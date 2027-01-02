@@ -371,8 +371,8 @@ export function LotusV3Experience() {
         c.globalCompositeOperation = 'source-over';
       }
 
-      // Unbroken pullback into complete transparent brand.webp mask starting in Chapter 5 (q > 0)
-      // Live manufacturing video continues playing inside the complete logo silhouette at rest.
+      // Clear outer veil sooner during final logo formation onto clean industrial white (#FFFFFF/#F7F8FA)
+      // while keeping continuous live manufacturing video inside the complete logo silhouette.
       if (hasBrand) {
         if (!logoCanvas) logoCanvas = document.createElement('canvas');
         if (logoCanvas.width !== w || logoCanvas.height !== h) {
@@ -382,25 +382,26 @@ export function LotusV3Experience() {
         const m = logoCanvas.getContext('2d');
         if (m) {
           m.clearRect(0, 0, w, h);
-          const veil = 1 - ease(q) * (0.38 + 0.62 * ease((q - 0.77) / 0.23));
+          const clearT = ease(clamp01((q - 0.44) / 0.38));
+          const veil = 1 - clearT;
           m.fillStyle = `rgba(0,0,0,${veil})`;
           m.fillRect(0, 0, w, h);
           m.drawImage(brand, logoX, logoY, logoW, logoH);
           c.globalCompositeOperation = 'destination-in';
           c.drawImage(logoCanvas, 0, 0);
           // Controlled translucent brand overlay preserves live video inside petals/wordmark
-          // plus slightly firmer contrast across lower tagline & industry symbols
+          // plus crisp contrast across navy lettering, tagline & industry symbols on white
           c.globalCompositeOperation = 'source-atop';
-          c.globalAlpha = ease(q) * 0.44;
+          c.globalAlpha = ease(q) * 0.48;
           c.drawImage(brand, logoX, logoY, logoW, logoH);
-          if (q > 0.72) {
-            const subY = logoY + logoH * 0.64;
-            const subH = logoH * 0.36;
+          if (q > 0.6) {
+            const subY = logoY + logoH * 0.63;
+            const subH = logoH * 0.37;
             c.save();
             c.beginPath();
             c.rect(logoX, subY, logoW, subH);
             c.clip();
-            c.globalAlpha = ease((q - 0.72) / 0.28) * 0.38;
+            c.globalAlpha = ease((q - 0.6) / 0.25) * 0.44;
             c.drawImage(brand, logoX, logoY, logoW, logoH);
             c.restore();
           }

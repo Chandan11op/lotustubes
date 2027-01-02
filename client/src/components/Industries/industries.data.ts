@@ -1,5 +1,13 @@
 import { INDUSTRY_FRAMES_MANIFEST } from 'virtual:industry-frames';
 
+export type ViewportTier = 'desktop' | 'tablet' | 'mobile';
+
+export function getViewportTier(width: number, height: number): ViewportTier {
+  if (width < 768) return 'mobile';
+  if (width < 1024 || width / Math.max(1, height) < 0.85) return 'tablet';
+  return 'desktop';
+}
+
 export interface IndustryItem {
   id: string;
   folderKey: string;
@@ -8,6 +16,8 @@ export interface IndustryItem {
   phrase: string;
   videoUrl: string;
   videoFocal: [number, number];
+  /** Per-industry GPU 'screen' luminance lift (0..0.6) so dark scenes stay vivid in letters. */
+  videoBoost: number;
   lines: [string, string];
   description: string;
   products: string;
@@ -58,27 +68,33 @@ export const BRAND_PALETTE = {
 export const INDUSTRIES_CONFIG = {
   frameCountPerIndustry: 144,
 
-  /** Configurable scroll distances (reading duration & dedicated transition duration). */
+  /** Configurable scroll distances (intro, dedicated O zoom, industry reading, wipe transition). */
   scrollVh: {
     desktop: {
-      intro: 265,
+      intro: 215,
+      oZoom: 200,
       reading: 112,
       transition: 50,
     },
+    tablet: {
+      intro: 185,
+      oZoom: 170,
+      reading: 88,
+      transition: 45,
+    },
     mobile: {
-      intro: 205,
+      intro: 165,
+      oZoom: 140,
       reading: 84,
       transition: 42,
     },
   },
 
-  /** Scene progress bands [0..1] inside the kinetic typography introduction. */
+  /** Scene progress bands [0..1] inside Scenes 01..03 intro segment (cleanly exits before S4/oZoom). */
   introBands: {
-    s1Steel: [0.0, 0.2] as const,
-    s2Further: [0.2, 0.36] as const,
-    s3BehindEvery: [0.36, 0.79] as const,
-    s4Statement: [0.79, 0.915] as const,
-    s5ZoomO: [0.915, 1.0] as const,
+    s1Steel: [0.0, 0.25] as const,
+    s2Further: [0.19, 0.41] as const,
+    s3BehindEvery: [0.39, 0.955] as const,
   },
 
   /** Exact 144-frame choreography for industries 01..05 (06 exits cleanly without wipe). */
@@ -191,6 +207,7 @@ const RAW_INDUSTRIES: readonly Omit<IndustryItem, 'frames' | 'frameCount'>[] = [
     phrase: 'Medicine.',
     videoUrl: encodeURI('/industrial videos/industry1.mp4'),
     videoFocal: [0.64, 0.5],
+    videoBoost: 0.44,
     lines: ['PHARMACEUTICAL', 'PROCESSING'],
     description:
       'From formulation to filling, precision-engineered stainless steel components support hygienic pharmaceutical processing.',
@@ -209,6 +226,7 @@ const RAW_INDUSTRIES: readonly Omit<IndustryItem, 'frames' | 'frameCount'>[] = [
     phrase: 'Breakthrough.',
     videoUrl: encodeURI('/industrial videos/industry2.mp4'),
     videoFocal: [0.62, 0.48],
+    videoBoost: 0.36,
     lines: ['BIOTECHNOLOGY', '& STERILE PROCESSING'],
     description:
       'Supporting controlled processing environments with hygienic connections, precision tubing and stainless steel components.',
@@ -227,6 +245,7 @@ const RAW_INDUSTRIES: readonly Omit<IndustryItem, 'frames' | 'frameCount'>[] = [
     phrase: 'Glass of milk.',
     videoUrl: encodeURI('/industrial videos/industry3.mp4'),
     videoFocal: [0.6, 0.5],
+    videoBoost: 0.22,
     lines: ['DAIRY', 'PROCESSING'],
     description:
       'From milk transfer to packaging, hygienic stainless steel components help maintain product integrity throughout production.',
@@ -245,6 +264,7 @@ const RAW_INDUSTRIES: readonly Omit<IndustryItem, 'frames' | 'frameCount'>[] = [
     phrase: 'Meal.',
     videoUrl: encodeURI('/industrial videos/industry4.mp4'),
     videoFocal: [0.68, 0.52],
+    videoBoost: 0.24,
     lines: ['FOOD &', 'BEVERAGE PROCESSING'],
     description:
       'From blending to bottling, our stainless steel components connect the stages of modern food and beverage production.',
@@ -263,6 +283,7 @@ const RAW_INDUSTRIES: readonly Omit<IndustryItem, 'frames' | 'frameCount'>[] = [
     phrase: 'Celebration.',
     videoUrl: encodeURI('/industrial videos/industry5.mp4'),
     videoFocal: [0.65, 0.5],
+    videoBoost: 0.4,
     lines: ['BREWERIES &', 'DISTILLERIES'],
     description:
       'Connecting brewing, fermentation and transfer systems through precision-engineered stainless steel components.',
@@ -281,6 +302,7 @@ const RAW_INDUSTRIES: readonly Omit<IndustryItem, 'frames' | 'frameCount'>[] = [
     phrase: 'Drop of water.',
     videoUrl: encodeURI('/industrial videos/industry6.mp4'),
     videoFocal: [0.64, 0.5],
+    videoBoost: 0.36,
     lines: ['WATER', 'PURIFICATION'],
     description:
       'From filtration to distribution, stainless steel components support the infrastructure behind clean water processing.',
@@ -365,13 +387,14 @@ export function computeCoverFocalRect(
  * Computes exact vh scroll layout with explicit separate reading & transition budgets
  * for industries 01..05 and reading budget for final Water Purification (no exit wipe).
  */
-export function getScrollLayout(isMobile: boolean) {
-  const cfg = isMobile ? INDUSTRIES_CONFIG.scrollVh.mobile : INDUSTRIES_CONFIG.scrollVh.desktop;
+export function getScrollLayout(tier: ViewportTier) {
+  const cfg = INDUSTRIES_CONFIG.scrollVh[tier];
   const introVh = cfg.intro;
+  const oZoomVh = cfg.oZoom;
   const count = INDUSTRIES_DATA.length;
   const chapterOffsetsVh: number[] = [];
   const chapterLengthsVh: number[] = [];
-  let cursor = introVh;
+  let cursor = introVh + oZoomVh;
 
   for (let i = 0; i < count; i++) {
     chapterOffsetsVh.push(cursor);
@@ -383,10 +406,12 @@ export function getScrollLayout(isMobile: boolean) {
 
   return {
     introVh,
+    oZoomVh,
     readingVh: cfg.reading,
     transitionVh: cfg.transition,
     totalVh: cursor,
     introFraction: introVh / cursor,
+    oZoomEndFraction: (introVh + oZoomVh) / cursor,
     chapterOffsetsVh,
     chapterLengthsVh,
   };
@@ -396,6 +421,8 @@ export interface EvaluatedIndustriesTimeline {
   masterProgress: number;
   inIntro: boolean;
   introProgress: number;
+  inOZoom: boolean;
+  oZoomProgress: number;
   currentIndex: number;
   nextIndex: number;
   /** Authoritative continuous frame number 1..144. */
@@ -414,16 +441,39 @@ export interface EvaluatedIndustriesTimeline {
 
 export function evaluateIndustriesTimeline(
   masterProgress: number,
-  isMobile: boolean
+  tier: ViewportTier
 ): EvaluatedIndustriesTimeline {
   const p = clamp01(masterProgress);
-  const layout = getScrollLayout(isMobile);
+  const layout = getScrollLayout(tier);
 
   if (p < layout.introFraction) {
     return {
       masterProgress: p,
       inIntro: true,
       introProgress: clamp01(p / Math.max(1e-6, layout.introFraction)),
+      inOZoom: false,
+      oZoomProgress: 0,
+      currentIndex: 0,
+      nextIndex: 1,
+      frameNumber: 1,
+      actualFrameIndex: 0,
+      wipeProgress: 0,
+      showWipe: false,
+      wipeIndex: 0,
+      displayIndex: 0,
+    };
+  }
+
+  if (p < layout.oZoomEndFraction) {
+    const oZoomProgress = clamp01(
+      (p - layout.introFraction) / Math.max(1e-6, layout.oZoomEndFraction - layout.introFraction)
+    );
+    return {
+      masterProgress: p,
+      inIntro: true,
+      introProgress: 1,
+      inOZoom: true,
+      oZoomProgress,
       currentIndex: 0,
       nextIndex: 1,
       frameNumber: 1,
@@ -463,12 +513,15 @@ export function evaluateIndustriesTimeline(
       frameNumber = 100 + wt * 44;
     }
   } else {
-    frameNumber = 1 + (localVh / Math.max(1e-6, chLen)) * (INDUSTRIES_CONFIG.frameCountPerIndustry - 1);
+    frameNumber =
+      1 + (localVh / Math.max(1e-6, chLen)) * (INDUSTRIES_CONFIG.frameCountPerIndustry - 1);
   }
 
   const spec = INDUSTRIES_DATA[currentIndex];
   const frameMax = Math.max(0, spec.frameCount - 1);
-  const norm = clamp01((frameNumber - 1) / Math.max(1, INDUSTRIES_CONFIG.frameCountPerIndustry - 1));
+  const norm = clamp01(
+    (frameNumber - 1) / Math.max(1, INDUSTRIES_CONFIG.frameCountPerIndustry - 1)
+  );
   let actualFrameIndex: number;
   if (currentIndex === 0) {
     actualFrameIndex = Math.min(frameMax, Math.max(0, Math.round(norm * frameMax)));
@@ -491,6 +544,8 @@ export function evaluateIndustriesTimeline(
     masterProgress: p,
     inIntro: false,
     introProgress: 1,
+    inOZoom: false,
+    oZoomProgress: 1,
     currentIndex,
     nextIndex,
     frameNumber,
@@ -505,9 +560,9 @@ export function evaluateIndustriesTimeline(
 export function getMasterProgressForIndustryFrame(
   industryIndex: number,
   frameNumber: number,
-  isMobile: boolean
+  tier: ViewportTier
 ): number {
-  const layout = getScrollLayout(isMobile);
+  const layout = getScrollLayout(tier);
   const count = INDUSTRIES_DATA.length;
   const idx = Math.min(count - 1, Math.max(0, industryIndex));
   const chStart = layout.chapterOffsetsVh[idx];

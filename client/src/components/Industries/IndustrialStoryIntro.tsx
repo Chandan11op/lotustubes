@@ -12,21 +12,35 @@ import {
 export interface OCounterMetrics {
   centerX: number;
   centerY: number;
+  baselineX: number;
+  baselineY: number;
+  fontSize: number;
+  fontFamily: string;
+  fontWeight: string;
+  fontStyle: string;
   halfW: number;
   halfH: number;
-  radius: number;
+  cap: number;
+  endScale: number;
 }
 
 export interface OZoomState {
   active: boolean;
   zoomProgress: number;
-  backdropClipPath: string;
   backdropOpacity: number;
   backdropScale: number;
 }
 
 export interface IntroLayerHandle {
-  update: (introProgress: number, viewportW: number, viewportH: number) => OZoomState;
+  update: (
+    approachProgress: number,
+    inIntro: boolean,
+    introProgress: number,
+    inOZoom: boolean,
+    oZoomProgress: number,
+    viewportW: number,
+    viewportH: number
+  ) => OZoomState;
   remeasureO: () => void;
   pauseAllVideos: () => void;
 }
@@ -43,7 +57,7 @@ interface CachedWordMask {
   strokeCanvas: HTMLCanvasElement;
 }
 
-const WHITE_RGB: [number, number, number] = [255, 255, 255];
+const GRAPHITE_RGB: [number, number, number] = [16, 17, 20];
 const NAVY_RGB: [number, number, number] = [7, 19, 33];
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -53,11 +67,53 @@ function lerpRgb(from: [number, number, number], to: [number, number, number], t
   )}, ${Math.round(lerp(from[2], to[2], t))})`;
 }
 
-/** Measures the live rendered "O" glyph counter at 2x font scale. */
-function measureOGlyphCounter(el: HTMLElement | null): OCounterMetrics | null {
+/**
+ * Smooth C1 Hermite curve mapping oZoomProgress [0..1] to log-scale power [0..1]
+ * matching the exact Requirement 02C milestones without a late-stage velocity spike.
+ */
+function evalOZoomPower(z: number): number {
+  const knots: readonly [number, number, number][] = [
+    // [progress, pow, tangentSlope]
+    [0.0, 0.0, 0.0],
+    [0.15, 0.0, 0.25],
+    [0.3, 0.07, 0.95],
+    [0.45, 0.28, 1.35],
+    [0.6, 0.46, 1.48],
+    [0.85, 0.9, 1.6],
+    [0.94, 1.0, 0.0],
+    [1.0, 1.0, 0.0],
+  ];
+  if (z <= 0.15) return 0;
+  if (z >= 0.94) return 1;
+  for (let k = 1; k < knots.length; k++) {
+    const [x0, y0, m0] = knots[k - 1];
+    const [x1, y1, m1] = knots[k];
+    if (z <= x1) {
+      const h = x1 - x0;
+      const t = (z - x0) / h;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const h00 = 2 * t3 - 3 * t2 + 1;
+      const h10 = t3 - 2 * t2 + t;
+      const h01 = -2 * t3 + 3 * t2;
+      const h11 = t3 - t2;
+      return clamp01(h00 * y0 + h10 * h * m0 + h01 * y1 + h11 * h * m1);
+    }
+  }
+  return 1;
+}
+
+/** Measures the live rendered "O" glyph counter & baseline inside stage coordinates at 2x scale. */
+function measureOGlyphCounter(
+  el: HTMLElement | null,
+  stageEl: HTMLElement | null,
+  vw: number,
+  vh: number
+): OCounterMetrics | null {
   if (!el) return null;
   const rect = el.getBoundingClientRect();
   if (rect.width < 4 || rect.height < 4) return null;
+  const stageRect = stageEl?.getBoundingClientRect() ?? { left: 0, top: 0 };
 
   const cs = window.getComputedStyle(el);
   const fontSize = parseFloat(cs.fontSize) || rect.height;
@@ -65,8 +121,8 @@ function measureOGlyphCounter(el: HTMLElement | null): OCounterMetrics | null {
   const scaledFontPx = fontSize * scale;
   const fontStr = `${cs.fontStyle} ${cs.fontWeight} ${scaledFontPx}px ${cs.fontFamily}`;
 
-  const cw = Math.ceil(rect.width * scale) + 32;
-  const ch = Math.ceil(rect.height * scale) + 32;
+  const cw = Math.ceil(rect.width * scale) + 40;
+  const ch = Math.ceil(rect.height * scale) + 64;
   const canvas = document.createElement('canvas');
   canvas.width = cw;
   canvas.height = ch;
@@ -75,9 +131,11 @@ function measureOGlyphCounter(el: HTMLElement | null): OCounterMetrics | null {
 
   ctx.font = fontStr;
   ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  ctx.textBaseline = 'alphabetic';
+  const baseCanvasX = cw * 0.5;
+  const baseCanvasY = Math.round(ch * 0.78);
   ctx.fillStyle = '#FFFFFF';
-  ctx.fillText('O', cw * 0.5, ch * 0.5);
+  ctx.fillText('O', baseCanvasX, baseCanvasY);
 
   const img = ctx.getImageData(0, 0, cw, ch).data;
   const alphaAt = (x: number, y: number) =>
@@ -111,27 +169,40 @@ function measureOGlyphCounter(el: HTMLElement | null): OCounterMetrics | null {
   while (inB < ch - 1 && alphaAt(midX, inB) < 128) inB++;
 
   const pxFactor = 1 / scale;
-  const relCenterX = (inL + inR) * 0.5 - (leftGlyph + rightGlyph) * 0.5;
-  const relCenterY = (inT + inB) * 0.5 - (topGlyph + bottomGlyph) * 0.5;
-
   const metrics = ctx.measureText('O');
-  const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.72;
-  const descent = metrics.actualBoundingBoxDescent || 0;
-  const lineH = parseFloat(cs.lineHeight) || fontSize * 0.92;
-  const baselineOffset = (lineH + ascent - descent) * 0.5;
-  const visualCenterYInSpan = baselineOffset - (ascent - descent) * 0.5;
+  const fontAscent = (metrics.fontBoundingBoxAscent ?? metrics.actualBoundingBoxAscent ?? fontSize * 0.74 * scale) * pxFactor;
+  const fontDescent = (metrics.fontBoundingBoxDescent ?? metrics.actualBoundingBoxDescent ?? fontSize * 0.2 * scale) * pxFactor;
 
-  const halfW = Math.max(4, inR - inL) * pxFactor * 0.5;
-  const halfH = Math.max(4, inB - inT) * pxFactor * 0.5;
-  const safeHalfW = halfW + Math.min(6, halfW * 0.22);
-  const safeHalfH = halfH + Math.min(10, halfH * 0.22);
+  const baselineX = rect.left - stageRect.left + rect.width * 0.5;
+  const baselineY =
+    rect.top - stageRect.top + (rect.height - (fontAscent + fontDescent)) * 0.5 + fontAscent;
+
+  const relInnerCx = ((inL + inR) * 0.5 - baseCanvasX) * pxFactor;
+  const relInnerCy = ((inT + inB) * 0.5 - baseCanvasY) * pxFactor;
+
+  const halfW = Math.max(4, (inR - inL) * pxFactor * 0.5) + 1.2;
+  const halfH = Math.max(4, (inB - inT) * pxFactor * 0.5) + 1.2;
+  const cap = Math.min(halfH, halfW * 1.05);
+
+  const safeW = vw > 0 ? vw : window.innerWidth;
+  const safeH = vh > 0 ? vh : window.innerHeight;
+  const minScaleW = (safeW * 0.72) / halfW;
+  const minScaleH = (safeH * 0.56) / Math.max(4, halfH - 0.26 * cap);
+  const endScale = Math.max(minScaleW, minScaleH) * 1.15;
 
   return {
-    centerX: rect.left + rect.width * 0.5 + relCenterX * pxFactor,
-    centerY: rect.top + visualCenterYInSpan + relCenterY * pxFactor - fontSize * 0.036,
-    halfW: safeHalfW,
-    halfH: safeHalfH,
-    radius: Math.min(safeHalfW * 0.98, safeHalfH * 0.78),
+    centerX: baselineX + relInnerCx,
+    centerY: baselineY + relInnerCy,
+    baselineX,
+    baselineY,
+    fontSize,
+    fontFamily: cs.fontFamily,
+    fontWeight: cs.fontWeight,
+    fontStyle: cs.fontStyle,
+    halfW,
+    halfH,
+    cap,
+    endScale,
   };
 }
 
@@ -179,8 +250,8 @@ function buildWordMaskCache(
   sctx.font = mctx.font;
   sctx.textAlign = 'center';
   sctx.textBaseline = 'middle';
-  sctx.strokeStyle = 'rgba(232, 240, 248, 0.36)';
-  sctx.lineWidth = Math.max(0.85, finalFontPx * 0.0085);
+  sctx.strokeStyle = 'rgba(235, 242, 250, 0.42)';
+  sctx.lineWidth = Math.max(0.95, finalFontPx * 0.009);
   sctx.strokeText(upper, cw * 0.5, ch * 0.53);
 
   return { cw, ch, dpr, boxX, boxY, boxW, boxH, maskCanvas, strokeCanvas };
@@ -206,8 +277,6 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
     const s1Ref = useRef<HTMLDivElement | null>(null);
     const s1L1Ref = useRef<HTMLSpanElement | null>(null);
     const s1L2Ref = useRef<HTMLSpanElement | null>(null);
-    const steelGradRef = useRef<SVGLinearGradientElement | null>(null);
-    const softboxRef = useRef<SVGRectElement | null>(null);
 
     const s2Ref = useRef<HTMLDivElement | null>(null);
     const s2HeadingRef = useRef<HTMLHeadingElement | null>(null);
@@ -228,6 +297,12 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
     const s4L1Ref = useRef<HTMLSpanElement | null>(null);
     const s4RestL2Ref = useRef<HTMLSpanElement | null>(null);
     const s4OGlyphRef = useRef<HTMLSpanElement | null>(null);
+
+    const oSvgRef = useRef<SVGSVGElement | null>(null);
+    const oSvgCoverRef = useRef<SVGRectElement | null>(null);
+    const oSvgCutoutRef = useRef<SVGPathElement | null>(null);
+    const oSvgGroupRef = useRef<SVGGElement | null>(null);
+    const oSvgTextRef = useRef<SVGTextElement | null>(null);
 
     const oMetricsRef = useRef<OCounterMetrics | null>(null);
     const maskCacheRef = useRef<Map<number, CachedWordMask>>(new Map());
@@ -295,12 +370,8 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, pw, ph);
 
-      // Blit cached solid alpha mask (zero fillText / measureText per frame)
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.drawImage(maskCanvas, 0, 0);
-
-      ctx.globalCompositeOperation = 'source-in';
       if (hasVideo) {
+        ctx.save();
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const sw = video.videoWidth;
         const sh = video.videoHeight;
@@ -310,22 +381,34 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
         const dx = boxX + (boxW - dw) * spec.videoFocal[0];
         const dy = boxY + (boxH - dh) * spec.videoFocal[1];
 
+        // Composite video + exposure lift first, then clip strictly inside letterforms via destination-in
+        ctx.globalCompositeOperation = 'source-over';
         ctx.drawImage(video, dx, dy, dw, dh);
-        // Lightweight GPU-friendly exposure lift without expensive per-frame ctx.filter CPU stalls
+        if (spec.videoBoost > 0) {
+          ctx.globalCompositeOperation = 'screen';
+          ctx.globalAlpha = spec.videoBoost;
+          ctx.drawImage(video, dx, dy, dw, dh);
+          ctx.globalAlpha = 1;
+        }
         ctx.globalCompositeOperation = 'source-atop';
-        ctx.fillStyle = 'rgba(225, 236, 248, 0.14)';
+        ctx.fillStyle = 'rgba(216, 228, 242, 0.16)';
         ctx.fillRect(0, 0, cw, ch);
+        ctx.restore();
         lastDrawnTimeRef.current.set(idx, curTime);
       } else {
         const grad = ctx.createLinearGradient(0, 0, pw, ph);
-        grad.addColorStop(0, '#3C4D63');
-        grad.addColorStop(0.5, spec.accentColor);
-        grad.addColorStop(1, '#1E2D40');
+        grad.addColorStop(0, '#495B72');
+        grad.addColorStop(0.5, '#8FA3B8');
+        grad.addColorStop(1, '#344457');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, pw, ph);
       }
 
+      // Clip cleanly inside cached letterforms (zero rectangular bleed outside letters)
       ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.drawImage(maskCanvas, 0, 0);
+
       ctx.globalCompositeOperation = 'source-over';
       ctx.drawImage(strokeCanvas, 0, 0);
     };
@@ -446,11 +529,22 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
     };
 
     const remeasureO = () => {
-      const rig = s4RigRef.current;
-      const prevTransform = rig ? rig.style.transform : '';
-      if (rig) rig.style.transform = 'none';
-      const measured = measureOGlyphCounter(s4OGlyphRef.current);
-      if (rig) rig.style.transform = prevTransform;
+      const stageEl = introLayerRef.current?.parentElement ?? null;
+      const vw = stageEl?.clientWidth || window.innerWidth;
+      const vh = stageEl?.clientHeight || window.innerHeight;
+      const s4 = s4Ref.current;
+      const s4O = s4OGlyphRef.current;
+      const s4L2 = s4RestL2Ref.current;
+      const prevS4Display = s4?.style.display ?? '';
+      const prevOTr = s4O?.style.transform ?? '';
+      const prevL2Tr = s4L2?.style.transform ?? '';
+      if (s4 && prevS4Display === 'none') s4.style.display = 'flex';
+      if (s4O) s4O.style.transform = 'none';
+      if (s4L2) s4L2.style.transform = 'none';
+      const measured = measureOGlyphCounter(s4O, stageEl, vw, vh);
+      if (s4O) s4O.style.transform = prevOTr;
+      if (s4L2) s4L2.style.transform = prevL2Tr;
+      if (s4 && prevS4Display === 'none') s4.style.display = 'none';
       if (measured) oMetricsRef.current = measured;
     };
 
@@ -511,78 +605,82 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
     useImperativeHandle(ref, () => ({
       remeasureO,
       pauseAllVideos,
-      update(introProgress: number, viewportW: number, viewportH: number): OZoomState {
+      update(
+        approachProgress: number,
+        inIntro: boolean,
+        introProgress: number,
+        inOZoom: boolean,
+        oZoomProgress: number,
+        viewportW: number,
+        viewportH: number
+      ): OZoomState {
+        const app = clamp01(approachProgress);
         const p = clamp01(introProgress);
+        const z = clamp01(oZoomProgress);
         const bands = INDUSTRIES_CONFIG.introBands;
 
         const introLayer = introLayerRef.current;
         if (introLayer) {
-          introLayer.style.display = p >= 0.999 ? 'none' : 'block';
+          introLayer.style.display = inIntro ? 'block' : 'none';
         }
 
-        const navyT = easeInOutCubic(bandProgress(p, [0.16, 0.27]));
+        // Single clean dark color surface: Deep Graphite #101114 -> Midnight Navy #071321 (zero washed-out grey)
+        const navyT = inOZoom ? 1 : easeInOutCubic(bandProgress(p, [0.18, 0.31]));
         if (bgRef.current) {
-          bgRef.current.style.backgroundColor = lerpRgb(WHITE_RGB, NAVY_RGB, navyT);
-          bgRef.current.style.opacity = '1';
+          bgRef.current.style.backgroundColor = lerpRgb(GRAPHITE_RGB, NAVY_RGB, navyT);
+          // Hide flat backdrop once O interior opens (z >= 0.43) so SVG cutout lets seqCanvas show inside O
+          bgRef.current.style.display = inOZoom && z >= 0.43 ? 'none' : 'block';
         }
 
         if (sheenRef.current) {
-          const sheenT = bandProgress(p, [0.15, 0.34]);
+          const sheenT = inOZoom ? 0 : bandProgress(p, [0.17, 0.36]);
           sheenRef.current.style.opacity = String(
-            p >= 0.15 && p <= 0.34 ? Math.sin(Math.PI * sheenT) * 0.72 : 0
+            !inOZoom && p >= 0.17 && p <= 0.36 ? Math.sin(Math.PI * sheenT) * 0.34 : 0
           );
-          sheenRef.current.style.transform = `translate3d(${((sheenT - 0.5) * 38).toFixed(1)}%, 0, 0)`;
+          sheenRef.current.style.transform = `translate3d(${((sheenT - 0.5) * 34).toFixed(1)}%, 0, 0)`;
         }
 
-        // ── SCENE 01: "It begins / with steel." (18% enter / 64% rest / 18% exit; overlaps S2)
+        // ── SCENE 01: "It begins / with steel."
+        // Enters cleanly as .ind-stage glides up under the departing white Lotus logo (approachProgress 0.12..0.88),
+        // so it arrives centered at opacity 1 with zero empty dark screen. Metallic reflections run continuously.
         const s1 = s1Ref.current;
         const s1L1 = s1L1Ref.current;
         const s1L2 = s1L2Ref.current;
         if (s1 && s1L1 && s1L2) {
-          const visible = p <= 0.22;
+          const visible = inIntro && !inOZoom && p <= 0.255 && app > 0.02;
           s1.style.display = visible ? 'flex' : 'none';
+          s1.classList.toggle('ind-s1--shining', visible && app > 0.12);
           if (visible) {
+            const enterE = p > 0.002 ? 1 : easeOutCubic(clamp01((app - 0.12) / 0.68));
+            const enterL2 = p > 0.002 ? 1 : easeOutCubic(clamp01((app - 0.2) / 0.68));
             const t = bandProgress(p, bands.s1Steel);
-            const inE = easeOutCubic(clamp01(t / 0.18));
-            const outE = t > 0.82 ? easeInOutCubic(clamp01((t - 0.82) / 0.18)) : 0;
-            const op = inE * (1 - outE);
+            const outE = t > 0.28 ? easeInOutCubic(clamp01((t - 0.28) / 0.72)) : 0;
+            const op = enterE * (1 - outE);
 
             s1.style.opacity = String(op);
-            s1.style.transform = `translate3d(0, ${((1 - inE) * 30 - outE * 26).toFixed(
+            s1.style.transform = `translate3d(0, ${((1 - enterE) * 30 - outE * 28).toFixed(
               1
-            )}px, 0) scale(${(0.985 + 0.015 * inE + 0.01 * outE).toFixed(4)})`;
+            )}px, 0) scale(${(0.985 + 0.015 * enterE + 0.01 * outE).toFixed(4)})`;
 
-            const l2In = easeOutCubic(clamp01((t - 0.04) / 0.18));
-            s1L1.style.transform = `translate3d(0, ${((1 - inE) * 18).toFixed(1)}px, 0)`;
-            s1L2.style.transform = `translate3d(0, ${((1 - l2In) * 24).toFixed(1)}px, 0)`;
-
-            const metalSweep = bandProgress(p, [0.0, 0.21]);
-            if (softboxRef.current) {
-              softboxRef.current.setAttribute('x', String((-52 + metalSweep * 182).toFixed(1)));
-            }
-            if (steelGradRef.current) {
-              const shift = (metalSweep - 0.5) * 42;
-              steelGradRef.current.setAttribute('x1', `${shift.toFixed(1)}%`);
-              steelGradRef.current.setAttribute('x2', `${(100 + shift).toFixed(1)}%`);
-            }
+            s1L1.style.transform = `translate3d(0, ${((1 - enterE) * 18).toFixed(1)}px, 0)`;
+            s1L2.style.transform = `translate3d(0, ${((1 - enterL2) * 24).toFixed(1)}px, 0)`;
           }
         }
 
-        // ── SCENE 02: "But it goes / much further." (18% enter / 64% rest / 18% exit)
+        // ── SCENE 02: "But it goes / much further." (18% enter / 64% rest / 18% exit on dark canvas)
         const s2 = s2Ref.current;
         const s2H = s2HeadingRef.current;
         const s2L1 = s2L1Ref.current;
         const s2L2 = s2L2Ref.current;
         if (s2 && s2H && s2L1 && s2L2) {
-          const visible = p >= 0.165 && p <= 0.375;
+          const visible = inIntro && !inOZoom && p >= 0.18 && p <= 0.43;
           s2.style.display = visible ? 'flex' : 'none';
           if (visible) {
-            const t = bandProgress(p, [0.175, 0.365]);
+            const t = bandProgress(p, bands.s2Further);
             const inE = easeOutCubic(clamp01(t / 0.18));
             const outE = t > 0.82 ? easeInOutCubic(clamp01((t - 0.82) / 0.18)) : 0;
-            const inkT = smoothstep(bandProgress(p, [0.19, 0.245]));
 
-            s2H.style.color = lerpRgb(NAVY_RGB, WHITE_RGB, inkT);
+            s2H.style.color = '#FFFFFF';
             s2.style.opacity = String(inE * (1 - outE));
             s2.style.transform = `translate3d(0, ${((1 - inE) * 32 - outE * 26).toFixed(
               1
@@ -594,15 +692,15 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
           }
         }
 
-        // Prewarm Medicine MP4 quietly during Scene 02
-        if (p >= 0.18 && p < 0.345) {
+        // Prewarm Medicine MP4 early during Scenes 01..02 so it is decoded before Scene 03 arrives
+        if (!inOZoom && p >= 0.04 && p < 0.38) {
           syncVideoPool(0, true);
         }
 
-        // ── SCENE 03: "Behind every" × 6 live MP4 words (20% enter / 60% rest / 20% exit)
+        // ── SCENE 03: "Behind every" × 6 live MP4 words (clean exit by p = 0.955 before S4 enters)
         const s3 = s3Ref.current;
         if (s3) {
-          const visible = p >= 0.345 && p <= 0.805;
+          const visible = inIntro && !inOZoom && p >= 0.38 && p <= 0.96;
           s3.style.display = visible ? 'flex' : 'none';
 
           if (!visible) {
@@ -612,14 +710,14 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
               if (slot) slot.style.display = 'none';
             }
           } else {
-            const enterS3 = easeOutCubic(bandProgress(p, [0.345, 0.385]));
-            const exitS3 = easeInOutCubic(bandProgress(p, [0.77, 0.805]));
+            const enterS3 = easeOutCubic(bandProgress(p, [0.38, 0.43]));
+            const exitS3 = easeInOutCubic(bandProgress(p, [0.915, 0.955]));
             s3.style.opacity = String(enterS3 * (1 - exitS3));
 
             if (s3PrefixRef.current) {
               s3PrefixRef.current.style.transform = `translate3d(0, ${(
                 (1 - enterS3) * 18 -
-                exitS3 * 16
+                exitS3 * 18
               ).toFixed(1)}px, 0)`;
             }
 
@@ -685,7 +783,7 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
           }
         }
 
-        if (p >= 0.84 && videoPoolRef.current.size > 0) {
+        if (inOZoom && videoPoolRef.current.size > 0) {
           stopVideoPump();
           const stale = Array.from(videoPoolRef.current.values());
           videoPoolRef.current.clear();
@@ -699,92 +797,140 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
           }, 100);
         }
 
-        // ── SCENE 04 & 05: Statement (prompt 18% enter) -> Letter O Zoom
+        // ── DEDICATED LETTER O ZOOM SEGMENT (200vh desktop / 170vh tablet / 140vh mobile)
+        // S4 statement glides in right after Drop of water exits (p 0.96..1.0) so at O=0% it is 100% readable!
+        // 0–15%: Full statement | 15–30%: Surround fade | 30–45%: Center glide & grow
+        // 45–60%: Reveal facility in hollow O | 60–85%: Smooth zoom through | 85–100%: Clear all 4 corners
         const s4 = s4Ref.current;
         const s4Rig = s4RigRef.current;
         const s4L1 = s4L1Ref.current;
         const s4RestL2 = s4RestL2Ref.current;
         const s4O = s4OGlyphRef.current;
+        const oSvg = oSvgRef.current;
+        const oSvgCover = oSvgCoverRef.current;
+        const oSvgCutout = oSvgCutoutRef.current;
+        const oSvgGroup = oSvgGroupRef.current;
+        const oSvgText = oSvgTextRef.current;
 
         let zoomState: OZoomState = {
           active: false,
           zoomProgress: 0,
-          backdropClipPath: 'inset(50% 50% 50% 50%)',
           backdropOpacity: 0,
-          backdropScale: 1.07,
+          backdropScale: 1.1,
         };
 
-        if (s4 && s4Rig && s4L1 && s4RestL2 && s4O) {
-          const visible = p >= 0.775 && p < 0.999;
-          s4.style.display = visible ? 'flex' : 'none';
+        if (s4 && s4Rig && s4L1 && s4RestL2 && s4O && oSvg && oSvgCover && oSvgCutout && oSvgGroup && oSvgText) {
+          const s4PreEnter = inIntro && !inOZoom && p >= 0.96;
+          const showOStage = s4PreEnter || (inIntro && inOZoom && z < 1);
+          if (!showOStage) {
+            s4.style.display = 'none';
+            oSvg.style.display = 'none';
+          } else {
+            const htmlVisible = s4PreEnter || z <= 0.31;
+            s4.style.display = htmlVisible ? 'flex' : 'none';
+            s4.style.opacity = '1';
 
-          if (visible) {
-            const enterT = bandProgress(p, [0.775, 0.835]);
-            const l1In = easeOutCubic(clamp01(enterT / 0.78));
-            const l2In = easeOutCubic(clamp01((enterT - 0.12) / 0.82));
-            const zoomT = bandProgress(p, bands.s5ZoomO);
-            const surroundFade = 1 - smoothstep(zoomT / 0.3);
+            const preT = s4PreEnter ? clamp01((p - 0.96) / 0.036) : 1;
+            const enterL1 = easeOutCubic(clamp01(preT / 0.85));
+            const enterL2 = easeOutCubic(clamp01((preT - 0.14) / 0.86));
+            const surroundFade = !inOZoom || z <= 0.15 ? 1 : 1 - easeInOutCubic(clamp01((z - 0.15) / 0.15));
 
-            s4.style.opacity = String(Math.min(1, l1In * 1.4));
-            if (!oMetricsRef.current) remeasureO();
+            if (htmlVisible) {
+              if (!inOZoom || z <= 0.15) {
+                s4L1.style.opacity = String(enterL1);
+                s4L1.style.transform = `translate3d(0, ${((1 - enterL1) * 26).toFixed(1)}px, 0)`;
+                s4RestL2.style.opacity = String(enterL2);
+                s4RestL2.style.transform = `translate3d(0, ${((1 - enterL2) * 28).toFixed(1)}px, 0)`;
+                s4O.style.opacity = String(enterL2);
+                s4O.style.transform = `translate3d(0, ${((1 - enterL2) * 28).toFixed(1)}px, 0)`;
+              } else {
+                s4L1.style.opacity = String(surroundFade);
+                s4L1.style.transform = 'translate3d(0, 0, 0)';
+                s4RestL2.style.opacity = String(surroundFade);
+                s4RestL2.style.transform = 'translate3d(0, 0, 0)';
+                // SVG vector O takes over seamlessly at z >= 0.145
+                s4O.style.opacity = z >= 0.145 ? '0' : '1';
+                s4O.style.transform = 'translate3d(0, 0, 0)';
+              }
+            }
 
-            if (zoomT <= 0.0005) {
-              s4Rig.style.transform = 'none';
-              s4L1.style.opacity = String(l1In);
-              s4L1.style.transform = `translate3d(0, ${((1 - l1In) * 30).toFixed(1)}px, 0)`;
-              s4RestL2.style.opacity = String(l2In);
-              s4RestL2.style.transform = `translate3d(0, ${((1 - l2In) * 30).toFixed(1)}px, 0)`;
-              s4O.style.opacity = String(l2In);
-              s4O.style.transform = `translate3d(0, ${((1 - l2In) * 30).toFixed(1)}px, 0)`;
-            } else {
-              s4L1.style.opacity = String(surroundFade);
-              s4L1.style.transform = 'translate3d(0, 0, 0)';
-              s4RestL2.style.opacity = String(surroundFade);
-              s4RestL2.style.transform = 'translate3d(0, 0, 0)';
-              s4O.style.transform = 'translate3d(0, 0, 0)';
-              s4O.style.opacity = String(1 - smoothstep((zoomT - 0.86) / 0.14));
+            if (!oMetricsRef.current && inOZoom && htmlVisible) {
+              remeasureO();
+            }
 
+            const svgActive = inOZoom && z >= 0.145;
+            oSvg.style.display = svgActive ? 'block' : 'none';
+            if (svgActive) {
               const m = oMetricsRef.current ?? {
                 centerX: viewportW * 0.25,
                 centerY: viewportH * 0.54,
-                halfW: Math.max(12, viewportW * 0.015),
+                baselineX: viewportW * 0.25,
+                baselineY: viewportH * 0.58,
+                fontSize: Math.min(viewportW * 0.096, 152),
+                fontFamily: "'LotusBebas', 'Barlow Condensed', sans-serif",
+                fontWeight: '400',
+                fontStyle: 'normal',
+                halfW: Math.max(12, viewportW * 0.014),
                 halfH: Math.max(24, viewportW * 0.032),
-                radius: Math.max(10, viewportW * 0.014),
+                cap: Math.max(12, viewportW * 0.014),
+                endScale: Math.max(60, (viewportW * 0.9) / Math.max(12, viewportW * 0.014)),
               };
 
-              const maxScaleNeeded =
-                Math.max(viewportW / (m.halfW * 2), viewportH / (m.halfH * 2)) * 2.15;
-              const zoomScale = Math.pow(maxScaleNeeded, Math.pow(zoomT, 1.32));
+              const scalePow = evalOZoomPower(z);
+              const zoomScale = Math.pow(m.endScale, scalePow);
 
-              const alignT = easeInOutCubic(clamp01(zoomT / 0.42));
-              const curCx = lerp(m.centerX, viewportW * 0.5, alignT);
-              const curCy = lerp(m.centerY, viewportH * 0.5, alignT);
+              // Subtle forward drift in 15..30%, then smooth glide to exact viewport center in 30..45%
+              const centerT = z <= 0.28 ? 0 : easeInOutCubic(clamp01((z - 0.28) / 0.17));
+              const curCx = lerp(m.centerX, viewportW * 0.5, centerT);
+              const curCy = lerp(m.centerY, viewportH * 0.5, centerT);
 
-              s4Rig.style.transformOrigin = `${m.centerX.toFixed(1)}px ${m.centerY.toFixed(1)}px`;
-              s4Rig.style.transform = `translate3d(${(curCx - m.centerX).toFixed(2)}px, ${(
-                curCy - m.centerY
-              ).toFixed(2)}px, 0) scale(${zoomScale.toFixed(4)})`;
+              // Deliberate facility reveal inside hollow O across 43%..57%
+              const interiorReveal = z <= 0.43 ? 0 : smoothstep(clamp01((z - 0.43) / 0.14));
 
-              const curHalfW = m.halfW * zoomScale;
-              const curHalfH = m.halfH * zoomScale;
-              const curRadius = m.radius * zoomScale;
+              // Exact capsule hole cutout inside Midnight Navy backdrop
+              const hw = m.halfW * zoomScale;
+              const hh = m.halfH * zoomScale;
+              const cr = Math.min(hh, m.cap * zoomScale);
+              const pad = 2000;
+              const outerRect = `M ${-pad} ${-pad} H ${viewportW + pad} V ${viewportH + pad} H ${-pad} Z`;
+              const holePath =
+                `M ${(curCx - hw).toFixed(2)} ${(curCy - hh + cr).toFixed(2)} ` +
+                `A ${hw.toFixed(2)} ${cr.toFixed(2)} 0 0 1 ${(curCx + hw).toFixed(2)} ${(curCy - hh + cr).toFixed(2)} ` +
+                `V ${(curCy + hh - cr).toFixed(2)} ` +
+                `A ${hw.toFixed(2)} ${cr.toFixed(2)} 0 0 1 ${(curCx - hw).toFixed(2)} ${(curCy + hh - cr).toFixed(2)} Z`;
 
-              const top = Math.max(0, curCy - curHalfH);
-              const right = Math.max(0, viewportW - (curCx + curHalfW));
-              const bottom = Math.max(0, viewportH - (curCy + curHalfH));
-              const left = Math.max(0, curCx - curHalfW);
-              const cleared = top <= 0 && right <= 0 && bottom <= 0 && left <= 0;
+              oSvg.setAttribute('viewBox', `0 0 ${viewportW} ${viewportH}`);
+              if (interiorReveal > 0.001) {
+                oSvgCover.setAttribute('width', String(viewportW));
+                oSvgCover.setAttribute('height', String(viewportH));
+                oSvgCover.setAttribute('opacity', (1 - interiorReveal).toFixed(4));
+                oSvgCutout.setAttribute('opacity', '1');
+                oSvgCutout.setAttribute('d', `${outerRect} ${holePath}`);
+              } else {
+                oSvgCover.setAttribute('opacity', '0');
+                oSvgCutout.setAttribute('opacity', '0');
+              }
+
+              const dx = (m.baselineX - m.centerX).toFixed(2);
+              const dy = (m.baselineY - m.centerY).toFixed(2);
+              oSvgGroup.setAttribute(
+                'transform',
+                `translate(${curCx.toFixed(2)} ${curCy.toFixed(2)}) scale(${zoomScale.toFixed(4)})`
+              );
+              oSvgText.setAttribute('x', dx);
+              oSvgText.setAttribute('y', dy);
+              oSvgText.setAttribute('font-size', m.fontSize.toFixed(2));
+              oSvgText.setAttribute('font-family', m.fontFamily);
+              oSvgText.setAttribute('font-weight', m.fontWeight);
+              oSvgText.setAttribute('font-style', m.fontStyle);
+              const letterAlpha = z >= 0.91 ? 1 - smoothstep(clamp01((z - 0.91) / 0.06)) : 1;
+              oSvgText.setAttribute('opacity', letterAlpha.toFixed(4));
 
               zoomState = {
-                active: true,
-                zoomProgress: zoomT,
-                backdropClipPath: cleared
-                  ? 'none'
-                  : `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(
-                      1
-                    )}px ${left.toFixed(1)}px round ${curRadius.toFixed(1)}px)`,
-                backdropOpacity: smoothstep(clamp01(zoomT / 0.2)),
-                backdropScale: 1.07 - 0.07 * smoothstep(zoomT),
+                active: interiorReveal > 0.001,
+                zoomProgress: z,
+                backdropOpacity: interiorReveal,
+                backdropScale: 1.1 - 0.1 * smoothstep(clamp01((z - 0.43) / 0.54)),
               };
             }
           }
@@ -817,34 +963,46 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
                 >
                   <defs>
                     <linearGradient
-                      ref={steelGradRef}
                       id="ind-brushed-steel-grad"
                       x1="0%"
                       y1="0%"
                       x2="100%"
-                      y2="14%"
+                      y2="12%"
                     >
-                      <stop offset="0%" stopColor="#142030" />
-                      <stop offset="18%" stopColor="#5C6B7C" />
-                      <stop offset="36%" stopColor="#CCD6E0" />
-                      <stop offset="48%" stopColor="#7C8B9C" />
-                      <stop offset="68%" stopColor="#243448" />
-                      <stop offset="86%" stopColor="#B8C4D2" />
-                      <stop offset="100%" stopColor="#152030" />
+                      <stop offset="0%" stopColor="#6D7A88" />
+                      <stop offset="22%" stopColor="#B4C0CC" />
+                      <stop offset="44%" stopColor="#E1E8EF" />
+                      <stop offset="66%" stopColor="#8593A2" />
+                      <stop offset="86%" stopColor="#C8D3DE" />
+                      <stop offset="100%" stopColor="#63707E" />
                     </linearGradient>
 
-                    <linearGradient id="ind-softbox-strip" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <linearGradient id="ind-softbox-primary" x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
-                      <stop offset="34%" stopColor="#FFFFFF" stopOpacity="0.86" />
-                      <stop offset="50%" stopColor="#EEF5FD" stopOpacity="0.94" />
-                      <stop offset="70%" stopColor="#B4CCE6" stopOpacity="0.26" />
+                      <stop offset="32%" stopColor="#F5F8FC" stopOpacity="0.62" />
+                      <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.92" />
+                      <stop offset="72%" stopColor="#B9C9DA" stopOpacity="0.24" />
                       <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                    </linearGradient>
+
+                    <linearGradient id="ind-softbox-secondary" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+                      <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.46" />
+                      <stop offset="55%" stopColor="#E4EEF8" stopOpacity="0.34" />
+                      <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                    </linearGradient>
+
+                    <linearGradient id="ind-env-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#121A24" stopOpacity="0" />
+                      <stop offset="45%" stopColor="#121A24" stopOpacity="0.28" />
+                      <stop offset="55%" stopColor="#1A2432" stopOpacity="0.24" />
+                      <stop offset="100%" stopColor="#121A24" stopOpacity="0" />
                     </linearGradient>
 
                     <pattern id="ind-steel-grain" width="120" height="5" patternUnits="userSpaceOnUse">
                       <rect width="120" height="5" fill="transparent" />
-                      <line x1="0" y1="1" x2="120" y2="1" stroke="rgba(255,255,255,0.18)" strokeWidth="0.7" />
-                      <line x1="0" y1="3.1" x2="120" y2="3.1" stroke="rgba(8,16,28,0.22)" strokeWidth="0.6" />
+                      <line x1="0" y1="1" x2="120" y2="1" stroke="rgba(255,255,255,0.22)" strokeWidth="0.7" />
+                      <line x1="0" y1="3.1" x2="120" y2="3.1" stroke="rgba(16,22,30,0.24)" strokeWidth="0.6" />
                     </pattern>
 
                     <clipPath id="ind-steel-text-clip">
@@ -863,16 +1021,21 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
                   </defs>
 
                   <g clipPath="url(#ind-steel-text-clip)">
+                    {/* Layer 1: Base brushed stainless steel surface */}
                     <rect x="0" y="0" width="248" height="104" fill="url(#ind-brushed-steel-grad)" />
-                    <rect
-                      ref={softboxRef}
-                      x="20"
-                      y="-10"
-                      width="110"
-                      height="130"
-                      fill="url(#ind-softbox-strip)"
-                      transform="skewX(-18)"
-                    />
+                    {/* Layer 4: Slow environmental darker steel reflection (360px seamless tile) */}
+                    <g className="ind-steel-reflect-env">
+                      <rect x="-120" y="-12" width="120" height="134" fill="url(#ind-env-dark)" transform="skewX(-18)" />
+                      <rect x="240" y="-12" width="120" height="134" fill="url(#ind-env-dark)" transform="skewX(-18)" />
+                      <rect x="600" y="-12" width="120" height="134" fill="url(#ind-env-dark)" transform="skewX(-18)" />
+                    </g>
+                    {/* Layer 2 & 3: Continuous primary softbox + narrow secondary highlight (520px seamless tile, 4.5s) */}
+                    <g className="ind-steel-reflect-primary">
+                      <rect x="40" y="-14" width="150" height="136" fill="url(#ind-softbox-primary)" transform="skewX(-18)" />
+                      <rect x="215" y="-14" width="44" height="136" fill="url(#ind-softbox-secondary)" transform="skewX(-18)" />
+                      <rect x="560" y="-14" width="150" height="136" fill="url(#ind-softbox-primary)" transform="skewX(-18)" />
+                      <rect x="735" y="-14" width="44" height="136" fill="url(#ind-softbox-secondary)" transform="skewX(-18)" />
+                    </g>
                     <rect x="0" y="0" width="248" height="104" fill="url(#ind-steel-grain)" />
                   </g>
                   <text
@@ -880,7 +1043,7 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
                     y="94"
                     textAnchor="middle"
                     fill="none"
-                    stroke="rgba(16, 17, 20, 0.28)"
+                    stroke="rgba(255, 255, 255, 0.28)"
                     strokeWidth="0.9"
                     fontFamily="LotusBebas, Barlow Condensed, sans-serif"
                     fontSize="126"
@@ -969,6 +1132,23 @@ export const IndustrialStoryIntro = forwardRef<IntroLayerHandle>(
             </h2>
           </div>
         </div>
+
+        {/* Pure Vector SVG Letter O Zoom Overlay (resolution-independent edges + capsule counter hole) */}
+        <svg ref={oSvgRef} className="ind-o-svg" aria-hidden="true">
+          <rect ref={oSvgCoverRef} x="0" y="0" width="100%" height="100%" fill="#071321" />
+          <path ref={oSvgCutoutRef} fill="#071321" fillRule="evenodd" d="" />
+          <g ref={oSvgGroupRef}>
+            <text
+              ref={oSvgTextRef}
+              fill="#FFFFFF"
+              textAnchor="middle"
+              dominantBaseline="alphabetic"
+              textRendering="geometricPrecision"
+            >
+              O
+            </text>
+          </g>
+        </svg>
       </div>
     );
   }
